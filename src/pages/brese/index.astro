@@ -1,12 +1,14 @@
 ---
 import Baza from '../../layouts/Baza.astro';
 import RandBresa from '../../components/RandBresa.astro';
+import Distributie from '../../components/Distributie.astro';
 import { brese, firme, RISC, SECTOR } from '../../lib/date';
 const ani = [...new Set(brese.map((b) => b.data.slice(0, 4)))].sort().reverse();
 const sectoare = [...new Set(firme.map((f) => f.sector))].sort();
 ---
 <Baza titlu="Toate breșele" descriere="Toate breșele de date personale documentate în România, cu filtre după an, risc și sector.">
   <h1>Toate breșele</h1>
+  <Distributie brese={brese} />
   <form class="filtre" id="filtre" role="search" onsubmit="return false">
     <label>Caută firmă sau descriere<input type="search" name="q" autocomplete="off" /></label>
     <label>An<select name="an"><option value="">Toți</option>{ani.map((a) => <option>{a}</option>)}</select></label>
@@ -22,6 +24,11 @@ const sectoare = [...new Set(firme.map((f) => f.sector))].sort();
     const contor = document.getElementById('contor')!;
     const p = new URLSearchParams(location.search);
     for (const [k, v] of p) { const el = form.elements.namedItem(k) as HTMLInputElement | null; if (el) el.value = v; }
+    // Cardurile de risc filtrează pe loc, fără reîncărcare
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.card-risc')) a.addEventListener('click', (e) => {
+      e.preventDefault(); const sel = form.elements.namedItem('risc') as HTMLSelectElement;
+      const v = new URL(a.href).searchParams.get('risc') || ''; sel.value = sel.value === v ? '' : v; aplica();
+    });
     function aplica() {
       const f = new FormData(form); const q = String(f.get('q') || '').trim().toLowerCase();
       let n = 0;
@@ -31,6 +38,7 @@ const sectoare = [...new Set(firme.map((f) => f.sector))].sort();
         r.hidden = !ok; if (ok) n++;
       }
       contor.textContent = n === 1 ? '1 breșă' : `${n} breșe`;
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('.card-risc')) a.classList.toggle('activ', new URL(a.href).searchParams.get('risc') === f.get('risc'));
       const u = new URLSearchParams(); for (const [k, v] of f) if (v) u.set(k, String(v));
       history.replaceState(null, '', u.size ? `?${u}` : location.pathname);
     }

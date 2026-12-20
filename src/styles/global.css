@@ -47,11 +47,45 @@ main { padding-bottom: 3rem; min-height: 60vh; }
 .rand-link span { color: var(--estompat); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 600px) { .rand { grid-template-columns: auto minmax(0, 1fr); } .rand time { grid-column: 1 / -1; } .rand .risc { grid-column: 2; justify-self: start; } }
 
-.logo { border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid var(--linie); flex: none; }
-.initiale { display: inline-grid; place-items: center; font-weight: 700; color: #fff; background: hsl(var(--h) 45% 38%); border: 0; letter-spacing: .02em; }
+.logo { display: inline-grid; place-items: center; border-radius: 8px; background: #fff; border: 1px solid var(--linie); flex: none; padding: 4px 6px; overflow: hidden; }
+.logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.initiale { font-weight: 700; color: #fff; background: hsl(var(--h) 40% 36%); border: 0; letter-spacing: .03em; padding: 0; }
 
-.risc { font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; text-decoration: none; white-space: nowrap; border: 1px solid currentColor; }
-.risc-foarte-ridicat { color: var(--r4); } .risc-ridicat { color: var(--r3); } .risc-mediu { color: var(--r2); } .risc-scazut { color: var(--r1); }
+/* Niveluri de risc: culori cu contrast AA pentru text alb */
+:root { --c4: #991b1b; --c3: #c2410c; --c2: #a16207; --c1: #15803d; }
+.risc { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 700; padding: .25rem .65rem; border-radius: 999px; text-decoration: none; white-space: nowrap; color: #fff; background: var(--c); }
+.risc:hover { filter: brightness(1.1); }
+.risc-foarte-ridicat, .card-foarte-ridicat, .rand-foarte-ridicat, .banner-foarte-ridicat, .seg-foarte-ridicat { --c: var(--c4); }
+.risc-ridicat, .card-ridicat, .rand-ridicat, .banner-ridicat, .seg-ridicat { --c: var(--c3); }
+.risc-mediu, .card-mediu, .rand-mediu, .banner-mediu, .seg-mediu { --c: var(--c2); }
+.risc-scazut, .card-scazut, .rand-scazut, .banner-scazut, .seg-scazut { --c: var(--c1); }
+.nivel { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.nivel i { width: 4px; border-radius: 1px; background: currentColor; opacity: .35; }
+.nivel i:nth-child(1) { height: 40%; } .nivel i:nth-child(2) { height: 60%; } .nivel i:nth-child(3) { height: 80%; } .nivel i:nth-child(4) { height: 100%; }
+.nivel i.plin { opacity: 1; }
+.risc-mare { font-size: 1rem; padding: .45rem 1rem; }
+.risc-mare .nivel { height: 16px; } .risc-mare .nivel i { width: 5px; }
+
+.rand { border-left: 5px solid var(--c); }
+.lista .rand:first-child { border-top-left-radius: var(--raza); }
+.lista .rand:last-child { border-bottom-left-radius: var(--raza); }
+
+.banner-risc { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: .5rem 0 1rem; padding: .9rem 1.1rem; border-radius: var(--raza); border: 1px solid var(--linie); border-left: 6px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--hartie)); }
+.banner-risc p { margin: 0; flex: 1 1 22rem; }
+
+.distributie { margin: .75rem 0 1.5rem; }
+.bara-risc { display: flex; height: 12px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--linie); }
+.bara-risc span { background: var(--c); }
+.carduri-risc { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+@media (max-width: 700px) { .carduri-risc { grid-template-columns: repeat(2, 1fr); } }
+.card-risc { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .1rem .6rem; padding: .75rem .9rem; border-radius: var(--raza); text-decoration: none; color: var(--text); background: var(--hartie); border: 1px solid var(--linie); border-top: 4px solid var(--c); box-shadow: var(--umbra); }
+.card-risc b { font-size: 1.7rem; line-height: 1; color: var(--c); grid-row: span 2; }
+.card-risc .nivel { color: var(--c); }
+.card-risc span:not(.nivel) { font-weight: 600; font-size: .95rem; grid-column: 2; }
+.card-risc small { grid-column: 1 / -1; color: var(--estompat); }
+.card-risc:hover, .card-risc.activ { background: color-mix(in srgb, var(--c) 10%, var(--hartie)); }
+.card-risc.activ { outline: 2px solid var(--c); }
+@media (prefers-color-scheme: dark) { .card-risc b, .card-risc .nivel { color: color-mix(in srgb, var(--c) 55%, #fff); } }
 
 .filtre { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; align-items: end; }
 .filtre label { display: flex; flex-direction: column; font-size: .85rem; color: var(--estompat); gap: .2rem; }

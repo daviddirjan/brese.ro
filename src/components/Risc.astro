@@ -1,6 +1,10 @@
 ---
 import { RISC, type Risc } from '../lib/date';
-interface Props { risc: Risc }
-const { risc } = Astro.props;
+interface Props { risc: Risc; mare?: boolean }
+const { risc, mare = false } = Astro.props;
+const { eticheta, ordine } = RISC[risc];
 ---
-<a class={`risc risc-${risc}`} href="/metodologie/#risc" title="Estimare editorială, vezi criteriile">{RISC[risc].eticheta}</a>
+<a class:list={['risc', `risc-${risc}`, { 'risc-mare': mare }]} href="/metodologie/#risc" title={`Risc ${eticheta.toLowerCase()} (${ordine} din 4). Estimare editorială, vezi criteriile.`}>
+  <span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= ordine }} />)}</span>
+  <span>{mare ? `Risc ${eticheta.toLowerCase()}` : eticheta}</span>
+</a>

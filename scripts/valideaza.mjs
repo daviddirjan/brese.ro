@@ -48,6 +48,11 @@ for (const a of amenzi) {
   if (!idFirme.has(a.d.firma)) erori.push(`${a.fisier}: firma „${a.d.firma}” nu există`);
   if (a.d.bresa && !idBrese.has(a.d.bresa)) erori.push(`${a.fisier}: breșa „${a.d.bresa}” nu există`);
 }
+// Siglele SVG nu au voie să conțină cod activ
+for (const f of readdirSync('public/logos').filter((x) => x.endsWith('.svg'))) {
+  const svg = readFileSync(`public/logos/${f}`, 'utf8');
+  if (/<script|\son[a-z]+\s*=|javascript:|<foreignObject|<iframe|<use[^>]+href="https?:/i.test(svg)) erori.push(`public/logos/${f}: SVG cu conținut activ`);
+}
 const folosite = new Set([...brese.map((b) => b.d.firma), ...brese.map((b) => b.d.furnizor), ...amenzi.map((a) => a.d.firma)]);
 for (const f of firme) if (!folosite.has(f.d.id)) erori.push(`${f.fisier}: firmă fără nicio breșă sau amendă`);
 

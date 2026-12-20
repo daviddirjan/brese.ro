@@ -27,12 +27,17 @@ export const breseFirma = (id: string) => brese.filter((b) => b.firma === id || 
 export const amenziFirma = (id: string) => amenzi.filter((a) => a.firma === id);
 export const amendaBresa = (id: string) => amenzi.find((a) => a.bresa === id);
 
-export const RISC: Record<Risc, { eticheta: string; ordine: number }> = {
-  'foarte-ridicat': { eticheta: 'Foarte ridicat', ordine: 4 },
-  ridicat: { eticheta: 'Ridicat', ordine: 3 },
-  mediu: { eticheta: 'Mediu', ordine: 2 },
-  scazut: { eticheta: 'Scăzut', ordine: 1 },
+export const RISC: Record<Risc, { eticheta: string; ordine: number; explicatie: string }> = {
+  'foarte-ridicat': { eticheta: 'Foarte înalt', ordine: 4, explicatie: 'Astfel de date pot fi folosite pentru fraude grave sau pentru șantaj.' },
+  ridicat: { eticheta: 'Înalt', ordine: 3, explicatie: 'Astfel de date pot fi folosite pentru fraude sau pentru preluarea conturilor.' },
+  mediu: { eticheta: 'Mediu', ordine: 2, explicatie: 'Astfel de date cresc riscul de mesaje de phishing.' },
+  scazut: { eticheta: 'Mic', ordine: 1, explicatie: 'Astfel de date sunt greu de folosit pentru fraudă.' },
 };
+export const NIVELURI = Object.keys(RISC) as Risc[];
+// Ce categorii de date împing o breșă spre fiecare nivel (criteriile din /metodologie/#risc)
+const GREUTATE: Record<string, number> = { sanatate: 4, sensibile: 4, cnp: 3, 'act-identitate': 3, financiar: 3, card: 3, parola: 3, cont: 3, contact: 2, adresa: 2, identificare: 2, angajare: 2 };
+/** Datele expuse care justifică nivelul de risc al breșei, cele mai grave primele */
+export const motiveRisc = (b: Bresa) => b.date_expuse.filter((d) => (GREUTATE[d] ?? 1) >= Math.min(RISC[b.risc].ordine, 3)).sort((x, y) => (GREUTATE[y] ?? 1) - (GREUTATE[x] ?? 1));
 
 export const SECTOR: Record<string, string> = {
   administratie: 'Administrație publică', alimentatie: 'Alimentație', bancar: 'Bancar', comert: 'Comerț',

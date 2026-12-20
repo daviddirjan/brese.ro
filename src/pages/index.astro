@@ -1,6 +1,7 @@
 ---
 import Baza from '../layouts/Baza.astro';
 import RandBresa from '../components/RandBresa.astro';
+import Distributie from '../components/Distributie.astro';
 import { brese, firme, amenzi, RISC, lei } from '../lib/date';
 const grave = brese.filter((b) => RISC[b.risc].ordine >= 3).slice(0, 4);
 const totalLei = amenzi.reduce((s, a) => s + a.suma_lei, 0);
@@ -13,6 +14,8 @@ const totalLei = amenzi.reduce((s, a) => s + a.suma_lei, 0);
     <div class="cifra"><b>{firme.length}</b><span>firme și instituții</span></div>
     <div class="cifra"><b>{lei(totalLei)} lei</b><span>amenzi ANSPDCP înregistrate</span></div>
   </div>
+  <h2>Cât de grave sunt breșele</h2>
+  <Distributie brese={brese} />
   <h2>Cele mai grave cazuri recente</h2>
   <ul class="lista">{grave.map((b) => <RandBresa bresa={b} />)}</ul>
   <h2>Ultimele breșe adăugate</h2>

@@ -3,7 +3,7 @@ import Baza from '../../layouts/Baza.astro';
 import Logo from '../../components/Logo.astro';
 import Risc from '../../components/Risc.astro';
 import RandBresa from '../../components/RandBresa.astro';
-import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, ETICHETA, type Bresa } from '../../lib/date';
+import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, ETICHETA, RISC, motiveRisc, type Bresa } from '../../lib/date';
 import { SITE_URL, OPERATOR } from '../../config';
 export const getStaticPaths = () => brese.map((b) => ({ params: { id: b.id }, props: { b } }));
 const { b } = Astro.props as { b: Bresa };
@@ -47,8 +47,9 @@ const jsonld = {
     </div>
   </div>
   <h1>{b.titlu}</h1>
-  <div class="meta"><span>Risc estimat:</span><Risc risc={b.risc} />
-    {b.amploare_neconfirmata && <span title="Numărul exact de persoane afectate nu a fost făcut public">Amploare neconfirmată</span>}
+  <div class={`banner-risc banner-${b.risc}`}>
+    <Risc risc={b.risc} mare />
+    <p>Riscul este {RISC[b.risc].eticheta.toLowerCase()} pentru că printre datele expuse se află: {motiveRisc(b).map((d) => DATE_EXPUSE[d].replace(/^(\p{Lu})(?=\p{Ll})/u, (c) => c.toLowerCase())).join(', ')}. {RISC[b.risc].explicatie}{b.amploare_neconfirmata && ' Numărul exact de persoane afectate nu a fost făcut public.'} <a href="/metodologie/#risc">Cum estimăm riscul</a></p>
   </div>
   {etichete.length > 0 && <ul class="etichete">{etichete.map((e) => <li>{ETICHETA[e]}</li>)}</ul>}
 
