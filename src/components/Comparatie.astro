@@ -1,0 +1,43 @@
+---
+// Instituții publice, companii de stat și privat, pe aceleași măsuri. Procentele se dau doar cu numărul de cazuri alături.
+import { comparatie } from '../lib/atacuri';
+import { lei } from '../lib/date';
+interface Props { titlu: string; subtitlu?: string }
+const { titlu, subtitlu } = Astro.props;
+const g = comparatie();
+// Sub 10 cazuri, procentele induc în eroare: arătăm direct „x din n”
+const pct = (x: number, n: number) => (!n ? 'nu reiese' : n < 10 ? `${x} din ${n}` : `${Math.round((x / n) * 100)}%`);
+const din = (x: number, n: number) => (n >= 10 ? `${x} din ${n}` : '');
+const leiScurt = (x: number) => (x >= 1e6 ? `${(x / 1e6).toLocaleString('ro-RO', { maximumFractionDigits: 1 })} mil. lei` : `${lei(Math.round(x))} lei`);
+type G = (typeof g)[number];
+const randuri: { eticheta: string; nota?: string; val: (x: G) => string; mic?: (x: G) => string }[] = [
+  { eticheta: 'Cazuri în registru', val: (x) => String(x.n), mic: (x) => `${x.entitati} ${x.entitati === 1 ? 'entitate' : 'entități'}` },
+  { eticheta: 'Revendicări ransomware din 2022', nota: 'ransomware.live', val: (x) => String(x.revendicari) },
+  { eticheta: 'Atacuri din afară', nota: 'atac cibernetic, ransomware, phishing', val: (x) => pct(x.atac, x.n), mic: (x) => din(x.atac, x.n) },
+  { eticheta: 'Greșeli și abuzuri din interior', nota: 'acces intern, destinatar greșit, documente pierdute, date lăsate la vedere', val: (x) => pct(x.eroare, x.n), mic: (x) => din(x.eroare, x.n) },
+  { eticheta: 'Risc înalt sau foarte înalt', val: (x) => pct(x.grav, x.n), mic: (x) => din(x.grav, x.n) },
+  { eticheta: 'Au expus CNP-uri sau acte', val: (x) => pct(x.cnp, x.n), mic: (x) => din(x.cnp, x.n) },
+  { eticheta: 'Sursa nu spune ce date', val: (x) => pct(x.nespecificat, x.n), mic: (x) => din(x.nespecificat, x.n) },
+  { eticheta: 'Numărul de persoane afectate e cunoscut', val: (x) => pct(x.cuNumar, x.n), mic: (x) => din(x.cuNumar, x.n) },
+  { eticheta: 'Au notificat ANSPDCP', nota: 'doar cazurile în care sursa spune', val: (x) => pct(x.notificate, x.cuNotificare), mic: (x) => (x.cuNotificare >= 10 ? `${x.notificate} din ${x.cuNotificare}` : x.cuNotificare ? '' : 'sursele sunt din presă') },
+  { eticheta: 'Amenzi ANSPDCP', val: (x) => String(x.amenzi), mic: (x) => (x.amenzi ? leiScurt(x.sumaAmenzi) : 'niciuna') },
+];
+---
+<section class="grafic comparatie">
+  <h2>{titlu}</h2>
+  {subtitlu && <p class="comparatie-sub">{subtitlu}</p>}
+  <div class="tabel-lat">
+    <table>
+      <thead><tr><td></td>{g.map((x) => <th scope="col" class="suma">{x.eticheta}</th>)}</tr></thead>
+      <tbody>
+        {randuri.map((r) => (
+          <tr>
+            <th scope="row">{r.eticheta}{r.nota && <small>{r.nota}</small>}</th>
+            {g.map((x) => <td class="suma"><b>{r.val(x)}</b>{r.mic && <small>{r.mic(x)}</small>}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <slot />
+</section>

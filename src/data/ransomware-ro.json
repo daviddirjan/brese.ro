@@ -1,7 +1,7 @@
 {
  "sursa": "ransomware.live, pagina Romania (https://www.ransomware.live/map/RO)",
  "extras": "2026-12-20",
- "nota": "Revendicări publicate de grupări ransomware pe site-urile lor. O revendicare nu este o confirmare. \"atac\" este data estimată a atacului; \"descoperit\" este data publicării revendicării. \"firme\" leagă revendicarea de cazurile din registru, ca să nu fie numărată de două ori.",
+ "nota": "Revendicări publicate de grupări ransomware pe site-urile lor. O revendicare nu este o confirmare. \"atac\" este data estimată a atacului; \"descoperit\" este data publicării revendicării. \"firme\" leagă revendicarea de cazurile din registru, ca să nu fie numărată de două ori. \"sector_public\" marchează instituțiile publice și companiile cu statul acționar majoritar (Complexul Energetic Oltenia, Conpet, STB).",
  "revendicari": [
   {
    "nume": "ipec.ro",
@@ -73,7 +73,8 @@
    "nume": "Chamber of Deputies of Romania (Camera Deputaților din România)",
    "grup": "Knight",
    "atac": "2024-01-29",
-   "descoperit": "2024-01-29"
+   "descoperit": "2024-01-29",
+   "sector_public": "institutie"
   },
   {
    "nume": "Asam",
@@ -97,7 +98,8 @@
    "nume": "politiaromana.ro",
    "grup": "KillSec",
    "atac": "2024-03-21",
-   "descoperit": "2024-03-21"
+   "descoperit": "2024-03-21",
+   "sector_public": "institutie"
   },
   {
    "nume": "Kablutronik SRL",
@@ -130,7 +132,8 @@
    "nume": "stb.ro",
    "grup": "KillSec",
    "atac": "2024-07-30",
-   "descoperit": "2024-07-30"
+   "descoperit": "2024-07-30",
+   "sector_public": "companie-de-stat"
   },
   {
    "nume": "startaxi.com",
@@ -154,7 +157,8 @@
    "descoperit": "2024-08-30",
    "firme": [
     "primaria-timisoara"
-   ]
+   ],
+   "sector_public": "institutie"
   },
   {
    "nume": "Unita Turism",
@@ -178,13 +182,15 @@
    "descoperit": "2024-11-06",
    "firme": [
     "primaria-sectorului-5"
-   ]
+   ],
+   "sector_public": "institutie"
   },
   {
    "nume": "National Institute of Administration",
    "grup": "KillSec",
    "atac": "2024-11-11",
-   "descoperit": "2024-11-11"
+   "descoperit": "2024-11-11",
+   "sector_public": "institutie"
   },
   {
    "nume": "www.netromsoftware.ro",
@@ -223,7 +229,8 @@
    "nume": "Universitatea Politehnica din Bucuresti",
    "grup": "Fog",
    "atac": "2025-02-09",
-   "descoperit": "2025-02-09"
+   "descoperit": "2025-02-09",
+   "sector_public": "institutie"
   },
   {
    "nume": "Acqua development",
@@ -271,13 +278,15 @@
    "nume": "National Institute of Administratio...",
    "grup": "KillSec",
    "atac": "2025-10-23",
-   "descoperit": "2025-10-23"
+   "descoperit": "2025-10-23",
+   "sector_public": "institutie"
   },
   {
    "nume": "National Institute of Materials Physics",
    "grup": "Nova",
    "atac": "2025-11-23",
-   "descoperit": "2025-11-23"
+   "descoperit": "2025-11-23",
+   "sector_public": "institutie"
   },
   {
    "nume": "Blue Projects",
@@ -326,7 +335,8 @@
    "nume": "Complexul Energetic Oltenia",
    "grup": "The Gentlemen",
    "atac": "2026-01-06",
-   "descoperit": "2026-01-06"
+   "descoperit": "2026-01-06",
+   "sector_public": "companie-de-stat"
   },
   {
    "nume": "Ocean Fish",
@@ -344,7 +354,8 @@
    "nume": "Conpet S.A. (COTE.RO)",
    "grup": "Qilin",
    "atac": "2026-02-05",
-   "descoperit": "2026-02-05"
+   "descoperit": "2026-02-05",
+   "sector_public": "companie-de-stat"
   },
   {
    "nume": "cmcconstruct.com",
@@ -362,7 +373,8 @@
    "nume": "primaria ungheni",
    "grup": "KillSec",
    "atac": "2026-02-25",
-   "descoperit": "2026-02-25"
+   "descoperit": "2026-02-25",
+   "sector_public": "institutie"
   },
   {
    "nume": "Comtec 2000",

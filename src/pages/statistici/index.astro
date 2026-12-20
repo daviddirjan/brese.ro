@@ -6,6 +6,7 @@ import Distributie from '../../components/Distributie.astro';
 import Tooltip from '../../components/Tooltip.astro';
 import GraficLunar from '../../components/GraficLunar.astro';
 import HartaJudete from '../../components/HartaJudete.astro';
+import Comparatie from '../../components/Comparatie.astro';
 import { revendicari, atacuriRegistru, cazuriPeLocalitati, firmeFaraSediu, RL_EXTRAS } from '../../lib/atacuri';
 import { brese, amenzi, firma, DATE_EXPUSE, CAUZA, SECTOR, lei } from '../../lib/date';
 
@@ -65,6 +66,11 @@ const pct = (x: number) => `${Math.round((x / n) * 100)}%`;
 
   <GraficBare titlu="Orașele cu cele mai multe cazuri" subtitlu="După sediul social, din datele ANAF și ONRC. Voluntari și alte localități din Ilfov apar separat de București."
     randuri={orase.map((o) => ({ eticheta: o.localitate, valoare: o.cazuri, detaliu: o.firme.size === 1 ? '1 firmă' : `${o.firme.size} firme` }))} total={n} coloana="Cazuri" />
+
+  <Comparatie titlu="Instituții publice și firme private"
+    subtitlu="Aceleași măsuri pentru fiecare grup. Companiile de stat (Hidroelectrica, Poșta Română, operatorii de apă) sunt separate de instituții, pentru că legea le tratează ca pe orice firmă.">
+    <p class="nota">Puține cazuri de la instituții nu înseamnă că instituțiile au mai puține breșe. Registrul vine mai ales din comunicatele de amendă ale ANSPDCP, iar o instituție publică nu primește amendă din prima: Legea 190/2018 prevede întâi avertisment și plan de remediere, apoi amendă de la 10.000 la 200.000 de lei, doar dacă planul nu e respectat. În 2023, ANSPDCP a încheiat 124 de investigații la instituții publice și a dat o singură amendă. Cazurile publice din registru vin aproape toate din presă, nu din comunicatele autorității.</p>
+  </Comparatie>
 
   <h2 class="spatiu">Pe niveluri de risc</h2>
   <Distributie brese={brese} />

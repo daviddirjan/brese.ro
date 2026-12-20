@@ -4,6 +4,7 @@ titlu: "Date de administrator furate prin phishing, cu expunerea numelor clienț
 cauza: phishing
 risc: mediu
 date_expuse: [identificare]
+persoane: "clienți, necuantificat public"
 notificata_anspdcp: true
 ce_s_a_intamplat: "Datele de autentificare ale unui cont de administrator au fost furate printr-un atac de tip phishing, iar numele și prenumele clienților au fost expuse."
 ce_date: "Numele și prenumele clienților."

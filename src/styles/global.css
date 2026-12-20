@@ -414,3 +414,12 @@ h1 ~ .explorator { margin-top: 2.5rem; }
 .judet-nume { font-weight: 450; fill: var(--text-2); }
 .judet-buc line { stroke: var(--text-2); stroke-width: 1; }
 .legenda-harta { margin-top: 1rem; }
+
+/* Comparația public și privat */
+.comparatie-sub { color: var(--text-2); max-width: 44rem; margin: 0 0 1.25rem; font-size: .95rem; }
+.comparatie table { min-width: 36rem; }
+.comparatie tbody th { font-size: .925rem; font-weight: 450; color: var(--text); }
+.comparatie th small, .comparatie td small { display: block; font-size: .78rem; color: var(--text-3); font-weight: 400; }
+.comparatie td b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.comparatie thead th { color: var(--text-2); }
+.comparatie .nota { margin-top: 1.5rem; }

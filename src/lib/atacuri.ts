@@ -1,12 +1,12 @@
 import rl from '../data/ransomware-ro.json';
-import { brese, firma, firme } from './date';
+import { brese, firma, firme, amenzi } from './date';
 
 /** Cauzele care înseamnă un atac din afară */
 export const CAUZE_ATAC = ['atac-cibernetic', 'ransomware', 'phishing'];
 export const LUNI_SCURT = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
 export const LUNI_LUNG = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 
-export type Revendicare = { nume: string; grup: string; atac: string; descoperit: string; firme?: string[] };
+export type Revendicare = { nume: string; grup: string; atac: string; descoperit: string; firme?: string[]; sector_public?: string };
 export const revendicari = rl.revendicari as Revendicare[];
 export const RL_EXTRAS = rl.extras;
 
@@ -51,3 +51,30 @@ export const cazuriPeLocalitati = () => {
   return Object.values(m).sort((a, b) => b.cazuri - a.cazuri || a.localitate.localeCompare(b.localitate, 'ro'));
 };
 export const firmeFaraSediu = firme.filter((f) => !f.judet).length;
+
+/** Instituții publice, companii de stat și privat: aceleași măsuri pentru fiecare grup */
+export const GRUPURI = [
+  { cheie: 'institutie', eticheta: 'Instituții publice', tipuri: ['institutie-publica'] },
+  { cheie: 'companie-de-stat', eticheta: 'Companii de stat', tipuri: ['companie-de-stat'] },
+  { cheie: 'privat', eticheta: 'Firme și organizații private', tipuri: ['companie', 'sucursala', 'ong', 'partid', 'institutie-privata'] },
+] as const;
+export const comparatie = () => GRUPURI.map((g) => {
+  const lista = brese.filter((b) => (g.tipuri as readonly string[]).includes(firma(b.firma).tip));
+  const n = lista.length;
+  const cate = (f: (b: (typeof lista)[number]) => boolean) => lista.filter(f).length;
+  const am = amenzi.filter((a) => (g.tipuri as readonly string[]).includes(firma(a.firma).tip));
+  const rev = revendicari.filter((r) => (g.cheie === 'privat' ? !r.sector_public : r.sector_public === g.cheie)).length;
+  return {
+    ...g, n, entitati: new Set(lista.map((b) => b.firma)).size, revendicari: rev,
+    atac: cate((b) => CAUZE_ATAC.includes(b.cauza)),
+    eroare: cate((b) => ['acces-intern', 'destinatar-gresit', 'documente-pierdute', 'expunere-publica'].includes(b.cauza)),
+    grav: cate((b) => b.risc === 'foarte-ridicat' || b.risc === 'ridicat'),
+    cnp: cate((b) => b.date_expuse.includes('cnp') || b.date_expuse.includes('act-identitate')),
+    nespecificat: cate((b) => b.date_expuse.includes('nespecificat')),
+    notificate: cate((b) => b.notificata_anspdcp === true),
+    plangeri: cate((b) => b.notificata_anspdcp === false),
+    cuNotificare: cate((b) => b.notificata_anspdcp !== undefined),
+    cuNumar: cate((b) => /\d/.test(b.persoane ?? '') || /o persoan/.test(b.persoane ?? '')),
+    amenzi: am.length, sumaAmenzi: am.reduce((s, a) => s + a.suma_lei, 0),
+  };
+});

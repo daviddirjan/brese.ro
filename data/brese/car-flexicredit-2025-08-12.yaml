@@ -4,7 +4,7 @@ titlu: "Angajata unei școli a folosit emailul școlii pentru a obține 17 împr
 cauza: acces-intern
 risc: mediu
 date_expuse: [identificare, financiar]
-persoane: "17 împrumuturi frauduloase"
+persoane: "persoanele în numele cărora s-au acordat 17 credite fără acordul lor"
 notificata_anspdcp: false
 ce_s_a_intamplat: "O angajată a unei școli a folosit adresa de email a școlii pentru a obține 17 împrumuturi de la casa de ajutor reciproc."
 ce_date: "Date de identificare și financiare ale membrilor."

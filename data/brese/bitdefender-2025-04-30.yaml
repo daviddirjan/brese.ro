@@ -4,6 +4,7 @@ titlu: "Eroare de programare într-o actualizare, care a dezvăluit numele și e
 cauza: vulnerabilitate
 risc: mediu
 date_expuse: [contact]
+persoane: "număr semnificativ, necuantificat public"
 notificata_anspdcp: true
 ce_s_a_intamplat: "O eroare de programare într-o actualizare a unui produs de securitate pentru email a dezvăluit date ale clienților."
 ce_date: "Nume, prenume și adresă de email."
