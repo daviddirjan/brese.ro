@@ -1,0 +1,25 @@
+firma: bt-direct
+data: 2026-11-16
+titlu: Documente de asigurare trimise altor persoane decât destinatarii autorizați, timp de 3 luni
+risc: mediu
+date_expuse: [identificare]
+persoane: număr semnificativ, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  În calitate de împuternicit al asigurătorului Metropolitan Life Asigurări (Metlife Europe D.A.C. Dublin
+  Sucursala București), operatorul a transmis documentație de asigurare altor persoane decât destinatarii
+  autorizați. Dezvăluirea și accesul neautorizat au durat 3 luni. ANSPDCP a constatat încălcarea art. 32
+  din GDPR.
+ce_date: Nume, prenume, data nașterii și numărul certificatului de asigurare.
+ce_a_facut_firma: >-
+  Incidentul a fost notificat la ANSPDCP de operatorul de date (Metlife), conform art. 33 din GDPR.
+  ANSPDCP a dispus monitorizarea activităților de prelucrare ale persoanelor care acționează sub
+  autoritatea împuternicitului.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.11.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_16_11_2026&lang=ro
+    data: 2026-11-16
+    tip: oficial
+revizuit: 2026-12-20

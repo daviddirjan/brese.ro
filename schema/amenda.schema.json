@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Amendă / sancțiune",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["firma", "autoritate", "data", "suma_lei", "articole", "motiv", "stare", "url"],
+  "properties": {
+    "firma": { "type": "string" },
+    "bresa": { "type": "string" },
+    "autoritate": { "enum": ["ANSPDCP", "DNSC", "ANCOM", "ASF", "BNR"] },
+    "data": { "type": "string", "format": "date", "description": "Data comunicatului" },
+    "suma_lei": { "type": "integer", "minimum": 0 },
+    "suma_eur": { "type": "integer", "minimum": 0 },
+    "articole": { "type": "string" },
+    "motiv": { "type": "string", "minLength": 10 },
+    "stare": { "enum": ["necunoscuta", "definitiva", "contestata", "anulata", "redusa"] },
+    "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+  }
+}

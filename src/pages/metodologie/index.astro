@@ -1,0 +1,45 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import { OPERATOR } from '../../config';
+---
+<Baza titlu="Metodologie și surse" descriere="Cum alegem, verificăm și clasificăm breșele de date din registru.">
+  <div class="text">
+  <h1>Metodologie și surse</h1>
+  <p>Registrul adună breșele de securitate și expunerile de date personale care privesc firme și instituții din România și care au fost făcute publice. Este un proiect informativ, operat de {OPERATOR.nume}. Nu este un registru oficial și nu este complet.</p>
+
+  <h2 id="surse">De unde vin datele</h2>
+  <ul>
+    <li><strong>ANSPDCP</strong>: comunicatele de presă privind sancțiunile pentru încălcarea securității datelor.</li>
+    <li><strong>DNSC</strong>: alertele și comunicatele despre incidente de securitate cibernetică.</li>
+    <li><strong>Bursa de Valori București</strong>: raportările curente ale firmelor listate.</li>
+    <li><strong>Firmele</strong>: comunicate oficiale și emailuri trimise clienților (publicăm doar conținutul, fără datele destinatarului).</li>
+    <li><strong>Presa</strong>: articole care citează o sursă identificabilă.</li>
+    <li><strong><a href="https://www.ransomware.live">ransomware.live</a></strong>: revendicările publicate de grupurile ransomware. Le marcăm întotdeauna ca neconfirmate până când firma sau o autoritate confirmă incidentul. Mulțumim proiectului ransomware.live pentru datele puse la dispoziție.</li>
+  </ul>
+  <p>Fiecare fișă are cel puțin o sursă cu link. Nu descărcăm, nu publicăm și nu indicăm unde se găsesc datele scurse.</p>
+
+  <h2 id="date">Datele din fișe</h2>
+  <ul>
+    <li>Data fișei este data anunțului oficial sau a primei publicări. Pentru cazurile preluate din comunicatele ANSPDCP, aceasta este data comunicatului, nu data incidentului.</li>
+    <li>Data incidentului și data detectării apar doar dacă sursa le dă exact. Doar atunci calculăm câte zile au trecut până la anunț.</li>
+    <li>Descriem datele „care ar fi putut fi expuse”, exact cum le prezintă sursa. Nu facem presupuneri.</li>
+    <li>Persoanele fizice (inclusiv PFA-urile) nu sunt incluse, chiar dacă au fost amendate.</li>
+  </ul>
+
+  <h2 id="risc">Cum estimăm riscul</h2>
+  <p>Riscul este o estimare editorială a prejudiciului posibil pentru o persoană afectată. Nu este o evaluare oficială și nu stabilește răspunderea juridică a firmei.</p>
+  <ul>
+    <li><strong>Foarte ridicat</strong>: date medicale sau alte date sensibile, împreună cu CNP ori date din actul de identitate.</li>
+    <li><strong>Ridicat</strong>: CNP, act de identitate, date bancare sau financiare, parole ori acces la conturi.</li>
+    <li><strong>Mediu</strong>: date de identificare și contact, fără date financiare sau de identitate.</li>
+    <li><strong>Scăzut</strong>: date puține și greu de folosit pentru fraudă (de exemplu doar adresa de email).</li>
+  </ul>
+  <p>Eticheta „amploare neconfirmată” înseamnă că numărul exact de persoane afectate nu a fost făcut public.</p>
+
+  <h2 id="corecturi">Corecturi și drept la replică</h2>
+  <p>Firmele și persoanele vizate pot cere corectarea sau completarea unei fișe prin <a href="/semnaleaza/">formularul de semnalare</a>, cu o sursă. Verificăm fiecare cerere manual. Corecturile se văd în istoricul public al proiectului. Nimic nu se publică automat.</p>
+
+  <h2 id="licente">Licențe</h2>
+  <p>Codul site-ului este publicat sub licența MIT. Datele din registru sunt publicate sub licența CC BY 4.0: le poți refolosi cu mențiunea sursei. Denumirile și siglele firmelor aparțin proprietarilor lor și sunt folosite doar pentru identificare.</p>
+  </div>
+</Baza>

@@ -1,0 +1,61 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, basename } from 'node:path';
+import { parse } from 'yaml';
+
+export type Sursa = { publicatie: string; titlu: string; url?: string; data: string; tip: string; arhiva?: string };
+export type Firma = { id: string; nume: string; nume_scurt: string; tip: string; sector: string; etichete: string[]; cui?: string; site?: string; email_dpo?: string; logo?: string };
+export type Bresa = {
+  id: string; firma: string; data: string; incident?: string; detectare?: string; titlu: string; risc: Risc;
+  date_expuse: string[]; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;
+  ce_a_facut_firma: string; amploare_neconfirmata: boolean; furnizor?: string; ransomware?: { grup: string; confirmat: boolean };
+  surse: Sursa[]; revizuit: string;
+};
+export type Amenda = { id: string; firma: string; bresa?: string; autoritate: string; data: string; suma_lei: number; suma_eur?: number; articole: string; motiv: string; stare: string; url: string };
+export type Risc = 'foarte-ridicat' | 'ridicat' | 'mediu' | 'scazut';
+
+const citeste = <T>(dir: string): T[] =>
+  readdirSync(join(process.cwd(), 'data', dir))
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => ({ id: basename(f, '.yaml'), ...parse(readFileSync(join(process.cwd(), 'data', dir, f), 'utf8'), { schema: 'core' }) }) as T);
+
+export const firme = citeste<Firma>('firme').sort((a, b) => a.nume_scurt.localeCompare(b.nume_scurt, 'ro'));
+export const brese = citeste<Bresa>('brese').sort((a, b) => b.data.localeCompare(a.data));
+export const amenzi = citeste<Amenda>('amenzi').sort((a, b) => b.data.localeCompare(a.data));
+
+export const firma = (id: string) => firme.find((f) => f.id === id)!;
+export const breseFirma = (id: string) => brese.filter((b) => b.firma === id || b.furnizor === id);
+export const amenziFirma = (id: string) => amenzi.filter((a) => a.firma === id);
+export const amendaBresa = (id: string) => amenzi.find((a) => a.bresa === id);
+
+export const RISC: Record<Risc, { eticheta: string; ordine: number }> = {
+  'foarte-ridicat': { eticheta: 'Foarte ridicat', ordine: 4 },
+  ridicat: { eticheta: 'Ridicat', ordine: 3 },
+  mediu: { eticheta: 'Mediu', ordine: 2 },
+  scazut: { eticheta: 'Scăzut', ordine: 1 },
+};
+
+export const SECTOR: Record<string, string> = {
+  administratie: 'Administrație publică', alimentatie: 'Alimentație', bancar: 'Bancar', comert: 'Comerț',
+  educatie: 'Educație', energie: 'Energie', financiar: 'Financiar nebancar', 'jocuri-noroc': 'Jocuri de noroc',
+  politic: 'Politic', sanatate: 'Sănătate', asigurari: 'Asigurări', servicii: 'Servicii', sport: 'Sport',
+  tehnologie: 'Tehnologie', telecom: 'Telecomunicații', transport: 'Transport', turism: 'Turism',
+  utilitati: 'Utilități', altele: 'Alte domenii',
+};
+
+export const DATE_EXPUSE: Record<string, string> = {
+  cnp: 'CNP', 'act-identitate': 'Act de identitate', sanatate: 'Date medicale', financiar: 'Date bancare și financiare',
+  card: 'Card bancar', parola: 'Parole', cont: 'Conturi de utilizator', contact: 'Date de contact', adresa: 'Adresă',
+  angajare: 'Date de angajare', identificare: 'Date de identificare', sensibile: 'Date sensibile (religie, copii etc.)',
+};
+
+export const ETICHETA: Record<string, string> = {
+  bvb: 'Listată la BVB', bet: 'Indicele BET', 'ca-peste-1-mld': 'Cifră de afaceri peste 1 mld lei',
+  'institutie-publica': 'Instituție publică', 'companie-de-stat': 'Companie de stat',
+};
+
+const LUNI = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
+export const dataRo = (d: string) => { const [a, l, z] = d.split('-'); return `${Number(z)} ${LUNI[Number(l) - 1]} ${a}`; };
+export const zile = (de: string, pana: string) => Math.round((Date.parse(pana) - Date.parse(de)) / 86400000);
+export const lei = (n: number) => n.toLocaleString('ro-RO');
+export const urlBresa = (b: Bresa) => `/bresa/${b.id}/`;
+export const urlFirma = (id: string) => `/firma/${id}/`;

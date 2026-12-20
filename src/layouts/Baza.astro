@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { NUME_SITE, DESCRIERE, OPERATOR, GITHUB_REPO, SITE_URL } from '../config';
+interface Props { titlu?: string; descriere?: string; jsonld?: object }
+const { titlu, descriere = DESCRIERE, jsonld } = Astro.props;
+const titluComplet = !titlu ? `${NUME_SITE}: registru public` : `${titlu} | ${NUME_SITE}`.length <= 70 ? `${titlu} | ${NUME_SITE}` : titlu;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const nav = [['/brese/', 'Breșe'], ['/firme/', 'Firme'], ['/amenzi/', 'Amenzi'], ['/ghiduri/', 'Ce poți face'], ['/semnaleaza/', 'Semnalează']];
+---
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titluComplet}</title>
+  <meta name="description" content={descriere} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title={NUME_SITE} href="/rss.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={titluComplet} />
+  <meta property="og:description" content={descriere} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="ro_RO" />
+  <meta name="theme-color" content="#0f172a" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+  <a class="sari" href="#continut">Sari la conținut</a>
+  <header class="antet">
+    <div class="cutie antet-rand">
+      <a class="marca" href="/"><span class="marca-punct" aria-hidden="true"></span>{NUME_SITE}</a>
+      <nav aria-label="Navigare principală">
+        <ul>{nav.map(([href, text]) => <li><a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{text}</a></li>)}</ul>
+      </nav>
+    </div>
+  </header>
+  <main id="continut" class="cutie" data-pagefind-body>
+    <slot />
+  </main>
+  <footer class="subsol">
+    <div class="cutie subsol-grila">
+      <div>
+        <p><strong>{NUME_SITE}</strong> este un registru informativ, parțial și actualizat manual. Lipsa unei firme nu înseamnă că nu a avut o breșă.</p>
+        <p>Operat de <a href={OPERATOR.url}>{OPERATOR.nume}</a>. Nu vindem nimic pe acest site.</p>
+      </div>
+      <ul>
+        <li><a href="/metodologie/">Metodologie și surse</a></li>
+        <li><a href="/confidentialitate/">Confidențialitate</a></li>
+        <li><a href="/date/">Date deschise (JSON, CSV)</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+        {GITHUB_REPO && <li><a href={GITHUB_REPO}>Cod sursă pe GitHub</a></li>}
+      </ul>
+      <p class="mic">Cod sub licența MIT, date sub licența CC BY 4.0. Denumirile și siglele firmelor aparțin proprietarilor lor și sunt folosite doar pentru identificare. Date despre revendicări ransomware: <a href="https://www.ransomware.live">ransomware.live</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

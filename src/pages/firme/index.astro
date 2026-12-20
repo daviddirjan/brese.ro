@@ -1,0 +1,14 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import Logo from '../../components/Logo.astro';
+import { firme, breseFirma, amenziFirma, urlFirma, SECTOR } from '../../lib/date';
+---
+<Baza titlu="Firme și instituții" descriere="Firmele și instituțiile din România cu breșe de date sau amenzi GDPR documentate.">
+  <h1>Firme și instituții</h1>
+  <p class="intro">{firme.length} firme și instituții cu cel puțin o breșă sau o amendă documentată.</p>
+  <ul class="grila-firme">
+    {firme.map((f) => { const n = breseFirma(f.id).length; const a = amenziFirma(f.id).length; return (
+      <li><a href={urlFirma(f.id)}><Logo firma={f} /><span><strong>{f.nume_scurt}</strong><small>{SECTOR[f.sector]} · {n === 1 ? '1 breșă' : `${n} breșe`}{a ? ` · ${a === 1 ? '1 amendă' : `${a} amenzi`}` : ''}</small></span></a></li>
+    ); })}
+  </ul>
+</Baza>

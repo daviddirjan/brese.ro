@@ -1,0 +1,28 @@
+firma: expert-petroleum-solutions
+data: 2026-12-11
+titlu: Atac cibernetic asupra infrastructurii IT, cu acces neautorizat la datele unui număr semnificativ de persoane
+risc: foarte-ridicat
+date_expuse: [cnp, act-identitate, sanatate, financiar, contact, adresa, angajare]
+persoane: număr semnificativ, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  În urma unui atac cibernetic asupra infrastructurii operatorului, confidențialitatea datelor a fost
+  compromisă și a avut loc un acces neautorizat la datele unui număr semnificativ de persoane vizate.
+  ANSPDCP a constatat încălcarea art. 32 din GDPR (măsuri de securitate insuficiente).
+ce_date: >-
+  Nume, prenume, CNP, data și locul nașterii, cetățenie, stare civilă, seria și numărul actului de
+  identitate și al pașaportului, adrese, telefon, email, date privind angajarea și studiile, imagine,
+  semnătură, adresă IP, participații, certificate de calificare, decizii de pensionare, fișe de
+  aptitudine medicală și alte date privind sănătatea, date privind tranzacții financiare.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus monitorizarea și
+  jurnalizarea accesului la infrastructura IT, cu păstrarea jurnalelor cel puțin 30 de zile și copii de
+  siguranță, iar accesul extern doar prin VPN și autentificare multifactor.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 11.12.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_11_12_2026&lang=ro
+    data: 2026-12-11
+    tip: oficial
+revizuit: 2026-12-20

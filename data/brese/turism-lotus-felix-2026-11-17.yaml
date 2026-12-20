@@ -1,0 +1,26 @@
+firma: turism-lotus-felix
+data: 2026-11-17
+titlu: Atac ransomware printr-o conexiune la distanță fără autentificare multifactor
+risc: ridicat
+date_expuse: [contact, cont, sanatate]
+persoane: număr semnificativ de angajați și clienți, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  Un atac de tip ransomware asupra infrastructurii IT, realizat prin exploatarea unei conexiuni la
+  distanță fără autentificare multifactor, a dus la acces neautorizat la datele unui număr semnificativ
+  de persoane vizate (angajați și clienți). ANSPDCP a constatat încălcarea art. 32 din GDPR.
+ce_date: >-
+  Date de identificare și contact, date despre rezervări și cazare, programări la servicii SPA și
+  wellness, date de facturare și contabile, date contractuale, adrese de email, conturi de utilizator și
+  drepturi de acces, precum și informații privind sănătatea, acolo unde acestea au fost colectate prin
+  serviciile SPA și wellness.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 17.11.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_17_11_2026&lang=ro
+    data: 2026-11-17
+    tip: oficial
+revizuit: 2026-12-20

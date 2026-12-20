@@ -1,0 +1,23 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import { amenzi, firma, urlFirma, dataRo, lei } from '../../lib/date';
+const total = amenzi.reduce((s, a) => s + a.suma_lei, 0);
+const totalEur = amenzi.reduce((s, a) => s + (a.suma_eur ?? 0), 0);
+---
+<Baza titlu="Amenzi pentru breșe de securitate" descriere="Amenzile aplicate de ANSPDCP firmelor din România pentru măsuri de securitate insuficiente și breșe de date.">
+  <h1>Amenzi pentru breșe de securitate</h1>
+  <p class="intro">Sancțiuni aplicate de ANSPDCP pentru încălcarea securității datelor (în principal art. 32 GDPR), preluate din comunicatele oficiale. Sumele sunt cele stabilite inițial. Amenzile pot fi contestate în instanță, iar suma finală se poate schimba.</p>
+  <div class="cifre">
+    <div class="cifra"><b>{lei(total)} lei</b><span>total amenzi înregistrate (aprox. {lei(totalEur)} euro)</span></div>
+    <div class="cifra"><b>{amenzi.length}</b><span>cazuri</span></div>
+  </div>
+  <div class="tabel-scroll"><table>
+    <thead><tr><th>Data</th><th>Firmă</th><th>Motiv</th><th>Articole GDPR</th><th>Sumă</th></tr></thead>
+    <tbody>{amenzi.map((a) => <tr>
+      <td><a href={a.url} rel="noopener">{dataRo(a.data)}</a></td>
+      <td><a href={a.bresa ? `/bresa/${a.bresa}/` : urlFirma(a.firma)}>{firma(a.firma).nume_scurt}</a></td>
+      <td>{a.motiv}</td><td>{a.articole}</td>
+      <td class="suma">{lei(a.suma_lei)} lei{a.suma_eur && <><br /><small>{lei(a.suma_eur)} euro</small></>}</td>
+    </tr>)}</tbody>
+  </table></div>
+</Baza>

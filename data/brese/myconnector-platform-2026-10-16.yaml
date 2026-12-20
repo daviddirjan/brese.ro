@@ -1,0 +1,23 @@
+firma: myconnector-platform
+data: 2026-10-16
+titlu: Atac cibernetic asupra unui server de test care conținea date personale reale
+risc: ridicat
+date_expuse: [cnp, act-identitate, contact]
+persoane: număr semnificativ, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  Un atac cibernetic asupra serverului de test al operatorului a permis unei terțe părți accesul la date
+  personale. În teste au fost folosite date personale reale în locul unor date fictive, ceea ce a mărit
+  impactul. ANSPDCP a constatat încălcarea art. 32 din GDPR.
+ce_date: Adrese de email, numere de telefon, nume, CNP, seria și numărul actului de identitate.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus o procedură internă prin
+  care în mediile de dezvoltare și testare se folosesc doar date fictive.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.10.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_16.10.2026&lang=ro
+    data: 2026-10-16
+    tip: oficial
+revizuit: 2026-12-20

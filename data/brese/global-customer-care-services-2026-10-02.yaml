@@ -1,0 +1,27 @@
+firma: global-customer-care-services
+data: 2026-10-02
+titlu: Atac cibernetic cu acces neautorizat la datele angajaților și foștilor angajați
+risc: ridicat
+date_expuse: [act-identitate, financiar, contact, adresa, angajare]
+persoane: număr semnificativ (angajați, foști angajați și alte persoane), necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  Un atac cibernetic asupra infrastructurii operatorului a afectat confidențialitatea și disponibilitatea
+  datelor și a dus la acces neautorizat la datele unui număr semnificativ de persoane vizate. ANSPDCP a
+  constatat încălcarea art. 32 din GDPR.
+ce_date: >-
+  Nume, prenume, date de contact, studii și certificări profesionale, salariu și alte beneficii, date din
+  actul de identitate, cont bancar și date de plată, istoric profesional, date de domiciliu și din
+  permisul de ședere, date de contact ale reprezentanților.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus sisteme de monitorizare și
+  jurnalizare a accesului, cu păstrarea jurnalelor cel puțin 30 de zile și copii de siguranță ale
+  acestora.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 02.10.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_02_10_2026&lang=ro
+    data: 2026-10-02
+    tip: oficial
+revizuit: 2026-12-20

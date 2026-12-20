@@ -1,0 +1,24 @@
+firma: ing-bank
+data: 2026-11-04
+titlu: Un angajat a accesat informații bancare ale clienților în afara atribuțiilor de serviciu
+risc: ridicat
+date_expuse: [financiar]
+persoane: număr semnificativ de clienți, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  Din cauza unor drepturi de acces configurate greșit și prea largi, un angajat a accesat informații
+  bancare ale unui număr semnificativ de clienți, în afara atribuțiilor sale de serviciu. ANSPDCP a
+  constatat încălcarea art. 32 din GDPR.
+ce_date: Coduri de client, soldurile conturilor bancare, venituri lunare și alte informații despre tranzacții.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus verificarea periodică a
+  procedurilor interne de acordare și folosire a drepturilor de acces și instruirea periodică a
+  personalului.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 04.11.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_04_11_2026&lang=ro
+    data: 2026-11-04
+    tip: oficial
+revizuit: 2026-12-20

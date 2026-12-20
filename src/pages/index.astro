@@ -1,0 +1,21 @@
+---
+import Baza from '../layouts/Baza.astro';
+import RandBresa from '../components/RandBresa.astro';
+import { brese, firme, amenzi, RISC, lei } from '../lib/date';
+const grave = brese.filter((b) => RISC[b.risc].ordine >= 3).slice(0, 4);
+const totalLei = amenzi.reduce((s, a) => s + a.suma_lei, 0);
+---
+<Baza>
+  <h1>Ce firme din România au expus date personale</h1>
+  <p class="intro">Un registru public al breșelor de securitate, construit doar din surse verificabile: comunicatele ANSPDCP, alertele DNSC, raportările către bursă, anunțurile firmelor și presa. Fiecare fișă are sursele la vedere.</p>
+  <div class="cifre">
+    <div class="cifra"><b>{brese.length}</b><span>breșe documentate</span></div>
+    <div class="cifra"><b>{firme.length}</b><span>firme și instituții</span></div>
+    <div class="cifra"><b>{lei(totalLei)} lei</b><span>amenzi ANSPDCP înregistrate</span></div>
+  </div>
+  <h2>Cele mai grave cazuri recente</h2>
+  <ul class="lista">{grave.map((b) => <RandBresa bresa={b} />)}</ul>
+  <h2>Ultimele breșe adăugate</h2>
+  <ul class="lista">{brese.slice(0, 10).map((b) => <RandBresa bresa={b} />)}</ul>
+  <p><a href="/brese/">Vezi tot registrul, cu căutare și filtre →</a></p>
+</Baza>

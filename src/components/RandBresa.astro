@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+import Risc from './Risc.astro';
+import { firma, dataRo, urlBresa, DATE_EXPUSE, type Bresa } from '../lib/date';
+interface Props { bresa: Bresa }
+const { bresa } = Astro.props;
+const f = firma(bresa.firma);
+---
+<li class="rand" data-an={bresa.data.slice(0, 4)} data-risc={bresa.risc} data-sector={f.sector} data-text={`${f.nume} ${f.nume_scurt} ${bresa.titlu}`.toLowerCase()}>
+  <time datetime={bresa.data}>{dataRo(bresa.data)}</time>
+  <Logo firma={f} />
+  <a class="rand-link" href={urlBresa(bresa)}>
+    <strong>{f.nume_scurt}</strong>
+    <span>{bresa.date_expuse.slice(0, 3).map((d) => DATE_EXPUSE[d]).join(', ')}</span>
+  </a>
+  <Risc risc={bresa.risc} />
+</li>

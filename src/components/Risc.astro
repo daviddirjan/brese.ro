@@ -1,0 +1,6 @@
+---
+import { RISC, type Risc } from '../lib/date';
+interface Props { risc: Risc }
+const { risc } = Astro.props;
+---
+<a class={`risc risc-${risc}`} href="/metodologie/#risc" title="Estimare editorială, vezi criteriile">{RISC[risc].eticheta}</a>

@@ -1,0 +1,19 @@
+name: Breșă nouă
+description: Propune o breșă de securitate care lipsește din registru
+title: "[Breșă] "
+labels: [candidat]
+body:
+  - type: markdown
+    attributes:
+      value: "**Nu include date personale** (nume, emailuri, CNP) și nu pune linkuri către date scurse."
+  - type: input
+    id: firma
+    attributes: { label: Firma sau instituția }
+    validations: { required: true }
+  - type: input
+    id: sursa
+    attributes: { label: Link către sursă (comunicat, articol, raportare BVB) }
+    validations: { required: true }
+  - type: textarea
+    id: detalii
+    attributes: { label: "Ce s-a întâmplat, pe scurt" }

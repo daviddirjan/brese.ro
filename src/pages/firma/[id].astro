@@ -1,0 +1,30 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import Logo from '../../components/Logo.astro';
+import RandBresa from '../../components/RandBresa.astro';
+import { firme, breseFirma, amenziFirma, dataRo, lei, SECTOR, ETICHETA, type Firma } from '../../lib/date';
+export const getStaticPaths = () => firme.map((f) => ({ params: { id: f.id }, props: { f } }));
+const { f } = Astro.props as { f: Firma };
+const lista = breseFirma(f.id);
+const amz = amenziFirma(f.id);
+const etichete = [f.tip === 'institutie-publica' || f.tip === 'companie-de-stat' ? f.tip : null, ...f.etichete].filter(Boolean) as string[];
+---
+<Baza titlu={`${f.nume_scurt}: breșe și amenzi`} descriere={`Istoricul breșelor de securitate și al amenzilor GDPR pentru ${f.nume}.`}>
+  <div class="fisa-cap">
+    <Logo firma={f} marime={64} />
+    <div>
+      <h1 style="margin:0">{f.nume}</h1>
+      <div class="meta"><span>{SECTOR[f.sector]}</span>{f.cui && <span>CUI {f.cui}</span>}{f.site && <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a>}</div>
+    </div>
+  </div>
+  {etichete.length > 0 && <ul class="etichete">{etichete.map((e) => <li>{ETICHETA[e]}</li>)}</ul>}
+  <h2>{lista.length === 1 ? '1 breșă documentată' : `${lista.length} breșe documentate`}</h2>
+  {lista.length ? <ul class="lista">{lista.map((b) => <RandBresa bresa={b} />)}</ul> : <p>Nicio breșă documentată în registru.</p>}
+  {amz.length > 0 && <>
+    <h2>Amenzi</h2>
+    <div class="tabel-scroll"><table>
+      <thead><tr><th>Data</th><th>Autoritate</th><th>Motiv</th><th>Sumă</th></tr></thead>
+      <tbody>{amz.map((a) => <tr><td>{dataRo(a.data)}</td><td><a href={a.url} rel="noopener">{a.autoritate}</a></td><td>{a.motiv}</td><td class="suma">{lei(a.suma_lei)} lei</td></tr>)}</tbody>
+    </table></div>
+  </>}
+</Baza>

@@ -1,0 +1,23 @@
+firma: auchan-romania
+data: 2026-10-30
+titlu: Cont de administrator compromis într-un atac cibernetic asupra unui sistem de securitate
+risc: ridicat
+date_expuse: [cont, parola, contact]
+persoane: număr semnificativ de utilizatori interni, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  Un atac cibernetic a compromis un cont de administrator al unuia dintre sistemele de securitate ale
+  operatorului. La acel moment nu existau cerințe specifice de acces securizat pentru echipamentele de
+  stocare în rețea. ANSPDCP a constatat încălcarea art. 32 din GDPR.
+ce_date: Cont de utilizator, nume, prenume, adresă de email și parolă ale utilizatorilor interni.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus ca accesul IT să fie
+  permis doar din rețeaua internă, iar accesul extern doar prin VPN și autentificare multifactor.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 30.10.2026
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_30_10_2026&lang=ro
+    data: 2026-10-30
+    tip: oficial
+revizuit: 2026-12-20

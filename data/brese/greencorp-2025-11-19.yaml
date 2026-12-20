@@ -1,0 +1,28 @@
+firma: greencorp
+data: 2025-11-19
+titlu: Baza de date criptată în urma unui atac cibernetic, cu acces la toate datele angajaților
+risc: foarte-ridicat
+date_expuse: [cnp, act-identitate, sanatate, financiar, contact, angajare, sensibile]
+persoane: număr semnificativ, necuantificat public
+notificata_anspdcp: true
+ce_s_a_intamplat: >-
+  În urma unui atac cibernetic, baza de date a operatorului a fost criptată, accesul a fost restricționat
+  și sistemul informatic a fost perturbat. Atacatorul a avut acces la întreaga bază de date. ANSPDCP a
+  constatat încălcarea art. 32 din GDPR.
+ce_date: >-
+  Datele angajaților: nume, prenume, data nașterii, CNP, numărul copiilor și CNP-urile acestora, studii,
+  cetățenie, religie, seria și numărul actului de identitate, date de contact, date din contractul de
+  muncă, salariu și date financiare, conturi bancare, pontaje, concedii medicale, fluturași de salariu,
+  CNP-urile persoanelor în întreținere.
+ce_a_facut_firma: >-
+  A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus autentificare
+  multifactor pentru toate conturile de utilizator și de administrator cu acces la distanță și o
+  politică de complexitate a parolelor.
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 19.11.2025
+    url: https://www.dataprotection.ro/?page=Comunicat_Presa_19.11.2025&lang=ro
+    data: 2025-11-19
+    tip: oficial
+revizuit: 2026-12-20

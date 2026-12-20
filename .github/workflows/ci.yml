@@ -1,0 +1,37 @@
+name: Verificare
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validează datele (schemă + legături între fișiere)
+        run: npm run valideaza
+      - name: Verifică tipurile
+        run: npx astro check
+      - name: Construiește site-ul
+        run: npm run build
+      - name: Validează HTML
+        run: npm run verifica-html
+      - name: Verifică linkurile externe (sursele)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 3 --accept 200,201,204,301,302,403,429 'dist/**/*.html'
+          fail: false
+      - name: Caută secrete
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,15 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import { EMAIL_CONTACT } from '../../config';
+---
+<Baza titlu="Semnalează o breșă sau o corectură" descriere="Trimite-ne o breșă de date care lipsește din registru sau o corectură la o fișă.">
+  <div class="text">
+  <h1>Semnalează o breșă sau o corectură</h1>
+  <p>Ai primit un email de la o firmă despre un incident de securitate? Ai găsit o greșeală într-o fișă? Trimite-ne informația, împreună cu sursa: un link sau textul emailului primit.</p>
+  <p class="avertisment"><strong>Nu ne trimite date personale</strong>: șterge numele tău, adresa, CNP-ul și orice alt identificator din textul emailului înainte să ni-l trimiți. Nu ne trimite niciodată fișiere cu date scurse.</p>
+  <p>Fiecare semnalare este verificată manual înainte de publicare. Firmele care vor să corecteze o fișă primesc răspuns.</p>
+  {EMAIL_CONTACT
+    ? <p>Scrie-ne la <a href={`mailto:${EMAIL_CONTACT}`}>{EMAIL_CONTACT}</a>.</p>
+    : <p><em>Formularul de semnalare va fi disponibil în curând.</em></p>}
+  </div>
+</Baza>
