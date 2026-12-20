@@ -30,8 +30,8 @@ const rezumat = (b: Bresa) => {
 <Baza acasa>
   <section class="erou">
     <div class="erou-logo" set:html={amprenta} />
-    <h1 class="erou-titlu"><span class="sr">brese.ro</span>{[...'brese.ro'].map((c, i) => <span class="litera" style={`--i:${i}`} aria-hidden="true">{c}</span>)}</h1>
-    <p class="erou-sub">{SUB.split(' ').map((c, i) => <><span class="cuvant" style={`--i:${i}`}>{c}</span>{' '}</>)}</p>
+    <h1 class="erou-titlu">brese.ro</h1>
+    <p class="erou-sub">{SUB}</p>
     <a class="erou-link" href="/metodologie/">Cum lucrăm <span aria-hidden="true">→</span></a>
   </section>
 
@@ -41,7 +41,7 @@ const rezumat = (b: Bresa) => {
       {grave.map((b, i) => { const f = firma(b.firma); return (
         <li style={`--i:${i}`}><a href={urlBresa(b)} class="card">
           <span class="card-firma"><Logo firma={f} marime={26} /><span>{f.nume_scurt}<Iconite etichete={[...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)]} /></span></span>
-          <strong class="card-titlu">{rezumat(b)}</strong>
+          <strong class="card-titlu" data-cenzurat>{rezumat(b)}</strong>
           <span class="card-meta"><span class={`risc r-${b.risc}`}><span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= RISC[b.risc].ordine }} />)}</span>{RISC[b.risc].eticheta}</span><time datetime={b.data}>{dataRo(b.data)}</time></span>
         </a></li>
       ); })}
@@ -50,3 +50,22 @@ const rezumat = (b: Bresa) => {
 
   <Explorator />
 </Baza>
+
+<script>
+  // Titlurile cardurilor apar „cenzurate” (bare negre), apoi se dezvăluie literă cu literă
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-cenzurat]').forEach((el, k) => {
+      const text = el.textContent ?? '';
+      const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+      const vizual = document.createElement('span'); vizual.setAttribute('aria-hidden', 'true');
+      const litere = [...text].map((c) => { const s = document.createElement('span'); s.className = 'cenzura'; s.textContent = c; vizual.append(s); return s; });
+      el.replaceChildren(sr, vizual);
+      let i = 0;
+      setTimeout(function pas() {
+        litere[i++]?.classList.remove('cenzura');
+        if (i < litere.length) setTimeout(pas, 32);
+      }, 1700 + k * 260);
+    });
+  }
+</script>
+
