@@ -260,7 +260,7 @@ h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
 .erou-titlu { font-family: var(--serif); font-weight: 650; font-size: clamp(3rem, 8vw, 5.25rem); letter-spacing: -.045em; line-height: .95; margin: 0 auto; max-width: none; }
 .erou-titlu span { color: inherit; }
 .erou-sub { font-family: var(--serif); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.4; color: var(--text); max-width: 25em; margin: 1.1rem auto 1rem; text-wrap: balance; }
-.erou-link { display: inline-flex; gap: .5rem; color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.erou-link { display: inline-block; color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
 .erou-link:hover { text-decoration-thickness: 2px; }
 
 .grave { margin-top: 2.75rem; }
@@ -283,8 +283,8 @@ h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
 .exp-bara { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; border-bottom: 1px solid var(--linie); }
 .taburi { display: flex; gap: 2.5rem; }
 .taburi [role="tab"] { appearance: none; background: none; border: 0; border-radius: 0; height: auto; padding: .5rem 0 1rem; font: inherit; font-size: 1.35rem; font-weight: 550; letter-spacing: -.015em; color: var(--text-3); cursor: pointer; display: inline-flex; align-items: center; gap: .65rem; }
-.taburi [role="tab"][aria-selected="true"] { color: var(--text); }
-.taburi [role="tab"][aria-selected="true"] .tab-text { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .4em; }
+.taburi [role="tab"] { margin-bottom: -1px; padding-bottom: .9rem; border-bottom: 1.5px solid transparent; }
+.taburi [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
 .taburi [role="tab"]:hover { color: var(--text); }
 .numar { font-size: .85rem; font-weight: 500; color: var(--text-2); background: var(--fundal-2); border: 1px solid var(--linie); border-radius: 6px; padding: .1rem .45rem; font-variant-numeric: tabular-nums; }
 .exp-actiuni { display: flex; align-items: center; gap: 1.5rem; padding-bottom: .75rem; flex: 0 1 34rem; }
