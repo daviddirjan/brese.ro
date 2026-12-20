@@ -1,26 +1,49 @@
 ---
 import Baza from '../layouts/Baza.astro';
-import ListaBrese from '../components/ListaBrese.astro';
-import Distributie from '../components/Distributie.astro';
-import { brese, firme, amenzi, RISC, lei } from '../lib/date';
-const grave = brese.filter((b) => RISC[b.risc].ordine >= 3).slice(0, 5);
-const totalLei = amenzi.reduce((s, a) => s + a.suma_lei, 0);
+import Logo from '../components/Logo.astro';
+import Iconite from '../components/Iconite.astro';
+import Explorator from '../components/Explorator.astro';
+import { brese, firma, RISC, dataRo, urlBresa, motiveRisc, eticheteFirma, amploareNeconfirmata, type Bresa } from '../lib/date';
+
+// Cele mai grave din cea mai scurtă fereastră recentă care are cel puțin 4 cazuri
+const azi = Date.parse(brese.map((b) => b.revizuit).sort().at(-1)!);
+const FERESTRE = [[30, 'ultimele 30 de zile'], [90, 'ultimele 3 luni'], [182, 'ultimele 6 luni'], [365, 'ultimul an']] as const;
+const recente = (zile: number) => brese.filter((b) => azi - Date.parse(b.data) <= zile * 864e5);
+const [zile, perioada] = FERESTRE.find(([z]) => recente(z).length >= 4) ?? FERESTRE[3];
+const grave = recente(zile).sort((a, b) => RISC[b.risc].ordine - RISC[a.risc].ordine || b.data.localeCompare(a.data)).slice(0, 4);
+
+// Titlul cardului: datele cele mai grave, pe scurt („CNP, act de identitate și date medicale”)
+const SCURT: Record<string, string> = {
+  cnp: 'CNP', 'act-identitate': 'act de identitate', sanatate: 'date medicale', financiar: 'date bancare', card: 'date de card',
+  parola: 'parole', cont: 'conturi', contact: 'contact', adresa: 'adresă', angajare: 'date de angajare', identificare: 'nume',
+  sensibile: 'date sensibile', imagine: 'imagini video', nespecificat: 'date încă neprecizate',
+};
+const rezumat = (b: Bresa) => {
+  const m = (motiveRisc(b).length ? motiveRisc(b) : b.date_expuse).slice(0, 3).map((d) => SCURT[d] ?? d);
+  const t = m.length > 1 ? `${m.slice(0, -1).join(', ')} și ${m.at(-1)}` : m[0];
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 ---
-<Baza>
-  <h1>Breșele de date personale din România, cu sursele la vedere.</h1>
-  <p class="intro">Registru public al incidentelor de securitate care au expus date ale clienților, angajaților sau cetățenilor. Fiecare fișă se bazează pe comunicate ANSPDCP, alerte DNSC, raportări la bursă, anunțuri ale firmelor sau presă.</p>
-  <ul class="cifre">
-    <li><b>{brese.length}</b><span>breșe documentate</span></li>
-    <li><b>{firme.length}</b><span>firme și instituții</span></li>
-    <li><b>{lei(Math.round(totalLei))} lei</b><span>amenzi ANSPDCP pentru securitate</span></li>
-  </ul>
+<Baza acasa>
+  <section class="erou">
+    <img src="/logo.svg" alt="" width="112" height="112" class="erou-logo" />
+    <h1 class="erou-titlu">brese<span>.ro</span></h1>
+    <p class="erou-sub">Registru public al breșelor de securitate și al datelor personale expuse în România</p>
+    <a class="erou-link" href="/metodologie/">Cum lucrăm <span aria-hidden="true">→</span></a>
+  </section>
 
-  <div class="titlu-sectiune"><h2>Pe niveluri de risc</h2><a href="/statistici/">Toate statisticile</a></div>
-  <Distributie brese={brese} />
+  <section class="grave" aria-labelledby="grave-titlu">
+    <h2 id="grave-titlu">Cele mai grave din {perioada}</h2>
+    <ul class="carduri">
+      {grave.map((b) => { const f = firma(b.firma); return (
+        <li><a href={urlBresa(b)} class="card">
+          <span class="card-firma"><Logo firma={f} marime={26} /><span>{f.nume_scurt}<Iconite etichete={[...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)]} /></span></span>
+          <strong class="card-titlu">{rezumat(b)}</strong>
+          <span class="card-meta"><span class={`risc r-${b.risc}`}><span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= RISC[b.risc].ordine }} />)}</span>{RISC[b.risc].eticheta}</span><time datetime={b.data}>{dataRo(b.data)}</time></span>
+        </a></li>
+      ); })}
+    </ul>
+  </section>
 
-  <div class="titlu-sectiune"><h2>Cele mai grave cazuri recente</h2></div>
-  <ListaBrese brese={grave} />
-
-  <div class="titlu-sectiune"><h2>Adăugate recent</h2><a href="/brese/">Toate breșele</a></div>
-  <ListaBrese brese={brese.slice(0, 10)} />
+  <Explorator />
 </Baza>

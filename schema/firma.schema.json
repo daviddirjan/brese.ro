@@ -63,11 +63,10 @@
       "uniqueItems": true,
       "items": {
         "enum": [
-          "bvb",
-          "capitalizare-peste-1-mld"
+          "bvb"
         ]
       },
-      "description": "bvb: acțiuni listate la Bursa de Valori București. capitalizare-peste-1-mld: capitalizare bursieră BVB peste 1 mld lei la data revizuirii."
+      "description": "bvb: acțiuni listate la Bursa de Valori București."
     },
     "cui": {
       "type": "string",
@@ -86,6 +85,25 @@
       "type": "string",
       "pattern": "^[a-z0-9-]+\\.(svg|png|webp)$",
       "description": "Fișier din public/logos/"
+    },
+    "cifra_afaceri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "an",
+        "lei"
+      ],
+      "properties": {
+        "an": {
+          "type": "integer",
+          "minimum": 2015
+        },
+        "lei": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Cifra de afaceri netă din bilanțul depus la ANAF (webservicesp.anaf.ro/bilant), pentru anul indicat"
     }
   }
 }

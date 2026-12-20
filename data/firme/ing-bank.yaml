@@ -6,3 +6,5 @@ sector: bancar
 etichete: []
 logo: ing-bank.svg
 site: https://ing.ro
+cui: "6151100"
+cifra_afaceri: {an: 2024, lei: 5719649639}

@@ -4,3 +4,5 @@ nume_scurt: "UniCredit Bank"
 tip: companie
 sector: bancar
 etichete: []
+cui: "361536"
+cifra_afaceri: {an: 2024, lei: 5275915713}

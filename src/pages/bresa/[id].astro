@@ -4,7 +4,7 @@ import Iconite from '../../components/Iconite.astro';
 import Logo from '../../components/Logo.astro';
 import Risc from '../../components/Risc.astro';
 import ListaBrese from '../../components/ListaBrese.astro';
-import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, ETICHETA, RISC, motiveRisc, type Bresa, eticheteFirma, amploareNeconfirmata, CONSTATARE } from '../../lib/date';
+import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, RISC, motiveRisc, type Bresa, eticheteFirma, amploareNeconfirmata, CONSTATARE } from '../../lib/date';
 import { SITE_URL, OPERATOR } from '../../config';
 export const getStaticPaths = () => brese.map((b) => ({ params: { id: b.id }, props: { b } }));
 const { b } = Astro.props as { b: Bresa };

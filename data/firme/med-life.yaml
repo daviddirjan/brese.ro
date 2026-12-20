@@ -3,4 +3,6 @@ nume: "Med Life S.A."
 nume_scurt: "MedLife"
 tip: companie
 sector: sanatate
-etichete: [bvb, capitalizare-peste-1-mld]
+etichete: [bvb]
+cui: "8422035"
+cifra_afaceri: {an: 2025, lei: 779671690}

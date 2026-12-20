@@ -3,4 +3,6 @@ nume: "S.P.E.E.H. HIDROELECTRICA SA"
 nume_scurt: "Hidroelectrica"
 tip: companie-de-stat
 sector: energie
-etichete: [bvb, capitalizare-peste-1-mld]
+etichete: [bvb]
+cui: "13267213"
+cifra_afaceri: {an: 2025, lei: 9758404582}

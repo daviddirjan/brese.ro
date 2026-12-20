@@ -1,6 +1,8 @@
 id: cez-vanzare
 nume: "CEZ Vânzare S.A."
-nume_scurt: "CEZ Vânzare"
+nume_scurt: "CEZ Vânzare (azi Premier Energy Furnizare)"
 tip: companie
 sector: energie
 etichete: []
+cui: "21349608"
+cifra_afaceri: {an: 2025, lei: 2940312741}

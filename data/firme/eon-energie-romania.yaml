@@ -4,3 +4,5 @@ nume_scurt: "E.ON Energie România"
 tip: companie
 sector: energie
 etichete: []
+cui: "22043010"
+cifra_afaceri: {an: 2025, lei: 8787433741}

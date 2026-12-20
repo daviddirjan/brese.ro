@@ -3,7 +3,7 @@ import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 
 export type Sursa = { publicatie: string; titlu: string; url?: string; data: string; tip: string; arhiva?: string };
-export type Firma = { id: string; nume: string; nume_scurt: string; tip: string; sector: string; etichete: string[]; cui?: string; site?: string; email_dpo?: string; logo?: string };
+export type Firma = { id: string; nume: string; nume_scurt: string; tip: string; sector: string; etichete: string[]; cui?: string; site?: string; email_dpo?: string; logo?: string; cifra_afaceri?: { an: number; lei: number } };
 export type Bresa = {
   id: string; firma: string; data: string; incident?: string; detectare?: string; titlu: string; risc: Risc;
   date_expuse: string[]; cauza: string; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;
@@ -61,7 +61,7 @@ export const CAUZA: Record<string, string> = {
 };
 
 export const ETICHETA: Record<string, string> = {
-  bvb: 'Listată la Bursa de Valori București', 'capitalizare-peste-1-mld': 'Capitalizare bursieră peste 1 mld lei',
+  bvb: 'Listată la Bursa de Valori București', 'cifra-afaceri-peste-1-mld': 'Cifră de afaceri peste 1 mld lei pe an',
   stat: 'Statul sau autoritățile locale sunt proprietari', neconfirmat: 'Amploare neconfirmată: sursa nu spune încă ce date au fost afectate',
 };
 export const CONSTATARE: Record<string, string> = {
@@ -69,7 +69,7 @@ export const CONSTATARE: Record<string, string> = {
   'persoane-neinformate': 'Nu a informat persoanele afectate',
 };
 /** Etichetele care se arată ca iconițe lângă numele firmei */
-export const eticheteFirma = (f: Firma) => [...f.etichete, ...(['companie-de-stat', 'institutie-publica'].includes(f.tip) ? ['stat'] : [])];
+export const eticheteFirma = (f: Firma) => [...f.etichete, ...(['companie-de-stat', 'institutie-publica'].includes(f.tip) ? ['stat'] : []), ...((f.cifra_afaceri?.lei ?? 0) >= 1e9 ? ['cifra-afaceri-peste-1-mld'] : [])];
 /** Nu se știe încă ce date au fost afectate: sursa nu le precizează sau revendicarea nu e confirmată */
 export const amploareNeconfirmata = (b: Bresa) => b.date_expuse.includes('nespecificat') || (b.ransomware ? !b.ransomware.confirmat : false);
 

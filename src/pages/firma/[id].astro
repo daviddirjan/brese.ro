@@ -15,7 +15,7 @@ const etichete = eticheteFirma(f);
     <Logo firma={f} marime={44} />
     <div>
       <h1 style="margin:0">{f.nume}</h1>
-      <div class="meta"><span>{SECTOR[f.sector]}</span>{f.cui && <span>CUI {f.cui}</span>}{f.site && <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a>}</div>
+      <div class="meta"><span>{SECTOR[f.sector]}</span>{f.cui && <span>CUI {f.cui}</span>}{f.cifra_afaceri && <span>Cifra de afaceri {f.cifra_afaceri.an}: {f.cifra_afaceri.lei >= 1e9 ? `${(f.cifra_afaceri.lei / 1e9).toLocaleString("ro-RO", { maximumFractionDigits: 2 })} mld lei` : `${Math.round(f.cifra_afaceri.lei / 1e6).toLocaleString("ro-RO")} mil. lei`} (bilanț ANAF)</span>}{f.site && <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a>}</div>
     </div>
   </div>
   <Iconite etichete={etichete} text />
