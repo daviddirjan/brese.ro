@@ -1,4 +1,5 @@
 ---
+import Iconite from '../../components/Iconite.astro';
 import Baza from '../../layouts/Baza.astro';
 import { OPERATOR } from '../../config';
 ---
@@ -35,7 +36,16 @@ import { OPERATOR } from '../../config';
     <li><strong>Mediu</strong>: date de identificare și contact, fără date financiare sau de identitate.</li>
     <li><strong>Mic</strong>: date puține și greu de folosit pentru fraudă (de exemplu doar adresa de email).</li>
   </ul>
-  <p>Eticheta „amploare neconfirmată” înseamnă că numărul exact de persoane afectate nu a fost făcut public.</p>
+  <h2 id="etichete">Ce înseamnă iconițele</h2>
+  <p>În liste arătăm doar iconița. Pe fișa firmei sau a breșei apare și textul.</p>
+  <Iconite etichete={['neconfirmat']} text />
+  <p class="mic">Sursa nu spune încă ce date au fost afectate, sau revendicarea unui grup de atacatori nu a fost confirmată.</p>
+  <Iconite etichete={['bvb']} text />
+  <p class="mic">Acțiunile firmei se tranzacționează la Bursa de Valori București.</p>
+  <Iconite etichete={['stat']} text />
+  <p class="mic">Instituție publică sau companie deținută majoritar de stat ori de autoritățile locale (consilii județene, primării).</p>
+  <Iconite etichete={['capitalizare-peste-1-mld']} text />
+  <p class="mic">Valoarea de piață a firmei la BVB depășește 1 miliard de lei la data ultimei revizuiri. Se aplică doar firmelor listate.</p>
 
   <h2 id="corecturi">Corecturi și drept la replică</h2>
   <p>Firmele și persoanele vizate pot cere corectarea sau completarea unei fișe prin <a href="/semnaleaza/">formularul de semnalare</a>, cu o sursă. Verificăm fiecare cerere manual. Corecturile se văd în istoricul public al proiectului. Nimic nu se publică automat.</p>

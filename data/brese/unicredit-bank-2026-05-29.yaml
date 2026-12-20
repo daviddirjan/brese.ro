@@ -5,6 +5,7 @@ cauza: destinatar-gresit
 risc: mediu
 date_expuse: [identificare, financiar]
 notificata_anspdcp: false
+constatari: [notificare-peste-72-ore]
 ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că notificări de reînnoire au fost trimise altor destinatari, din cauza unei erori manuale, și că notificarea incidentului s-a făcut cu întârziere. Comunicatul cuprinde 52.270 lei pentru art. 32 și 10.454 lei pentru art. 33. Totalul indicat în comunicat este 62.714 lei, deși cele două sume adunate fac 62.724 lei."
 ce_date: "Datele din notificările de reînnoire."
 ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere."

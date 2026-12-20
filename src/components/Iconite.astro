@@ -1,0 +1,21 @@
+---
+// Iconițe mici lângă numele firmei. În liste doar iconița (cu text pentru cititoare de ecran și tooltip), pe fișă și textul.
+import { ETICHETA } from '../lib/date';
+interface Props { etichete: string[]; text?: boolean }
+const { etichete, text = false } = Astro.props;
+const ORDINE = ['neconfirmat', 'bvb', 'stat', 'capitalizare-peste-1-mld'];
+const lista = ORDINE.filter((e) => etichete.includes(e));
+---
+{lista.length > 0 && (
+  <span class:list={['iconite', { 'cu-text': text }]}>
+    {lista.map((e) => (
+      <span class="iconita" title={ETICHETA[e]}>
+        {e === 'neconfirmat' && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" /><path d="M12 17h.01" /></svg>}
+        {e === 'bvb' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7" /><path d="M14 8h6v6" /></svg>}
+        {e === 'stat' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5" /><path d="M4 9.5h16" /><path d="M6 12v6M10 12v6M14 12v6M18 12v6" /><path d="M3.5 20.5h17" /></svg>}
+        {e === 'capitalizare-peste-1-mld' && <svg viewBox="0 0 32 24" class="lata" aria-hidden="true"><rect x="2" y="5" width="28" height="14" rx="2" /><text x="16" y="15.2" text-anchor="middle">RON</text></svg>}
+        <span class={text ? 'iconita-text' : 'sr'}>{ETICHETA[e]}</span>
+      </span>
+    ))}
+  </span>
+)}

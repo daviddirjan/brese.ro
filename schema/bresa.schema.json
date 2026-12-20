@@ -175,6 +175,19 @@
         "alta"
       ],
       "description": "Cauza, exact cum o descrie sursa"
+    },
+    "constatari": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "nu-a-notificat-anspdcp",
+          "notificare-peste-72-ore",
+          "persoane-neinformate"
+        ]
+      },
+      "description": "Doar ce a constatat oficial autoritatea (art. 33 și art. 34 GDPR)"
     }
   }
 }

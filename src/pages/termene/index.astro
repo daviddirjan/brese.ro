@@ -1,0 +1,99 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import Logo from '../../components/Logo.astro';
+import Iconite from '../../components/Iconite.astro';
+import GraficBare from '../../components/GraficBare.astro';
+import Tooltip from '../../components/Tooltip.astro';
+import { brese, firma, amendaBresa, dataRo, zile, lei, urlBresa, eticheteFirma, CONSTATARE, type Bresa } from '../../lib/date';
+
+const MIN_STAT = 5; // sub atâtea cazuri nu calculăm medii
+const cinePublic = (b: Bresa) => {
+  const prima = [...b.surse].sort((x, y) => x.data.localeCompare(y.data))[0];
+  return prima.tip === 'oficial' ? 'comunicatul ANSPDCP' : prima.tip === 'firma' || prima.tip === 'email-clienti' ? 'anunțul firmei' : prima.tip === 'bvb' ? 'raportul la bursă' : 'presă';
+};
+const masura = (camp: 'incident' | 'detectare') => {
+  const lista = brese.filter((b) => b[camp]).map((b) => ({ b, z: zile(b[camp]!, b.data) })).sort((x, y) => y.z - x.z);
+  const v = lista.map((x) => x.z).sort((a, b) => a - b);
+  const med = v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 0;
+  const medie = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0;
+  const transe = [['Până la 3 zile', 0, 3], ['4–7 zile', 4, 7], ['8–30 de zile', 8, 30], ['1–6 luni', 31, 182], ['Peste 6 luni', 183, Infinity]] as const;
+  return { lista, med, medie, transe: transe.map(([eticheta, a, b]) => ({ eticheta, valoare: v.filter((z) => z >= a && z <= b).length })) };
+};
+const inc = masura('incident');
+const det = masura('detectare');
+const zileText = (z: number) => (z === 0 ? 'aceeași zi' : z === 1 ? '1 zi' : z < 20 ? `${z} zile` : `${z} de zile`);
+
+const GRAVITATE: Record<string, number> = { 'nu-a-notificat-anspdcp': 3, 'notificare-peste-72-ore': 2, 'persoane-neinformate': 1 };
+const intarziate = brese.filter((b) => b.constatari?.length)
+  .sort((x, y) => Math.max(...y.constatari!.map((c) => GRAVITATE[c])) - Math.max(...x.constatari!.map((c) => GRAVITATE[c])) || y.data.localeCompare(x.data));
+const n = (c: string) => brese.filter((b) => b.constatari?.includes(c)).length;
+---
+<Baza titlu="Termene: cât durează până afli de o breșă" descriere="Câte zile trec de la incident până când o breșă de date devine publică în România și ce firme nu au anunțat la timp.">
+  <h1>Cât durează până afli</h1>
+  <p class="intro">Din ziua în care se produce o breșă până în ziua în care devine publică pot trece zile sau ani. Aici măsurăm acest interval și arătăm firmele care, potrivit ANSPDCP, nu au anunțat la timp.</p>
+
+  <div class="reguli">
+    <div><b>72 de ore</b><span>are firma ca să anunțe ANSPDCP după ce află de breșă (art. 33 GDPR).</span></div>
+    <div><b>Fără întârziere nejustificată</b><span>trebuie anunțate persoanele afectate, când riscul pentru ele este ridicat (art. 34 GDPR).</span></div>
+  </div>
+  <p class="mic">Un termen lung nu înseamnă mereu o încălcare a legii. Uneori firma află târziu de incident sau ancheta durează. Folosim doar zile exacte care apar într-o sursă.</p>
+
+  <h2 class="spatiu">De la incident până la aflarea publică</h2>
+  {inc.lista.length >= MIN_STAT ? (
+    <>
+      <ul class="cifre">
+        <li><b>{zileText(inc.med)}</b><span>mediana: jumătate din breșe au devenit publice în acest interval sau mai repede</span></li>
+        <li><b>{zileText(inc.medie)}</b><span>media, trasă în sus de cazurile foarte lungi</span></li>
+        <li><b>{inc.lista.length}</b><span>breșe cu data exactă a incidentului</span></li>
+      </ul>
+      <GraficBare titlu="Cât a durat" randuri={inc.transe} total={inc.lista.length} coloana="Breșe" />
+    </>
+  ) : (
+    <p class="nota">Deocamdată doar <strong>{inc.lista.length} {inc.lista.length === 1 ? 'breșă are' : 'breșe au'}</strong> data exactă a incidentului într-o sursă, prea puține pentru o medie. Comunicatele ANSPDCP, de unde vin acum aproape toate fișele, descriu incidentul fără să dea ziua lui. Completăm datele din anunțurile firmelor, raportările la bursă și presă. Media apare aici automat de la {MIN_STAT} cazuri.</p>
+  )}
+
+  <h3>Cele mai lungi intervale</h3>
+  <ol class="termene">
+    {inc.lista.map(({ b, z }) => { const f = firma(b.firma); return (
+      <li><a href={urlBresa(b)}>
+        <Logo firma={f} marime={24} />
+        <span class="termene-text"><strong>{f.nume_scurt}<Iconite etichete={eticheteFirma(f)} /></strong><span>{b.titlu}</span><small>Incidentul: {dataRo(b.incident!)} · Public prin {cinePublic(b)}: {dataRo(b.data)}</small></span>
+        <b class="termene-zile">{zileText(z)}</b>
+      </a></li>
+    ); })}
+  </ol>
+
+  {det.lista.length > 0 && (
+    <>
+      <h2 class="spatiu">De la detectare până la aflarea publică</h2>
+      <ol class="termene">
+        {det.lista.map(({ b, z }) => { const f = firma(b.firma); return (
+          <li><a href={urlBresa(b)}><Logo firma={f} marime={24} /><span class="termene-text"><strong>{f.nume_scurt}</strong><span>{b.titlu}</span><small>Detectată: {dataRo(b.detectare!)} · Publică: {dataRo(b.data)}</small></span><b class="termene-zile">{zileText(z)}</b></a></li>
+        ); })}
+      </ol>
+    </>
+  )}
+
+  <h2 class="spatiu">Firmele care nu au anunțat la timp</h2>
+  <p>Aici intră doar ce a constatat oficial ANSPDCP, cu amendă sau avertisment. Lista este ordonată după gravitate: întâi cele care nu au anunțat deloc autoritatea, apoi cele care au anunțat după 72 de ore, apoi cele care nu au informat oamenii afectați.</p>
+  <ul class="cifre">
+    <li><b>{n('nu-a-notificat-anspdcp')}</b><span>nu au notificat deloc ANSPDCP</span></li>
+    <li><b>{n('notificare-peste-72-ore')}</b><span>au notificat după termenul de 72 de ore</span></li>
+    <li><b>{n('persoane-neinformate')}</b><span>nu au informat persoanele afectate</span></li>
+  </ul>
+  <table class="tabel-intarzieri">
+    <thead><tr><th>Firma</th><th>Ce a constatat ANSPDCP</th><th>Comunicat</th><th class="suma">Amendă totală</th></tr></thead>
+    <tbody>
+      {intarziate.map((b) => { const f = firma(b.firma); const a = amendaBresa(b.id); return (
+        <tr>
+          <td><a href={urlBresa(b)} class="rand-firma-mic"><Logo firma={f} marime={20} /><span>{f.nume_scurt}</span></a><Iconite etichete={eticheteFirma(f)} /></td>
+          <td>{b.constatari!.map((c, i) => (i ? CONSTATARE[c].charAt(0).toLowerCase() + CONSTATARE[c].slice(1) : CONSTATARE[c])).join('; ')}</td>
+          <td><time datetime={b.data}>{dataRo(b.data)}</time></td>
+          <td class="suma">{a ? `${lei(a.suma_lei)} lei` : ''}</td>
+        </tr>
+      ); })}
+    </tbody>
+  </table>
+  <p class="mic">Amenda totală include și sancțiunile pentru măsurile de securitate (art. 32), nu doar pentru întârziere. Vezi <a href="/metodologie/">metodologia</a>.</p>
+  <Tooltip />
+</Baza>

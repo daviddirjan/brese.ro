@@ -7,7 +7,7 @@ export type Firma = { id: string; nume: string; nume_scurt: string; tip: string;
 export type Bresa = {
   id: string; firma: string; data: string; incident?: string; detectare?: string; titlu: string; risc: Risc;
   date_expuse: string[]; cauza: string; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;
-  ce_a_facut_firma: string; amploare_neconfirmata: boolean; furnizor?: string; ransomware?: { grup: string; confirmat: boolean };
+  ce_a_facut_firma: string; amploare_neconfirmata: boolean; constatari?: string[]; furnizor?: string; ransomware?: { grup: string; confirmat: boolean };
   surse: Sursa[]; revizuit: string;
 };
 export type Amenda = { id: string; firma: string; bresa?: string; autoritate: string; data: string; suma_lei: number; componente_lei?: number[]; suma_eur?: number; articole: string; motiv: string; stare: string; url: string };
@@ -61,9 +61,17 @@ export const CAUZA: Record<string, string> = {
 };
 
 export const ETICHETA: Record<string, string> = {
-  bvb: 'Listată la BVB', bet: 'Indicele BET', 'ca-peste-1-mld': 'Cifră de afaceri peste 1 mld lei',
-  'institutie-publica': 'Instituție publică', 'companie-de-stat': 'Companie de stat',
+  bvb: 'Listată la Bursa de Valori București', 'capitalizare-peste-1-mld': 'Capitalizare bursieră peste 1 mld lei',
+  stat: 'Statul sau autoritățile locale sunt proprietari', neconfirmat: 'Amploare neconfirmată: sursa nu spune încă ce date au fost afectate',
 };
+export const CONSTATARE: Record<string, string> = {
+  'nu-a-notificat-anspdcp': 'Nu a notificat ANSPDCP', 'notificare-peste-72-ore': 'A notificat ANSPDCP după termenul de 72 de ore',
+  'persoane-neinformate': 'Nu a informat persoanele afectate',
+};
+/** Etichetele care se arată ca iconițe lângă numele firmei */
+export const eticheteFirma = (f: Firma) => [...f.etichete, ...(['companie-de-stat', 'institutie-publica'].includes(f.tip) ? ['stat'] : [])];
+/** Nu se știe încă ce date au fost afectate: sursa nu le precizează sau revendicarea nu e confirmată */
+export const amploareNeconfirmata = (b: Bresa) => b.date_expuse.includes('nespecificat') || (b.ransomware ? !b.ransomware.confirmat : false);
 
 const LUNI = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
 export const dataRo = (d: string) => { const [a, l, z] = d.split('-'); return `${Number(z)} ${LUNI[Number(l) - 1]} ${a}`; };

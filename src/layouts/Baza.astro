@@ -6,7 +6,7 @@ interface Props { titlu?: string; descriere?: string; jsonld?: object }
 const { titlu, descriere = DESCRIERE, jsonld } = Astro.props;
 const titluComplet = !titlu ? `${NUME_SITE}: registrul breșelor de date din România` : `${titlu} | ${NUME_SITE}`.length <= 70 ? `${titlu} | ${NUME_SITE}` : titlu;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
-const nav = [['/brese/', 'Breșe'], ['/firme/', 'Firme'], ['/amenzi/', 'Amenzi'], ['/statistici/', 'Statistici'], ['/ghiduri/', 'Ce poți face'], ['/semnaleaza/', 'Semnalează']];
+const nav = [['/brese/', 'Breșe'], ['/firme/', 'Firme'], ['/amenzi/', 'Amenzi'], ['/statistici/', 'Statistici'], ['/termene/', 'Termene'], ['/ghiduri/', 'Ce poți face'], ['/semnaleaza/', 'Semnalează']];
 ---
 <!doctype html>
 <html lang="ro">

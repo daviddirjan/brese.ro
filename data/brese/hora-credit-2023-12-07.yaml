@@ -5,6 +5,7 @@ cauza: destinatar-gresit
 risc: mediu
 date_expuse: [nespecificat]
 notificata_anspdcp: false
+constatari: [nu-a-notificat-anspdcp]
 ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că unui client i-au fost trimise prin email documente cu datele altui client, iar eroarea nu a fost corectată. Firma nu a notificat incidentul."
 ce_date: "Documente ale altui client. Comunicatul nu enumeră categoriile de date."
 ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: transmitere securizată, instruire, informarea clientului afectat și o politică privind incidentele."

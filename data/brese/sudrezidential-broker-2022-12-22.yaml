@@ -5,6 +5,7 @@ cauza: expunere-publica
 risc: ridicat
 date_expuse: [cnp, act-identitate, financiar, contact]
 persoane: "cel puțin 509 persoane"
+constatari: [persoane-neinformate]
 ce_s_a_intamplat: "Un fișier Excel cu datele clienților a fost publicat pe o pagină web de administratorul firmei. Persoanele afectate nu au fost informate."
 ce_date: "Nume, CNP, date din actul de identitate, telefon, email, date bancare, achiziții imobiliare, stare civilă și suma solicitată."
 ce_a_facut_firma: "Comunicatul ANSPDCP nu precizează dacă incidentul a fost notificat de firmă."

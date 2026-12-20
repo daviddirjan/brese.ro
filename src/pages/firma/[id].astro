@@ -1,13 +1,14 @@
 ---
 import Baza from '../../layouts/Baza.astro';
+import Iconite from '../../components/Iconite.astro';
 import Logo from '../../components/Logo.astro';
 import ListaBrese from '../../components/ListaBrese.astro';
-import { firme, breseFirma, amenziFirma, dataRo, lei, SECTOR, ETICHETA, type Firma } from '../../lib/date';
+import { firme, breseFirma, amenziFirma, dataRo, lei, SECTOR, ETICHETA, type Firma, eticheteFirma } from '../../lib/date';
 export const getStaticPaths = () => firme.map((f) => ({ params: { id: f.id }, props: { f } }));
 const { f } = Astro.props as { f: Firma };
 const lista = breseFirma(f.id);
 const amz = amenziFirma(f.id);
-const etichete = [f.tip === 'institutie-publica' || f.tip === 'companie-de-stat' ? f.tip : null, ...f.etichete].filter(Boolean) as string[];
+const etichete = eticheteFirma(f);
 ---
 <Baza titlu={`${f.nume_scurt}: breșe și amenzi`} descriere={`Istoricul breșelor de securitate și al amenzilor GDPR pentru ${f.nume}.`}>
   <div class="fisa-cap">
@@ -17,7 +18,7 @@ const etichete = [f.tip === 'institutie-publica' || f.tip === 'companie-de-stat'
       <div class="meta"><span>{SECTOR[f.sector]}</span>{f.cui && <span>CUI {f.cui}</span>}{f.site && <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a>}</div>
     </div>
   </div>
-  {etichete.length > 0 && <ul class="etichete">{etichete.map((e) => <li>{ETICHETA[e]}</li>)}</ul>}
+  <Iconite etichete={etichete} text />
   <h2>{lista.length === 1 ? '1 breșă documentată' : `${lista.length} breșe documentate`}</h2>
   {lista.length ? <ListaBrese brese={lista} /> : <p>Nicio breșă documentată în registru.</p>}
   {amz.length > 0 && <>

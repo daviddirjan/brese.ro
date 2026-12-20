@@ -6,6 +6,7 @@ risc: mediu
 date_expuse: [nespecificat]
 persoane: "o persoană"
 notificata_anspdcp: false
+constatari: [nu-a-notificat-anspdcp]
 ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că datele unui client au fost trimise prin email altei persoane. Firma nu a notificat incidentul."
 ce_date: "Comunicatul nu enumeră categoriile de date."
 ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: reguli pentru transmiterea fișierelor, detectarea incidentelor și instruire."

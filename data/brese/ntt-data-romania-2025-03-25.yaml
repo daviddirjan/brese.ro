@@ -6,6 +6,7 @@ risc: foarte-ridicat
 date_expuse: [act-identitate, sanatate]
 persoane: "multe persoane, necuantificat public"
 notificata_anspdcp: true
+constatari: [notificare-peste-72-ore]
 ce_s_a_intamplat: "Un atac cibernetic a afectat date ale multor persoane. ANSPDCP a dat și un avertisment pentru că incidentul nu a fost notificat în 72 de ore."
 ce_date: "Copii ale actelor de identitate și date privind sănătatea angajaților."
 ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."

@@ -1,9 +1,10 @@
 ---
 import Baza from '../../layouts/Baza.astro';
+import Iconite from '../../components/Iconite.astro';
 import Logo from '../../components/Logo.astro';
 import Risc from '../../components/Risc.astro';
 import ListaBrese from '../../components/ListaBrese.astro';
-import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, ETICHETA, RISC, motiveRisc, type Bresa } from '../../lib/date';
+import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, ETICHETA, RISC, motiveRisc, type Bresa, eticheteFirma, amploareNeconfirmata, CONSTATARE } from '../../lib/date';
 import { SITE_URL, OPERATOR } from '../../config';
 export const getStaticPaths = () => brese.map((b) => ({ params: { id: b.id }, props: { b } }));
 const { b } = Astro.props as { b: Bresa };
@@ -11,7 +12,7 @@ const f = firma(b.firma);
 const furnizor = b.furnizor ? firma(b.furnizor) : undefined;
 const amenda = amendaBresa(b.id);
 const alte = breseFirma(f.id).filter((x) => x.id !== b.id);
-const etichete = [f.tip === 'institutie-publica' || f.tip === 'companie-de-stat' ? f.tip : null, ...f.etichete].filter(Boolean) as string[];
+const etichete = [...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)];
 // „CNP” rămâne cu majuscule, restul categoriilor se scriu cu literă mică în propoziție
 const inPropozitie = (d: string) => DATE_EXPUSE[d].replace(/^(\p{Lu})(?=\p{Ll})/u, (c) => c.toLowerCase());
 const cerere = `Către: ${f.nume}
@@ -49,7 +50,7 @@ const jsonld = {
       </div>
     </div>
     <h1>{b.titlu}</h1>
-    {etichete.length > 0 && <ul class="etichete">{etichete.map((e) => <li>{ETICHETA[e]}</li>)}</ul>}
+    <Iconite etichete={etichete} text />
 
     <div class={`banner-risc r-${b.risc}`}>
       <Risc risc={b.risc} mare />
@@ -63,7 +64,7 @@ const jsonld = {
         {b.persoane && <p><strong>Persoane afectate:</strong> {b.persoane}.</p>}
         {furnizor && <p><strong>Atac prin furnizor:</strong> <a href={urlFirma(furnizor.id)}>{furnizor.nume}</a>.</p>}
         {b.ransomware && <p><strong>Ransomware:</strong> revendicat de grupul {b.ransomware.grup}{b.ransomware.confirmat ? '.' : ' (revendicare neconfirmată de firmă sau de autorități).'}</p>}
-        {b.incident && <p>Au trecut {zile(b.incident, b.data)} zile de la incident până la anunțul public{b.detectare ? ` și ${zile(b.detectare, b.data)} zile de la detectare` : ''}.</p>}
+        {b.incident && <p>Au trecut {zile(b.incident, b.data)} de zile de la incident până când breșa a devenit publică{b.detectare ? ` și ${zile(b.detectare, b.data)} de zile de la detectare` : ''}. <a href="/termene/">Comparație cu alte breșe</a></p>}
       </div>
     </section>
 
@@ -79,6 +80,7 @@ const jsonld = {
       <h2>Ce a făcut firma</h2>
       <div>
         <p>{b.ce_a_facut_firma}</p>
+        {b.constatari && <ul class="constatari">{b.constatari.map((c) => <li>{CONSTATARE[c]}, potrivit ANSPDCP</li>)}</ul>}
         {amenda && <p><strong>Amendă ANSPDCP:</strong> {lei(amenda.suma_lei)} lei{amenda.suma_eur ? ` (echivalentul a ${lei(amenda.suma_eur)} euro)` : ''}, pentru încălcarea {amenda.articole} din GDPR. Amenzile pot fi contestate în instanță. <a href="/amenzi/">Toate amenzile</a></p>}
       </div>
     </section>

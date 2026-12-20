@@ -3,4 +3,4 @@ nume: "Banca Transilvania S.A."
 nume_scurt: "Banca Transilvania"
 tip: companie
 sector: bancar
-etichete: []
+etichete: [bvb, capitalizare-peste-1-mld]
