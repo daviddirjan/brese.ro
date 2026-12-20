@@ -22,10 +22,14 @@ ridges = sorted(d['ridges'], key=centru)
 els = []; DUR = 0.45
 for i, r in enumerate(ridges):
     tot = sum(L(s['pts']) for s in r) or 1; acc = 0; start = 0.08 + i * 0.035
+    # la hover: fiecare linie se depărtează de centru, cele exterioare mai mult
+    pts = [q for s in r for q in s['pts']]; mx = sum(q[0] for q in pts) / len(pts) - cx; my = sum(q[1] for q in pts) / len(pts) - cy * 1.05
+    n = math.hypot(mx, my) or 1; k = (i / (len(ridges) - 1)) ** 1.3 * 26
+    dep = f';--x:{mx / n * k:.1f}px;--y:{my / n * k:.1f}px'
     for s in r:
         l = L(s['pts']); st = ''
         if anim:
-            st = f' style="--l:{l+2:.0f};--d:{start + DUR*acc/tot:.3f}s;--t:{DUR*l/tot:.3f}s"'
+            st = f' style="--l:{l+2:.0f};--d:{start + DUR*acc/tot:.3f}s;--t:{DUR*l/tot:.3f}s{dep}"'
         els.append(f'<path d="{bez(s["pts"])}" stroke="{COL[s["c"]]}"{st}/>'); acc += l
 css = ''
 if anim:

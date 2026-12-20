@@ -256,7 +256,7 @@ h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
 .punct { width: 8px; height: 8px; border-radius: 50%; background: #ce1126; }
 .erou { text-align: center; padding: 1.75rem 0 .5rem; }
 .erou-logo { display: block; margin: 0 auto .9rem; width: clamp(60px, 6vw, 76px); }
-.erou-logo svg { display: block; width: 100%; height: auto; }
+.erou-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
 .erou-titlu { font-family: var(--serif); font-weight: 650; font-size: clamp(3rem, 8vw, 5.25rem); letter-spacing: -.045em; line-height: .95; margin: 0 auto; max-width: none; }
 .erou-titlu span { color: inherit; }
 .erou-sub { font-family: var(--serif); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.4; color: var(--text); max-width: 25em; margin: 1.1rem auto 1rem; text-wrap: balance; }
@@ -375,3 +375,8 @@ h1 ~ .explorator { margin-top: 2.5rem; }
 
 /* ---------- Titluri cenzurate care se dezvăluie ---------- */
 .cenzura { background: #18181a; color: transparent; }
+
+/* Amprenta de pe prima pagină se „deschide” la hover: liniile exterioare se depărtează mai mult */
+.erou-logo path { transition: transform .45s cubic-bezier(.2, .75, .25, 1); }
+.erou-logo:hover path { transform: translate(var(--x), var(--y)); }
+@media (prefers-reduced-motion: reduce) { .erou-logo path { transition: none; } }
