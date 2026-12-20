@@ -71,3 +71,6 @@ Nu sunt acoperite de licențele MIT sau CC BY 4.0 ale proiectului. O firmă care
 | restart-energy-one.png | RESTART ENERGY ONE S.A. | https://restartenergy.ro |
 | klass-wagen.png | Klass Wagen S.R.L. | https://klasswagen.ro |
 | expert-petroleum.png | Expert Petroleum S.R.L. | https://xp-group.com (siglă XP Group, ca la Expert Petroleum Solutions) |
+| tremend-software-consulting.svg | SC Tremend Software Consulting SRL | https://tremend.com |
+| curtea-veche-publishing.svg | Curtea Veche Publishing SRL | https://www.curteaveche.ro |
+| farmec.png | FARMEC SA | Wikimedia Commons, Farmec logo.svg |
