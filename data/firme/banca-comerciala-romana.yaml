@@ -4,6 +4,8 @@ nume_scurt: "BCR"
 tip: companie
 sector: bancar
 etichete: []
+judet: bucuresti
+localitate: București
 cui: "361757"
 cifra_afaceri: {an: 2024, lei: 9085103430}
 logo: banca-comerciala-romana.svg

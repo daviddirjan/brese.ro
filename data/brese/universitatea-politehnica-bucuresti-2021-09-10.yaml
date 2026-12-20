@@ -1,0 +1,18 @@
+firma: universitatea-politehnica-bucuresti
+data: 2021-09-10
+incident: 2021-09-10
+titlu: "Atac asupra platformei studenților de la Electronică (UPB), cu CNP-uri sustrase"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, cont]
+ce_s_a_intamplat: "Pe 10 septembrie 2021, un atac a vizat platforma prin care studenții Facultății de Electronică, Telecomunicații și Tehnologia Informației comunică cu secretariatul."
+ce_date: "Lista utilizatorilor platformei și, parțial, date personale, inclusiv CNP-urile unor studenți."
+ce_a_facut_firma: "Universitatea a confirmat atacul printr-un comunicat de presă."
+amploare_neconfirmata: false
+surse:
+  - publicatie: Edupedu.ro
+    titlu: "Atac cibernetic la Facultatea de Electronică, Telecomunicații și Tehnologia Informației din cadrul UPB. Au fost sustrase CNP-urile unor studenți"
+    url: "https://www.edupedu.ro/atac-cibernetic-la-facultatea-de-electronica-telecomunicatii-si-tehnologia-informatiei-din-cadrul-universitatii-politehnica-din-bucuresti-au-fost-sustrase-cnp-urile-unor-studenti/"
+    data: 2021-09-11
+    tip: presa
+revizuit: 2026-12-20

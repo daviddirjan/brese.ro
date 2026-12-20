@@ -1,0 +1,24 @@
+firma: universitatea-vasile-goldis
+data: 2026-07-28
+titlu: "Atac cibernetic asupra Universității „Vasile Goldiș” din Arad, revendicat de Qilin"
+cauza: ransomware
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a afectat infrastructura IT și serviciile digitale ale universității, folosite în activitatea academică și administrativă. Gruparea Qilin a trecut universitatea pe site-ul său de victime pe 26 iulie 2026."
+ce_date: "Universitatea nu a spus ce date au fost afectate. Revendicarea Qilin nu a fost confirmată."
+ce_a_facut_firma: "A notificat DNSC, ANSPDCP și DIICOT și a repornit treptat serviciile."
+amploare_neconfirmata: true
+ransomware: {grup: Qilin, confirmat: false}
+surse:
+  - publicatie: G4Media
+    titlu: "Un atac cibernetic a afectat sistemele Universității de Vest „Vasile Goldiș” din Arad"
+    url: "https://www.g4media.ro/un-atac-cibernetic-a-afectat-sistemele-universitatii-de-vest-vasile-goldis-din-arad.html"
+    data: 2026-07-28
+    tip: presa
+  - publicatie: ransomware.live
+    titlu: "Revendicare Qilin: Universitatea de Vest „Vasile Goldiș” din Arad"
+    url: "https://www.ransomware.live/id/VW5pdmVyc2l0YXRlYSBkZSBWZXN0IOKAnlZhc2lsZSBHb2xkaciZ4oCdIGRpbiBBcmFkQHFpbGlu"
+    data: 2026-07-26
+    tip: ransomware-live
+revizuit: 2026-12-20

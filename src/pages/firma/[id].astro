@@ -1,4 +1,5 @@
 ---
+import harta from '../../data/judete.json';
 import Baza from '../../layouts/Baza.astro';
 import Iconite from '../../components/Iconite.astro';
 import Logo from '../../components/Logo.astro';
@@ -9,13 +10,14 @@ const { f } = Astro.props as { f: Firma };
 const lista = breseFirma(f.id);
 const amz = amenziFirma(f.id);
 const etichete = eticheteFirma(f);
+const NUME_JUDET: Record<string, string> = Object.fromEntries(harta.judete.map((j) => [j.cod, j.nume]));
 ---
 <Baza titlu={`${f.nume_scurt}: breșe și amenzi`} descriere={`Istoricul breșelor de securitate și al amenzilor GDPR pentru ${f.nume}.`}>
   <div class="fisa-cap">
     <Logo firma={f} marime={44} />
     <div>
       <h1 style="margin:0">{f.nume}</h1>
-      <div class="meta"><span>{SECTOR[f.sector]}</span>{f.cui && <span>CUI {f.cui}</span>}{f.cifra_afaceri && <span>Cifra de afaceri {f.cifra_afaceri.an}: {f.cifra_afaceri.lei >= 1e9 ? `${(f.cifra_afaceri.lei / 1e9).toLocaleString("ro-RO", { maximumFractionDigits: 2 })} mld lei` : `${Math.round(f.cifra_afaceri.lei / 1e6).toLocaleString("ro-RO")} mil. lei`} (bilanț ANAF)</span>}{f.site && <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a>}</div>
+      <div class="meta"><span>{SECTOR[f.sector]}</span>{f.localitate && <span>Sediu: {f.localitate}{f.judet && !['bucuresti'].includes(f.judet) ? `, jud. ${NUME_JUDET[f.judet]}` : ''}</span>}{f.cui && <span>CUI {f.cui}</span>}{f.cifra_afaceri && <span>Cifra de afaceri {f.cifra_afaceri.an}: {f.cifra_afaceri.lei >= 1e9 ? `${(f.cifra_afaceri.lei / 1e9).toLocaleString("ro-RO", { maximumFractionDigits: 2 })} mld lei` : `${Math.round(f.cifra_afaceri.lei / 1e6).toLocaleString("ro-RO")} mil. lei`} (bilanț ANAF)</span>}{f.site && <a href={f.site} rel="noopener">{new URL(f.site).hostname}</a>}</div>
     </div>
   </div>
   <Iconite etichete={etichete} text />

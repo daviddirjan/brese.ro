@@ -1,0 +1,54 @@
+---
+// Harta județelor, colorată după numărul de cazuri din registru (după sediul firmei). Contur: Natural Earth, domeniu public.
+import harta from '../data/judete.json';
+import { cazuriPeJudete, cazuriPeLocalitati } from '../lib/atacuri';
+interface Props { titlu: string; subtitlu?: string }
+const { titlu, subtitlu } = Astro.props;
+const cazuri = cazuriPeJudete();
+const localitati = cazuriPeLocalitati();
+// Trepte secvențiale: o singură nuanță, de la deschis la închis
+const TREPTE = [
+  { min: 1, max: 1, culoare: '#d6e0f2', eticheta: '1' },
+  { min: 2, max: 3, culoare: '#a3b8e0', eticheta: '2–3' },
+  { min: 4, max: 9, culoare: '#6584c4', eticheta: '4–9' },
+  { min: 10, max: 29, culoare: '#2f55a4', eticheta: '10–29' },
+  { min: 30, max: Infinity, culoare: '#0b2a6e', eticheta: '30 sau mai multe' },
+];
+const culoare = (n: number) => (n ? TREPTE.find((t) => n >= t.min && n <= t.max)!.culoare : 'var(--pista)');
+const intunecat = (n: number) => n >= 10;
+const caz = (n: number) => (n === 1 ? '1 caz' : `${n} cazuri`);
+const orase = (cod: string) => localitati.filter((l) => l.judet === cod).slice(0, 3).map((l) => `${l.localitate} ${l.cazuri}`).join(', ');
+const tip = (j: (typeof harta.judete)[number]) => {
+  const n = cazuri[j.cod] ?? 0;
+  return n ? `${j.nume}: ${caz(n)} (${orase(j.cod)})` : `${j.nume}: niciun caz în registru`;
+};
+const judete = [...harta.judete].sort((a, b) => (a.cod === 'bucuresti' ? 1 : b.cod === 'bucuresti' ? -1 : 0));
+const buc = harta.judete.find((j) => j.cod === 'bucuresti')!;
+const clasament = harta.judete.filter((j) => cazuri[j.cod]).sort((a, b) => cazuri[b.cod] - cazuri[a.cod]);
+---
+<figure class="grafic harta">
+  <figcaption><h2>{titlu}</h2>{subtitlu && <p>{subtitlu}</p>}</figcaption>
+  <svg viewBox={`-10 -10 ${harta.latime + 20} ${harta.inaltime + 20}`} role="img" aria-label={`Harta României pe județe. ${clasament.slice(0, 5).map((j) => `${j.nume} ${caz(cazuri[j.cod])}`).join(', ')}.`}>
+    {judete.map((j) => {
+      const n = cazuri[j.cod] ?? 0;
+      return <path d={j.d} fill={culoare(n)} class="judet" tabindex="0" data-tip={tip(j)} aria-label={tip(j)} />;
+    })}
+    {judete.filter((j) => cazuri[j.cod] && j.cod !== 'bucuresti' && j.cod !== 'ilfov').map((j) => (
+      <text x={j.x} y={j.y} class:list={['judet-numar', { 'pe-inchis': intunecat(cazuri[j.cod]) }]} aria-hidden="true">{cazuri[j.cod]}</text>
+    ))}
+    <g aria-hidden="true" class="judet-buc">
+      <line x1={buc.x} y1={buc.y} x2={buc.x + 120} y2={buc.y + 95} />
+      <text x={buc.x + 126} y={buc.y + 100} class="judet-numar stanga"><tspan class="judet-nume">București</tspan> {cazuri.bucuresti ?? 0}</text>
+      {cazuri.ilfov ? <><line x1={buc.x + 30} y1={buc.y + 18} x2={buc.x + 120} y2={buc.y + 130} /><text x={buc.x + 126} y={buc.y + 135} class="judet-numar stanga"><tspan class="judet-nume">Ilfov</tspan> {cazuri.ilfov}</text></> : null}
+    </g>
+  </svg>
+  <ul class="legenda legenda-harta">
+    <li><span class="cheie" style="background:var(--pista)" aria-hidden="true" />Niciun caz</li>
+    {TREPTE.map((t) => <li><span class="cheie" style={`background:${t.culoare}`} aria-hidden="true" />{t.eticheta}</li>)}
+  </ul>
+  <details class="tabel-grafic">
+    <summary>Vezi județele în tabel</summary>
+    <table><thead><tr><th>Județ</th><th>Localități</th><th class="suma">Cazuri</th></tr></thead>
+      <tbody>{clasament.map((j) => <tr><td>{j.nume}</td><td>{orase(j.cod)}</td><td class="suma">{cazuri[j.cod]}</td></tr>)}</tbody></table>
+  </details>
+</figure>

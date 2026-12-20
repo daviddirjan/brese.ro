@@ -1,0 +1,18 @@
+firma: romanian-soft-company
+data: 2024-02-12
+incident: 2024-02-12
+titlu: "Ransomware în sistemul Hipocrate: 26 de spitale blocate, alte zeci deconectate preventiv"
+cauza: ransomware
+risc: mediu
+date_expuse: [nespecificat]
+ce_s_a_intamplat: "În noaptea de 11 spre 12 februarie 2024, ransomware-ul Backmydata (familia Phobos) a criptat serverele sistemului de gestiune spitalicească Hipocrate, dezvoltat de Romanian Soft Company. Primul semnal a venit de la Spitalul de Pediatrie Pitești. DNSC a numărat 26 de spitale afectate direct, iar alte câteva zeci au fost deconectate de la internet pentru verificări. Atacatorii au cerut 3,5 BTC."
+ce_date: "Datele pacienților au fost criptate, nu sustrase, potrivit DNSC."
+ce_a_facut_firma: "Spitalele au lucrat pe hârtie până la refacere din copii de siguranță. DNSC a recomandat să nu se plătească răscumpărarea, iar DIICOT a deschis o anchetă."
+amploare_neconfirmata: true
+surse:
+  - publicatie: HotNews.ro
+    titlu: "26 de spitale atacate informatic: Care este compania care furnizează soluția Hipocrate"
+    url: "https://hotnews.ro/26-de-spitale-atacate-informatic-care-este-compania-care-furnizeaza-solutia-hipocrate-17118"
+    data: 2024-02-14
+    tip: presa
+revizuit: 2026-12-20

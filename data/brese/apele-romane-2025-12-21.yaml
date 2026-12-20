@@ -1,0 +1,17 @@
+firma: apele-romane
+data: 2025-12-21
+titlu: "Ransomware pe circa 1.000 de sisteme ale Apelor Române și a 10 administrații bazinale"
+cauza: ransomware
+risc: mediu
+date_expuse: [nespecificat]
+ce_s_a_intamplat: "Atacatorii au folosit BitLocker din Windows ca să cripteze fișierele de pe aproximativ 1.000 de sisteme: servere GIS, de baze de date, de email, web și DNS, plus stații de lucru. Au fost afectate administrația națională și 10 din cele 11 administrații bazinale. Sistemele care controlează lucrările hidrotehnice nu au fost atinse."
+ce_date: "Sursele nu spun dacă au fost copiate date personale."
+ce_a_facut_firma: "A notificat DNSC și a lucrat cu DNSC și SRI la investigație. DIICOT a deschis un dosar penal."
+amploare_neconfirmata: true
+surse:
+  - publicatie: AGERPRES
+    titlu: "Atac cibernetic asupra unor stații de lucru și servere ce aparțin ANAR și a 10 administrații bazinale de apă"
+    url: "https://agerpres.ro/2025/12/21/atac-cibernetic-asupra-unor-statii-de-lucru-si-servere-ce-apartin-anar-si-a-10-administratii-bazinal--1513918"
+    data: 2025-12-21
+    tip: oficial
+revizuit: 2026-12-20

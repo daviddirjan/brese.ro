@@ -4,6 +4,8 @@ nume_scurt: ING Bank
 tip: sucursala
 sector: bancar
 etichete: []
+judet: bucuresti
+localitate: București
 logo: ing-bank.svg
 site: https://ing.ro
 cui: "6151100"

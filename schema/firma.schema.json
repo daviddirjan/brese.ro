@@ -32,7 +32,8 @@
         "institutie-publica",
         "companie-de-stat",
         "ong",
-        "partid"
+        "partid",
+        "institutie-privata"
       ]
     },
     "sector": {
@@ -67,6 +68,58 @@
         ]
       },
       "description": "bvb: acțiuni listate la Bursa de Valori București."
+    },
+    "judet": {
+      "enum": [
+        "alba",
+        "arad",
+        "arges",
+        "bacau",
+        "bihor",
+        "bistrita-nasaud",
+        "botosani",
+        "braila",
+        "brasov",
+        "bucuresti",
+        "buzau",
+        "calarasi",
+        "caras-severin",
+        "cluj",
+        "constanta",
+        "covasna",
+        "dambovita",
+        "dolj",
+        "galati",
+        "giurgiu",
+        "gorj",
+        "harghita",
+        "hunedoara",
+        "ialomita",
+        "iasi",
+        "ilfov",
+        "maramures",
+        "mehedinti",
+        "mures",
+        "neamt",
+        "olt",
+        "prahova",
+        "salaj",
+        "satu-mare",
+        "sibiu",
+        "suceava",
+        "teleorman",
+        "timis",
+        "tulcea",
+        "valcea",
+        "vaslui",
+        "vrancea"
+      ],
+      "description": "Județul sediului social (ANAF sau ONRC)"
+    },
+    "localitate": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Localitatea sediului social, fără sector"
     },
     "cui": {
       "type": "string",

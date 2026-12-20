@@ -1,0 +1,491 @@
+{
+ "sursa": "ransomware.live, pagina Romania (https://www.ransomware.live/map/RO)",
+ "extras": "2026-12-20",
+ "nota": "Revendicări publicate de grupări ransomware pe site-urile lor. O revendicare nu este o confirmare. \"atac\" este data estimată a atacului; \"descoperit\" este data publicării revendicării. \"firme\" leagă revendicarea de cazurile din registru, ca să nu fie numărată de două ori.",
+ "revendicari": [
+  {
+   "nume": "ipec.ro",
+   "grup": "ALPHV",
+   "atac": "2022-01-23",
+   "descoperit": "2022-01-23"
+  },
+  {
+   "nume": "aludesign.ro",
+   "grup": "LockBit 2",
+   "atac": "2022-02-08",
+   "descoperit": "2022-02-08"
+  },
+  {
+   "nume": "scandia.ro",
+   "grup": "LockBit 3",
+   "atac": "2023-02-03",
+   "descoperit": "2023-02-03"
+  },
+  {
+   "nume": "artri.net",
+   "grup": "LockBit 3",
+   "atac": "2023-04-10",
+   "descoperit": "2023-04-10"
+  },
+  {
+   "nume": "pkffinconta.ro",
+   "grup": "LockBit 3",
+   "atac": "2023-04-21",
+   "descoperit": "2023-04-21"
+  },
+  {
+   "nume": "Imperador S.R.L",
+   "grup": "Ciphbit",
+   "atac": "2023-09-14",
+   "descoperit": "2023-09-14"
+  },
+  {
+   "nume": "Popovici Niu Stoica & Asociaii",
+   "grup": "Losttrust",
+   "atac": "2023-09-26",
+   "descoperit": "2023-09-26"
+  },
+  {
+   "nume": "CBS",
+   "grup": "ALPHV",
+   "atac": "2023-10-27",
+   "descoperit": "2023-10-27"
+  },
+  {
+   "nume": "UTI Group",
+   "grup": "Cactus",
+   "atac": "2023-11-06",
+   "descoperit": "2023-11-06"
+  },
+  {
+   "nume": "nealbrothers.co.uk",
+   "grup": "Threeam",
+   "atac": "2023-11-18",
+   "descoperit": "2023-11-18"
+  },
+  {
+   "nume": "zrvp.ro",
+   "grup": "LockBit 3",
+   "atac": "2023-12-25",
+   "descoperit": "2023-12-25"
+  },
+  {
+   "nume": "Chamber of Deputies of Romania (Camera Deputaților din România)",
+   "grup": "Knight",
+   "atac": "2024-01-29",
+   "descoperit": "2024-01-29"
+  },
+  {
+   "nume": "Asam",
+   "grup": "Akira",
+   "atac": "2024-02-15",
+   "descoperit": "2024-02-15"
+  },
+  {
+   "nume": "www.al-shefafarm.ro",
+   "grup": "RansomHub",
+   "atac": "2024-02-23",
+   "descoperit": "2024-06-04"
+  },
+  {
+   "nume": "ANDFLA SRL",
+   "grup": "ALPHV",
+   "atac": "2024-02-23",
+   "descoperit": "2024-02-23"
+  },
+  {
+   "nume": "politiaromana.ro",
+   "grup": "KillSec",
+   "atac": "2024-03-21",
+   "descoperit": "2024-03-21"
+  },
+  {
+   "nume": "Kablutronik SRL",
+   "grup": "Hunters",
+   "atac": "2024-04-13",
+   "descoperit": "2024-04-13"
+  },
+  {
+   "nume": "Trylon Srl",
+   "grup": "INC Ransom",
+   "atac": "2024-04-30",
+   "descoperit": "2024-05-01"
+  },
+  {
+   "nume": "www.nttdata.ro",
+   "grup": "RansomHub",
+   "atac": "2024-06-15",
+   "descoperit": "2024-07-02",
+   "firme": [
+    "ntt-data-romania"
+   ]
+  },
+  {
+   "nume": "Electroalfa",
+   "grup": "Akira",
+   "atac": "2024-07-24",
+   "descoperit": "2024-07-24"
+  },
+  {
+   "nume": "stb.ro",
+   "grup": "KillSec",
+   "atac": "2024-07-30",
+   "descoperit": "2024-07-30"
+  },
+  {
+   "nume": "startaxi.com",
+   "grup": "KillSec",
+   "atac": "2024-08-14",
+   "descoperit": "2024-08-14"
+  },
+  {
+   "nume": "agricola",
+   "grup": "Qilin",
+   "atac": "2024-08-19",
+   "descoperit": "2024-09-18",
+   "firme": [
+    "agricola-international"
+   ]
+  },
+  {
+   "nume": "www.primariatm.ro",
+   "grup": "RansomHub",
+   "atac": "2024-08-30",
+   "descoperit": "2024-08-30",
+   "firme": [
+    "primaria-timisoara"
+   ]
+  },
+  {
+   "nume": "Unita Turism",
+   "grup": "Meow",
+   "atac": "2024-10-11",
+   "descoperit": "2024-10-11",
+   "firme": [
+    "unita-turism-holding"
+   ]
+  },
+  {
+   "nume": "www.proflex.ro",
+   "grup": "RansomHub",
+   "atac": "2024-10-17",
+   "descoperit": "2024-10-17"
+  },
+  {
+   "nume": "sector5.ro",
+   "grup": "RansomHub",
+   "atac": "2024-11-05",
+   "descoperit": "2024-11-06",
+   "firme": [
+    "primaria-sectorului-5"
+   ]
+  },
+  {
+   "nume": "National Institute of Administration",
+   "grup": "KillSec",
+   "atac": "2024-11-11",
+   "descoperit": "2024-11-11"
+  },
+  {
+   "nume": "www.netromsoftware.ro",
+   "grup": "APT73",
+   "atac": "2024-11-25",
+   "descoperit": "2024-11-25"
+  },
+  {
+   "nume": "Societatea Energetica Electrica S.A.",
+   "grup": "Lynx",
+   "atac": "2024-12-05",
+   "descoperit": "2025-02-12",
+   "firme": [
+    "electrica"
+   ]
+  },
+  {
+   "nume": "bigotti.ro",
+   "grup": "SafePay",
+   "atac": "2025-01-14",
+   "descoperit": "2025-01-25"
+  },
+  {
+   "nume": "www.al-shefafarm.ro",
+   "grup": "Babuk2",
+   "atac": "2025-01-27",
+   "descoperit": "2025-01-27"
+  },
+  {
+   "nume": "autogedal.ro",
+   "grup": "APT73",
+   "atac": "2025-02-07",
+   "descoperit": "2025-02-18"
+  },
+  {
+   "nume": "Universitatea Politehnica din Bucuresti",
+   "grup": "Fog",
+   "atac": "2025-02-09",
+   "descoperit": "2025-02-09"
+  },
+  {
+   "nume": "Acqua development",
+   "grup": "Fog",
+   "atac": "2025-02-16",
+   "descoperit": "2025-02-16"
+  },
+  {
+   "nume": "PARTNER.RO",
+   "grup": "Clop",
+   "atac": "2025-02-27",
+   "descoperit": "2025-02-27"
+  },
+  {
+   "nume": "AAYLEX ONE S.A.",
+   "grup": "Akira",
+   "atac": "2025-03-25",
+   "descoperit": "2025-03-25"
+  },
+  {
+   "nume": "Asco Tools",
+   "grup": "Worldleaks",
+   "atac": "2025-03-29",
+   "descoperit": "2025-05-18"
+  },
+  {
+   "nume": "prais.ro",
+   "grup": "SafePay",
+   "atac": "2025-04-16",
+   "descoperit": "2025-05-17"
+  },
+  {
+   "nume": "nod.ro",
+   "grup": "SafePay",
+   "atac": "2025-05-29",
+   "descoperit": "2025-07-12"
+  },
+  {
+   "nume": "*******roup.ro",
+   "grup": "Cloak",
+   "atac": "2025-08-09",
+   "descoperit": "2025-08-09"
+  },
+  {
+   "nume": "National Institute of Administratio...",
+   "grup": "KillSec",
+   "atac": "2025-10-23",
+   "descoperit": "2025-10-23"
+  },
+  {
+   "nume": "National Institute of Materials Physics",
+   "grup": "Nova",
+   "atac": "2025-11-23",
+   "descoperit": "2025-11-23"
+  },
+  {
+   "nume": "Blue Projects",
+   "grup": "Qilin",
+   "atac": "2025-11-25",
+   "descoperit": "2025-11-25",
+   "firme": [
+    "blue-projects",
+    "blue-projects-industries"
+   ]
+  },
+  {
+   "nume": "suzuki-ploiesti.ro",
+   "grup": "Benzona",
+   "atac": "2025-11-26",
+   "descoperit": "2025-11-26"
+  },
+  {
+   "nume": "poliserv.ro",
+   "grup": "Benzona",
+   "atac": "2025-11-26",
+   "descoperit": "2025-11-26",
+   "firme": [
+    "poliserv-jg"
+   ]
+  },
+  {
+   "nume": "mazda-ploiesti.ro",
+   "grup": "Benzona",
+   "atac": "2025-11-26",
+   "descoperit": "2025-11-26"
+  },
+  {
+   "nume": "dacia-ploiesti.ro",
+   "grup": "Benzona",
+   "atac": "2025-11-26",
+   "descoperit": "2025-11-26"
+  },
+  {
+   "nume": "Trend Import Export",
+   "grup": "Obscura",
+   "atac": "2025-12-16",
+   "descoperit": "2026-01-11"
+  },
+  {
+   "nume": "Complexul Energetic Oltenia",
+   "grup": "The Gentlemen",
+   "atac": "2026-01-06",
+   "descoperit": "2026-01-06"
+  },
+  {
+   "nume": "Ocean Fish",
+   "grup": "Lynx",
+   "atac": "2026-01-14",
+   "descoperit": "2026-01-19"
+  },
+  {
+   "nume": "MB Distribution",
+   "grup": "Qilin",
+   "atac": "2026-02-04",
+   "descoperit": "2026-02-04"
+  },
+  {
+   "nume": "Conpet S.A. (COTE.RO)",
+   "grup": "Qilin",
+   "atac": "2026-02-05",
+   "descoperit": "2026-02-05"
+  },
+  {
+   "nume": "cmcconstruct.com",
+   "grup": "LockBit 5",
+   "atac": "2026-02-11",
+   "descoperit": "2026-02-14"
+  },
+  {
+   "nume": "Stera Chemicals",
+   "grup": "Lynx",
+   "atac": "2026-02-17",
+   "descoperit": "2026-02-20"
+  },
+  {
+   "nume": "primaria ungheni",
+   "grup": "KillSec",
+   "atac": "2026-02-25",
+   "descoperit": "2026-02-25"
+  },
+  {
+   "nume": "Comtec 2000",
+   "grup": "The Gentlemen",
+   "atac": "2026-03-04",
+   "descoperit": "2026-03-04"
+  },
+  {
+   "nume": "aplast.ro",
+   "grup": "LockBit 5",
+   "atac": "2026-03-27",
+   "descoperit": "2026-04-14"
+  },
+  {
+   "nume": "Siveco",
+   "grup": "Coinbasecartel",
+   "atac": "2026-03-30",
+   "descoperit": "2026-03-30"
+  },
+  {
+   "nume": "conrepsa.ro",
+   "grup": "Krybit",
+   "atac": "2026-04-10",
+   "descoperit": "2026-04-11"
+  },
+  {
+   "nume": "Biotehnos",
+   "grup": "Lamashtu",
+   "atac": "2026-04-16",
+   "descoperit": "2026-04-16"
+  },
+  {
+   "nume": "netromsoftware.ro",
+   "grup": "APT73",
+   "atac": "2026-04-27",
+   "descoperit": "2026-04-27"
+  },
+  {
+   "nume": "Distrigaz Vest S.A.",
+   "grup": "INC Ransom",
+   "atac": "2026-05-27",
+   "descoperit": "2026-05-27"
+  },
+  {
+   "nume": "fineconsulting",
+   "grup": "INC Ransom",
+   "atac": "2026-06-11",
+   "descoperit": "2026-06-11"
+  },
+  {
+   "nume": "sms-sme.com",
+   "grup": "LockBit 5",
+   "atac": "2026-06-25",
+   "descoperit": "2026-08-03"
+  },
+  {
+   "nume": "STEP Oiltools",
+   "grup": "Dragonforce",
+   "atac": "2026-07-12",
+   "descoperit": "2026-07-12"
+  },
+  {
+   "nume": "Universitatea de Vest „Vasile Goldiș” din Arad",
+   "grup": "Qilin",
+   "atac": "2026-07-26",
+   "descoperit": "2026-07-26",
+   "firme": [
+    "universitatea-vasile-goldis"
+   ]
+  },
+  {
+   "nume": "Harplast SRL",
+   "grup": "Qilin",
+   "atac": "2026-08-09",
+   "descoperit": "2026-08-09"
+  },
+  {
+   "nume": "SC PaderTeG Cabluri Electrice",
+   "grup": "Qilin",
+   "atac": "2026-08-25",
+   "descoperit": "2026-08-25"
+  },
+  {
+   "nume": "AGROLAND S.A.",
+   "grup": "Qilin",
+   "atac": "2026-08-25",
+   "descoperit": "2026-08-25"
+  },
+  {
+   "nume": "traconelectric.com",
+   "grup": "SafePay",
+   "atac": "2026-10-09",
+   "descoperit": "2026-11-23"
+  },
+  {
+   "nume": "[Redacted] #3489",
+   "grup": "Qilin",
+   "atac": "2026-10-30",
+   "descoperit": "2026-10-30"
+  },
+  {
+   "nume": "NADDIC GAMES",
+   "grup": "The Gentlemen",
+   "atac": "2026-11-25",
+   "descoperit": "2026-11-30"
+  },
+  {
+   "nume": "TESSIVAL S.R.L.",
+   "grup": "Qilin",
+   "atac": "2026-12-02",
+   "descoperit": "2026-12-02"
+  },
+  {
+   "nume": "bluelogic.ro",
+   "grup": "M3rx",
+   "atac": "2026-12-04",
+   "descoperit": "2026-12-04"
+  },
+  {
+   "nume": "upromania.ro",
+   "grup": "SafePay",
+   "atac": "2026-12-08",
+   "descoperit": "2026-12-09"
+  }
+ ]
+}

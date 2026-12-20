@@ -4,6 +4,8 @@ nume_scurt: "Banca Transilvania"
 tip: companie
 sector: bancar
 etichete: [bvb]
+judet: cluj
+localitate: Cluj-Napoca
 cui: "5022670"
 cifra_afaceri: {an: 2024, lei: 13317892643}
 logo: banca-transilvania.svg

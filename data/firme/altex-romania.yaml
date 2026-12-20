@@ -4,6 +4,8 @@ nume_scurt: "Altex"
 tip: companie
 sector: comert
 etichete: []
+judet: ilfov
+localitate: Voluntari
 cui: "2864518"
 cifra_afaceri: {an: 2025, lei: 8207464943}
 logo: altex-romania.svg

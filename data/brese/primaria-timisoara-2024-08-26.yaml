@@ -1,0 +1,24 @@
+firma: primaria-timisoara
+data: 2024-08-26
+incident: 2024-08-24
+titlu: "Ransomware la Primăria Timișoara, Direcția Fiscală și Poliția Locală"
+cauza: ransomware
+risc: mediu
+date_expuse: [nespecificat]
+ce_s_a_intamplat: "În noaptea de 23 spre 24 august 2024, un atac ransomware a lovit serverele primăriei, ale Direcției Fiscale și ale Poliției Locale. Plățile online de taxe și sesizările online către Poliția Locală au fost suspendate câteva zile. Gruparea RansomHub a revendicat ulterior atacul."
+ce_date: "Primăria a spus că nu există indicii că s-au extras date personale. Revendicarea grupării nu a fost confirmată oficial."
+ce_a_facut_firma: "A anunțat autoritățile, a refuzat să negocieze și a restabilit serviciile cu ajutorul DNSC."
+amploare_neconfirmata: true
+ransomware: {grup: RansomHub, confirmat: false}
+surse:
+  - publicatie: AGERPRES
+    titlu: "Atac cibernetic masiv la Primăria Timișoara, Direcția Fiscală și Poliția Locală; unele servicii online, suspendate"
+    url: "https://agerpres.ro/administratie/2024/08/26/atac-cibernetic-masiv-la-primaria-timisoara-directia-fiscala-si-politia-locala-unele-servicii-online-suspendate--1345369"
+    data: 2024-08-26
+    tip: presa
+  - publicatie: ransomware.live
+    titlu: "Revendicare RansomHub: www.primariatm.ro"
+    url: "https://www.ransomware.live/id/d3d3LnByaW1hcmlhdG0ucm9AcmFuc29taHVi"
+    data: 2024-08-30
+    tip: ransomware-live
+revizuit: 2026-12-20

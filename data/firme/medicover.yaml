@@ -4,6 +4,8 @@ nume_scurt: "Medicover"
 tip: companie
 sector: sanatate
 etichete: []
+judet: bucuresti
+localitate: București
 cui: "15446991"
 cifra_afaceri: {an: 2025, lei: 223387439}
 logo: medicover.png

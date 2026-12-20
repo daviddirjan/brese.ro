@@ -4,6 +4,8 @@ nume_scurt: "NTT Data România"
 tip: companie
 sector: tehnologie
 etichete: []
+judet: cluj
+localitate: Cluj-Napoca
 cui: "13091574"
 cifra_afaceri: {an: 2025, lei: 452111848}
 logo: ntt-data-romania.svg

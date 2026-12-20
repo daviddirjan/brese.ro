@@ -1,0 +1,28 @@
+firma: ancpi
+data: 2026-07-14
+incident: 2026-07-14
+titlu: "Atac ransomware asupra Cadastrului: e-Terra și sistemele ANCPI, oprite timp de câteva săptămâni"
+cauza: ransomware
+risc: mediu
+date_expuse: [nespecificat]
+ce_s_a_intamplat: "Pe 14 iulie 2026, atacatorii au criptat și au șters o parte din infrastructura de virtualizare care găzduiește aplicațiile ANCPI. Au căzut e-Terra, sistemele de carte funciară și emailul agenției, iar notarii nu au mai putut autentifica acte. ANCPI a numit inițial incidentul o problemă tehnică, apoi a confirmat atacul. Pe 15 iulie, un vânzător de pe un forum de date scurse a pus în vânzare ceea ce a prezentat drept date din bazele ANCPI și codul sursă al aplicațiilor."
+ce_date: "ANCPI spune că baza de date centrală de cadastru și carte funciară nu a fost afectată și că nu există dovezi că atacatorii au accesat-o. Revendicarea vânzătorului nu a fost confirmată."
+ce_a_facut_firma: "A recomandat utilizatorilor ePay să își schimbe parolele, a început mutarea aplicațiilor în cloudul guvernamental și participă la ancheta penală, împreună cu DNSC."
+amploare_neconfirmata: true
+surse:
+  - publicatie: Adevărul
+    titlu: "Atac cibernetic la ANCPI. Sistemele de cadastru și carte funciară rămân nefuncționale până la sfârșitul săptămânii"
+    url: "https://adevarul.ro/stiri-interne/evenimente/atac-cibernetic-la-ancpi-sistemele-de-cadastru-si-2543396.html"
+    data: 2026-07-15
+    tip: presa
+  - publicatie: Public Record
+    titlu: "România a rămas fără acces la cadastru. Un hacker a scos datele la vânzare pe internet"
+    url: "https://publicrecord.ro/2026/07/17/atac-cibernetic-ancpi/"
+    data: 2026-07-17
+    tip: presa
+  - publicatie: JURIDICE.ro
+    titlu: "ANCPI despre atacul cibernetic (comunicatul ANCPI)"
+    url: "https://juridice.ro/839252/ancpi-despre-atacul-cibernetic.html"
+    data: 2026-07-30
+    tip: oficial
+revizuit: 2026-12-20

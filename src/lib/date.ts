@@ -3,7 +3,7 @@ import { join, basename } from 'node:path';
 import { parse } from 'yaml';
 
 export type Sursa = { publicatie: string; titlu: string; url?: string; data: string; tip: string; arhiva?: string };
-export type Firma = { id: string; nume: string; nume_scurt: string; tip: string; sector: string; etichete: string[]; cui?: string; site?: string; email_dpo?: string; logo?: string; cifra_afaceri?: { an: number; lei: number } };
+export type Firma = { id: string; nume: string; nume_scurt: string; tip: string; sector: string; etichete: string[]; cui?: string; site?: string; email_dpo?: string; logo?: string; cifra_afaceri?: { an: number; lei: number }; judet?: string; localitate?: string };
 export type Bresa = {
   id: string; firma: string; data: string; incident?: string; detectare?: string; titlu: string; risc: Risc;
   date_expuse: string[]; cauza: string; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;

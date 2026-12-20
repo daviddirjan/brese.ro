@@ -1,0 +1,19 @@
+firma: electrica
+data: 2024-12-09
+incident: 2024-12-09
+titlu: "Atac ransomware Lynx asupra Grupului Electrica, anunțat la Bursă"
+cauza: ransomware
+risc: mediu
+date_expuse: [nespecificat]
+ce_s_a_intamplat: "Pe 9 decembrie 2024, Electrica a anunțat la Bursa de Valori București că este ținta unui atac cibernetic. DNSC a atribuit atacul grupării Lynx Ransomware. Sistemele critice de distribuție a energiei și SCADA nu au fost afectate."
+ce_date: "Sursele oficiale nu spun că au fost sustrase date ale clienților. Electrica deservește circa 4 milioane de utilizatori."
+ce_a_facut_firma: "A informat Bursa și autoritățile, a lucrat cu DNSC și le-a cerut clienților să ignore mesajele suspecte trimise în numele companiei."
+amploare_neconfirmata: true
+ransomware: {grup: Lynx, confirmat: true}
+surse:
+  - publicatie: AGERPRES
+    titlu: "DNSC: Atacul cibernetic asupra Electrica a aparținut grupării Lynx Ransomware"
+    url: "https://agerpres.ro/economic/2024/12/11/dnsc-atacul-cibernetic-asupra-electrica-a-apartinut-gruparii-lynx-ransomware-expertii-recomanda-util--1401911"
+    data: 2024-12-11
+    tip: oficial
+revizuit: 2026-12-20

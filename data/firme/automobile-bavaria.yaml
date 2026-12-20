@@ -4,5 +4,7 @@ nume_scurt: "Automobile Bavaria"
 tip: companie
 sector: comert
 etichete: []
+judet: bucuresti
+localitate: București
 cui: "5450286"
 cifra_afaceri: {an: 2025, lei: 1710368383}

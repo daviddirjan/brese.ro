@@ -4,6 +4,8 @@ nume_scurt: "Continental Automotive"
 tip: companie
 sector: altele
 etichete: []
+judet: timis
+localitate: Timișoara
 cui: "11269196"
 cifra_afaceri: {an: 2025, lei: 4521866503}
 logo: continental-automotive-products.svg

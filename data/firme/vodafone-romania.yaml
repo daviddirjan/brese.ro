@@ -4,6 +4,8 @@ nume_scurt: "Vodafone România"
 tip: companie
 sector: telecom
 etichete: []
+judet: bucuresti
+localitate: București
 cui: "8971726"
 cifra_afaceri: {an: 2025, lei: 5702956890}
 logo: vodafone-romania.svg

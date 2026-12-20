@@ -1,0 +1,9 @@
+id: electrica
+nume: "Societatea Energetică Electrica S.A."
+nume_scurt: "Electrica"
+tip: companie
+sector: energie
+etichete: [bvb]
+judet: bucuresti
+localitate: București
+site: "https://www.electrica.ro"

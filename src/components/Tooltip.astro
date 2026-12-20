@@ -4,7 +4,7 @@
   const tip = document.getElementById('tooltip')!;
   const arata = (el: HTMLElement) => {
     tip.textContent = el.dataset.tip || ''; tip.hidden = false;
-    const r = el.querySelector('.bara, .coloana-bara')?.getBoundingClientRect() ?? el.getBoundingClientRect();
+    const r = el.querySelector('.bara, .coloana-bara, .luna-stiva')?.getBoundingClientRect() ?? el.getBoundingClientRect();
     const x = Math.min(r.right + window.scrollX + 8, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8);
     tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${r.top + window.scrollY - tip.offsetHeight - 6}px`;
   };

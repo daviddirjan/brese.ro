@@ -380,3 +380,36 @@ h1 ~ .explorator { margin-top: 2.5rem; }
 .erou-logo path { transition: transform .45s cubic-bezier(.2, .75, .25, 1); }
 .erou-logo:hover path { transform: translate(var(--x), var(--y)); }
 @media (prefers-reduced-motion: reduce) { .erou-logo path { transition: none; } }
+
+/* Atacuri pe luni: două serii stivuite, cu legendă și tabel */
+:root { --serie-ransomware: #ce1126; --serie-alte: #2550a8; }
+.legenda { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; list-style: none; padding: 0; margin: 0 0 1rem; font-size: .875rem; color: var(--text-2); }
+.legenda li { display: inline-flex; align-items: center; gap: .5rem; }
+.cheie { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.cheie-ransomware { background: var(--serie-ransomware); }
+.cheie-alte { background: var(--serie-alte); }
+.lunar { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; height: 200px; border-bottom: 1px solid var(--text); margin: 0 0 2rem 1.75rem; }
+.lunar-repere { position: absolute; inset: 0; pointer-events: none; }
+.lunar-repere span { position: absolute; left: -1.75rem; right: 0; border-top: 1px solid var(--linie); font-size: .75rem; color: var(--text-3); line-height: 0; padding-top: 0; font-variant-numeric: tabular-nums; }
+.luna { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 100%; outline-offset: 2px; }
+.luna.inceput-an::before { content: ''; position: absolute; left: -1px; top: 0; bottom: -6px; border-left: 1px solid var(--linie-tare); }
+.luna-stiva { display: flex; flex-direction: column; gap: 2px; width: 100%; max-width: 14px; }
+.luna-stiva > span { display: block; min-height: 3px; }
+.luna-stiva > span:first-child { border-radius: 3px 3px 0 0; }
+.luna-ransomware { background: var(--serie-ransomware); }
+.luna-alte { background: var(--serie-alte); }
+.luna:hover .luna-stiva, .luna:focus-visible .luna-stiva { opacity: .8; }
+.luna-an { position: absolute; bottom: -1.55rem; left: 0; font-size: .8rem; color: var(--text-2); white-space: nowrap; }
+.tabel-lat { overflow-x: auto; }
+.tabel-lat table { max-width: none; min-width: 40rem; }
+
+/* Harta județelor */
+.harta svg { display: block; width: 100%; max-width: 46rem; height: auto; overflow: visible; }
+.judet { stroke: var(--fundal); stroke-width: 1.2; stroke-linejoin: round; outline: none; }
+.judet:hover, .judet:focus-visible { stroke: var(--text); stroke-width: 2; }
+.judet-numar { font: 600 17px/1 'Instrument Sans Variable', system-ui, sans-serif; fill: var(--text); text-anchor: middle; dominant-baseline: central; pointer-events: none; font-variant-numeric: tabular-nums; }
+.judet-numar.pe-inchis { fill: #fff; }
+.judet-numar.stanga { text-anchor: start; }
+.judet-nume { font-weight: 450; fill: var(--text-2); }
+.judet-buc line { stroke: var(--text-2); stroke-width: 1; }
+.legenda-harta { margin-top: 1rem; }

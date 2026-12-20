@@ -1,0 +1,63 @@
+---
+// Atacurile cibernetice pe luni: revendicări ransomware (ransomware.live) + celelalte atacuri din registru, stivuite
+import { atacuriPeLuni, LUNI_SCURT, LUNI_LUNG } from '../lib/atacuri';
+interface Props { titlu: string; subtitlu?: string }
+const { titlu, subtitlu } = Astro.props;
+const luni = atacuriPeLuni();
+const max = Math.max(...luni.map((l) => l.ransomware + l.alte), 1);
+const pas = max > 8 ? 4 : 2;
+const repere = Array.from({ length: Math.floor(max / pas) }, (_, i) => (i + 1) * pas);
+const ani = [...new Set(luni.map((l) => l.an))];
+const text = (n: number, unu: string, multe: string) => (n === 1 ? `1 ${unu}` : `${n} ${multe}`);
+const descriere = (l: (typeof luni)[number]) => {
+  const t = l.ransomware + l.alte;
+  if (!t) return `${LUNI_LUNG[l.luna - 1]} ${l.an}: niciun atac cunoscut`;
+  return `${LUNI_LUNG[l.luna - 1]} ${l.an}: ${[l.ransomware && text(l.ransomware, 'revendicare ransomware', 'revendicări ransomware'), l.alte && text(l.alte, 'alt atac documentat', 'alte atacuri documentate')].filter(Boolean).join(', ')}`;
+};
+---
+<figure class="grafic">
+  <figcaption><h2>{titlu}</h2>{subtitlu && <p>{subtitlu}</p>}</figcaption>
+  <ul class="legenda">
+    <li><span class="cheie cheie-ransomware" aria-hidden="true" />Revendicate de grupări ransomware</li>
+    <li><span class="cheie cheie-alte" aria-hidden="true" />Alte atacuri documentate în registru</li>
+  </ul>
+  <div class="lunar" style={`--n:${luni.length}`}>
+    <div class="lunar-repere" aria-hidden="true">
+      {repere.map((r) => <span style={`bottom:${(r / max) * 100}%`}>{r}</span>)}
+    </div>
+    {luni.map((l) => {
+      const t = l.ransomware + l.alte;
+      return (
+        <div class:list={['luna', { 'inceput-an': l.luna === 1 }]} tabindex="0" data-tip={descriere(l)} aria-label={descriere(l)}>
+          {t > 0 && (
+            <span class="luna-stiva" style={`height:${(t / max) * 100}%`}>
+              {l.alte > 0 && <span class="luna-alte" style={`flex:${l.alte}`} />}
+              {l.ransomware > 0 && <span class="luna-ransomware" style={`flex:${l.ransomware}`} />}
+            </span>
+          )}
+          {l.luna === 1 && <span class="luna-an">{l.an}</span>}
+        </div>
+      );
+    })}
+  </div>
+  <details class="tabel-grafic">
+    <summary>Vezi datele în tabel</summary>
+    <div class="tabel-lat">
+      <table>
+        <thead><tr><th>An</th>{LUNI_SCURT.map((l) => <th class="suma">{l}</th>)}<th class="suma">Total</th></tr></thead>
+        <tbody>
+          {ani.map((an) => {
+            const randuri = luni.filter((l) => l.an === an);
+            return (
+              <tr>
+                <td>{an}</td>
+                {LUNI_SCURT.map((_, i) => { const l = randuri.find((x) => x.luna === i + 1); return <td class="suma">{l ? l.ransomware + l.alte || '' : ''}</td>; })}
+                <td class="suma"><b>{randuri.reduce((s, l) => s + l.ransomware + l.alte, 0)}</b></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>

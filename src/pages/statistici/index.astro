@@ -4,6 +4,9 @@ import GraficBare from '../../components/GraficBare.astro';
 import GraficAni from '../../components/GraficAni.astro';
 import Distributie from '../../components/Distributie.astro';
 import Tooltip from '../../components/Tooltip.astro';
+import GraficLunar from '../../components/GraficLunar.astro';
+import HartaJudete from '../../components/HartaJudete.astro';
+import { revendicari, atacuriRegistru, cazuriPeLocalitati, firmeFaraSediu, RL_EXTRAS } from '../../lib/atacuri';
 import { brese, amenzi, firma, DATE_EXPUSE, CAUZA, SECTOR, lei } from '../../lib/date';
 
 const n = brese.length;
@@ -29,6 +32,11 @@ const sume = amenzi.map((a) => a.suma_lei).sort((a, b) => a - b);
 const mediana = sume.length % 2 ? sume[(sume.length - 1) / 2] : (sume[sume.length / 2 - 1] + sume[sume.length / 2]) / 2;
 const topAmenzi = [...amenzi].sort((a, b) => b.suma_lei - a.suma_lei).slice(0, 10);
 const leiScurt = (x: number) => `${lei(Math.round(x))} lei`;
+const atacuriTotal = revendicari.length + atacuriRegistru.length;
+const anCurent = new Date().getFullYear();
+const atacuriAn = (an: number) => revendicari.filter((r) => r.atac.startsWith(String(an))).length + atacuriRegistru.filter((b) => (b.incident ?? b.data).startsWith(String(an))).length;
+const institutii = brese.filter((b) => ['institutie-publica', 'companie-de-stat'].includes(firma(b.firma).tip)).length;
+const orase = cazuriPeLocalitati().slice(0, 10);
 const pct = (x: number) => `${Math.round((x / n) * 100)}%`;
 ---
 <Baza titlu="Statistici" descriere="Ce date se scurg cel mai des, cum se produc breșele și ce amenzi dă ANSPDCP, pe baza registrului brese.ro.">
@@ -42,7 +50,23 @@ const pct = (x: number) => `${Math.round((x / n) * 100)}%`;
     <li><b>{leiScurt(mediana)}</b><span>amenda tipică (mediana)</span></li>
   </ul>
 
-  <h2>Pe niveluri de risc</h2>
+  <GraficLunar titlu="Atacuri cibernetice, lună de lună"
+    subtitlu={`${atacuriTotal} de atacuri cunoscute din 2022 până azi: revendicările grupărilor ransomware, preluate de pe ransomware.live (actualizat la ${RL_EXTRAS.split('-').reverse().join('.')}), și atacurile documentate în registru, din presă și din comunicatele ANSPDCP. Fiecare atac apare o singură dată. Cele mai multe atacuri nu ajung niciodată publice, așa că cifrele sunt un minim.`} />
+
+  <ul class="cifre">
+    <li><b>{atacuriAn(anCurent)}</b><span>atacuri cunoscute în {anCurent}</span></li>
+    <li><b>{atacuriAn(anCurent - 1)}</b><span>în {anCurent - 1}</span></li>
+    <li><b>{revendicari.length}</b><span>revendicări ransomware din 2022</span></li>
+    <li><b>{institutii}</b><span>cazuri la instituții și companii de stat</span></li>
+  </ul>
+
+  <HartaJudete titlu="Unde au fost cazurile"
+    subtitlu={`Toate cele ${n} de cazuri din registru, după județul în care își are sediul firma sau instituția. Sediul nu arată unde locuiesc oamenii afectați: o breșă la o firmă din București poate atinge clienți din toată țara.${firmeFaraSediu ? ` Pentru ${firmeFaraSediu === 1 ? 'o firmă' : `${firmeFaraSediu} firme`} nu am găsit sediul.` : ''}`} />
+
+  <GraficBare titlu="Orașele cu cele mai multe cazuri" subtitlu="După sediul social, din datele ANAF și ONRC. Voluntari și alte localități din Ilfov apar separat de București."
+    randuri={orase.map((o) => ({ eticheta: o.localitate, valoare: o.cazuri, detaliu: o.firme.size === 1 ? '1 firmă' : `${o.firme.size} firme` }))} total={n} coloana="Cazuri" />
+
+  <h2 class="spatiu">Pe niveluri de risc</h2>
   <Distributie brese={brese} />
 
   <GraficBare titlu="Ce date au fost expuse" subtitlu={`Numărul de breșe în care a apărut fiecare tip de date. O breșă poate expune mai multe tipuri. La ${nespecificat} breșe, sursa nu precizează datele.`}
@@ -67,6 +91,6 @@ const pct = (x: number) => `${Math.round((x / n) * 100)}%`;
 
   <GraficAni titlu="Breșe documentate pe ani" subtitlu="Doar cazurile din comunicatele ANSPDCP prelucrate până acum. Anul 2022 este parcurs parțial, iar 2024 și anii 2019–2021 urmează. Creșterea nu înseamnă neapărat mai multe breșe, ci și mai multe sancțiuni publicate." ani={ani} />
 
-  <p class="mic">Datele complete se pot descărca din pagina <a href="/date/">Date deschise</a>.</p>
+  <p class="mic">Datele complete se pot descărca din pagina <a href="/date/">Date deschise</a>. Revendicările ransomware vin de la <a href="https://www.ransomware.live/map/RO" rel="noopener">ransomware.live</a>, sediile din datele publice ANAF și ONRC, iar conturul județelor din <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (domeniu public).</p>
   <Tooltip />
 </Baza>

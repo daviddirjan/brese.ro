@@ -4,6 +4,8 @@ nume_scurt: "Selgros"
 tip: companie
 sector: comert
 etichete: []
+judet: brasov
+localitate: Brașov
 cui: "11805367"
 cifra_afaceri: {an: 2025, lei: 4460634728}
 logo: selgros-cash-carry.svg

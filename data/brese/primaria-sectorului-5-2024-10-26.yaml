@@ -1,0 +1,30 @@
+firma: primaria-sectorului-5
+data: 2024-10-26
+incident: 2024-10-26
+titlu: "Ransomware la Primăria Sectorului 5, cu date despre circa 200.000 de locuitori scoase la vânzare"
+cauza: ransomware
+risc: foarte-ridicat
+date_expuse: [cnp, adresa, contact, identificare]
+persoane: "circa 200.000, după estimarea unui specialist; primăria nu a confirmat"
+ce_s_a_intamplat: "Pe 26 octombrie 2024, serverele primăriei au fost blocate, iar atacatorii au cerut 5 milioane de dolari. DNSC a spus atunci că nu au fost sustrase date. Două săptămâni mai târziu, gruparea RansomHub a scos la vânzare ceea ce a prezentat drept datele locuitorilor."
+ce_date: "Potrivit vânzătorului: nume, numele părinților, adresă, CNP, email și telefon. Au circulat și înregistrări din centrala telefonică a primăriei."
+ce_a_facut_firma: "A refuzat să plătească, a anunțat DNSC și a spus că incidentul a fost izolat, fără pierderi de date."
+amploare_neconfirmata: true
+ransomware: {grup: RansomHub, confirmat: false}
+surse:
+  - publicatie: G4Media
+    titlu: "Primăria Sectorului 5 anunță un atac cibernetic asupra serverelor instituției: hackerii cer răscumpărare 5 milioane de dolari"
+    url: "https://www.g4media.ro/primaria-sectorului-5-anunta-un-atac-cibernetic-asupra-serverelor-institutiei-hackerii-cer-rascumparare-5-milioane-de-dolari.html"
+    data: 2024-10-26
+    tip: presa
+  - publicatie: Adevărul
+    titlu: "Hackerii au pus în vânzare datele a 200.000 de bucureșteni din Sectorul 5"
+    url: "https://adevarul.ro/stiri-locale/bucuresti/hackerii-au-pus-in-vanzare-datele-a-200000-de-2400739.html"
+    data: 2024-11-11
+    tip: presa
+  - publicatie: ransomware.live
+    titlu: "Revendicare RansomHub: sector5.ro"
+    url: "https://www.ransomware.live/id/c2VjdG9yNS5yb0ByYW5zb21odWI"
+    data: 2024-11-06
+    tip: ransomware-live
+revizuit: 2026-12-20

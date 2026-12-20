@@ -4,6 +4,8 @@ nume_scurt: "MedLife"
 tip: companie
 sector: sanatate
 etichete: [bvb]
+judet: bucuresti
+localitate: București
 cui: "8422035"
 cifra_afaceri: {an: 2025, lei: 779671690}
 logo: med-life.svg

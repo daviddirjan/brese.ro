@@ -4,4 +4,6 @@ nume_scurt: "Partidul USR"
 tip: partid
 sector: politic
 etichete: []
+judet: bucuresti
+localitate: București
 logo: partidul-usr.svg
