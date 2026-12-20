@@ -18,7 +18,12 @@ side = max(x1 - x0, y1 - y0); cx = (x0 + x1) / 2; cy = (y0 + y1) / 2
 vb = f"{cx-side/2:.0f} {cy-side/2:.0f} {side:.0f} {side:.0f}"
 # ordinea animației: de la centrul amprentei spre exterior
 def centru(r): pts = [q for s in r for q in s['pts']]; return sum(math.dist(q, (cx, cy*1.05)) for q in pts) / len(pts)
-ridges = sorted(d['ridges'], key=centru)
+# culori pe inele, din exterior: primele 3 albastre, următoarele 3 galbene, restul roșii
+# (indicii sunt ai liniilor din design/amprenta.json; inelele exterioare au 1-2 bucăți)
+INEL = {0: 'b', 1: 'b', 4: 'b', 6: 'b', 7: 'y', 5: 'y', 2: 'y', 9: 'y'}
+for idx, r in enumerate(d['ridges']):
+    for s in r: s['c'] = INEL.get(idx, 'r')
+ridges = sorted(d["ridges"], key=centru)
 els = []; DUR = 0.45
 for i, r in enumerate(ridges):
     tot = sum(L(s['pts']) for s in r) or 1; acc = 0; start = 0.08 + i * 0.035
