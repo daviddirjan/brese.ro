@@ -74,3 +74,12 @@ Nu sunt acoperite de licențele MIT sau CC BY 4.0 ale proiectului. O firmă care
 | tremend-software-consulting.svg | SC Tremend Software Consulting SRL | https://tremend.com |
 | curtea-veche-publishing.svg | Curtea Veche Publishing SRL | https://www.curteaveche.ro |
 | farmec.png | FARMEC SA | Wikimedia Commons, Farmec logo.svg |
+| ancpi.png | Agenția Națională de Cadastru și Publicitate Imobiliară | Wikimedia Commons, ANCPI Logo.png |
+| apa-canal-ilfov.png | Apă Canal Ilfov SA | https://acilfov.ro (antetul site-ului) |
+| apele-romane.png | Administrația Națională „Apele Române” | Wikimedia Commons, Apele romane.png |
+| electrica.png | Societatea Energetică Electrica S.A. | Wikipedia (ro), Electrica-albastru-transparent.svg |
+| primaria-sectorului-5.png | Primăria Sectorului 5 București | https://sector5.ro (sigla primăriei) |
+| primaria-timisoara.png | Primăria Municipiului Timișoara | Wikimedia Commons, ROU TM Timisoara CoA1.png (stema municipiului) |
+| romanian-soft-company.png | Romanian Soft Company S.R.L. | https://rsc.ro |
+| universitatea-politehnica-bucuresti.png | Universitatea Națională de Știință și Tehnologie POLITEHNICA București | Wikipedia (ro), Logo Universitatea Politehnica din București 2025.png |
+| universitatea-vasile-goldis.png | Universitatea de Vest „Vasile Goldiș” din Arad | https://www.uvvg.ro |
