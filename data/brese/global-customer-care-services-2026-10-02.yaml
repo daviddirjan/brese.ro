@@ -1,6 +1,7 @@
 firma: global-customer-care-services
 data: 2026-10-02
 titlu: Atac cibernetic cu acces neautorizat la datele angajaților și foștilor angajați
+cauza: atac-cibernetic
 risc: ridicat
 date_expuse: [act-identitate, financiar, contact, adresa, angajare]
 persoane: număr semnificativ (angajați, foști angajați și alte persoane), necuantificat public

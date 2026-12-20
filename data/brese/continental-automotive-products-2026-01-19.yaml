@@ -1,0 +1,18 @@
+firma: continental-automotive-products
+data: 2026-01-19
+titlu: "Fișier Excel cu date din certificatele medicale ale angajaților, distribuit fără drept"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [sanatate, angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un fișier Excel cu date din certificatele medicale ale angajaților a fost distribuit către persoane care nu trebuiau să îl primească. Amenda totală cuprinde 25.455 lei pentru art. 5 și 50.911 lei pentru art. 32."
+ce_date: "Date din certificatele medicale ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 19.01.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_19_01_2026&lang=ro"
+    data: 2026-01-19
+    tip: oficial
+revizuit: 2026-12-20

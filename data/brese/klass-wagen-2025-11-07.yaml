@@ -1,0 +1,18 @@
+firma: klass-wagen
+data: 2025-11-07
+titlu: "Un fost angajat a dezvăluit datele de autentificare ale colegilor"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cont, parola]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un fost angajat a dezvăluit datele de autentificare ale unor colegi. Cazul a fost notificat de firmă și a făcut și obiectul unei plângeri."
+ce_date: "Date de autentificare (conturi și parole) ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: o procedură de revocare a accesului la plecarea angajaților."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 07.11.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_07_11_2025&lang=ro"
+    data: 2025-11-07
+    tip: oficial
+revizuit: 2026-12-20

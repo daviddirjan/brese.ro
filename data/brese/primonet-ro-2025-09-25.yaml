@@ -1,0 +1,18 @@
+firma: primonet-ro
+data: 2025-09-25
+titlu: "Atac cibernetic asupra platformei de comerț online, cu date de card"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [card]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Platforma de comerț online a operatorului a fost compromisă printr-un atac cibernetic, iar datele de card au fost afectate."
+ce_date: "Date de card bancar."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: jurnalizarea accesului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 25.09.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_25_09_2025&lang=ro"
+    data: 2025-09-25
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,19 @@
+firma: raiffeisen-bank
+data: 2022-11-16
+titlu: "Fraudă internă, emailuri trimise greșit și date dezvăluite altor clienți, în 17 incidente"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cnp, act-identitate, contact, adresa, financiar]
+persoane: "cel puțin 169 de persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Investigația a pornit de la 17 notificări de incidente: credite acordate fără cererea clientului, emailuri cu documente trimise greșit, fraudă internă și date din Smart Mobile afișate altor clienți. Amenda totală cuprinde trei sancțiuni."
+ce_date: "Nume, adresă, cetățenie, imagine, CNP, date din actul de identitate, email, telefon, date de la Biroul de Credit și ANAF, date din Smart Mobile."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.11.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_16_11_2022&lang=ro"
+    data: 2022-11-16
+    tip: oficial
+revizuit: 2026-12-20

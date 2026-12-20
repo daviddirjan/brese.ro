@@ -1,0 +1,19 @@
+firma: ing-bank
+data: 2023-07-18
+titlu: "Fișier PDF cu date personale trimis pe WhatsApp fără autorizare"
+cauza: acces-intern
+risc: mediu
+date_expuse: [nespecificat]
+persoane: "număr semnificativ, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un fișier PDF cu date personale a fost trimis prin WhatsApp fără autorizare."
+ce_date: "Comunicatul nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 18.07.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_18_07_2023&lang=ro"
+    data: 2023-07-18
+    tip: oficial
+revizuit: 2026-12-20

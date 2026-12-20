@@ -1,0 +1,19 @@
+firma: farmacia-ardealul
+data: 2023-06-27
+titlu: "Program malițios pe site, cu un formular fals care a colectat datele bancare ale clienților"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [card, financiar]
+persoane: "număr semnificativ de clienți"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un program malițios instalat pe site a afișat un formular fals care a colectat datele bancare ale clienților."
+ce_date: "Date bancare."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: testarea, scanarea și evaluarea periodică a sistemelor IT, inclusiv a site-ului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 27.06.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_27_06_2023&lang=ro"
+    data: 2023-06-27
+    tip: oficial
+revizuit: 2026-12-20

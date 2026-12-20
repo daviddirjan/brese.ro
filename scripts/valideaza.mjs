@@ -46,6 +46,7 @@ for (const b of brese) {
 for (const a of amenzi) {
   verifica('amenda', a);
   if (!idFirme.has(a.d.firma)) erori.push(`${a.fisier}: firma „${a.d.firma}” nu există`);
+  if (a.d.componente_lei && Math.abs(a.d.componente_lei.reduce((x, y) => x + y, 0) - a.d.suma_lei) > 0.005) erori.push(`${a.fisier}: componente_lei nu se adună la suma_lei`);
   if (a.d.bresa && !idBrese.has(a.d.bresa)) erori.push(`${a.fisier}: breșa „${a.d.bresa}” nu există`);
 }
 // Siglele SVG nu au voie să conțină cod activ

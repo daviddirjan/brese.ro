@@ -1,0 +1,19 @@
+firma: uipath
+data: 2023-08-21
+titlu: "Datele a aproximativ 600.000 de utilizatori UiPath Academy, accesibile public timp de 10 zile"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [contact, angajare]
+persoane: "aproximativ 600.000 de persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Din cauza unor setări de stocare, datele utilizatorilor UiPath Academy au fost accesibile oricui la o adresă web timp de aproximativ 10 zile. Cazul a fost tratat în cooperare cu alte autorități europene (art. 60 GDPR)."
+ce_date: "Nume de utilizator, nume și prenume, identificator unic, email, angajator, țară și detalii despre cursuri."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: o procedură de testare și evaluare periodică a securității."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 21.08.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_21_08_2023&lang=ro"
+    data: 2023-08-21
+    tip: oficial
+revizuit: 2026-12-20

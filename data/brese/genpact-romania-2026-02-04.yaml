@@ -1,0 +1,19 @@
+firma: genpact-romania
+data: 2026-02-04
+titlu: "Parole slabe și un proces de resetare vulnerabil, cu acces la datele angajaților"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [angajare]
+persoane: "număr semnificativ de angajați, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Parole slabe și un proces de resetare a parolelor vulnerabil au permis accesul neautorizat la datele unui număr semnificativ de angajați."
+ce_date: "Date ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 04.02.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_04_02_2026&lang=ro"
+    data: 2026-02-04
+    tip: oficial
+revizuit: 2026-12-20

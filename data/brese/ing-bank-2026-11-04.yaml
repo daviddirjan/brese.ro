@@ -1,6 +1,7 @@
 firma: ing-bank
 data: 2026-11-04
 titlu: Un angajat a accesat informații bancare ale clienților în afara atribuțiilor de serviciu
+cauza: acces-intern
 risc: ridicat
 date_expuse: [financiar]
 persoane: număr semnificativ de clienți, necuantificat public

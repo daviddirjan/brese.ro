@@ -1,0 +1,19 @@
+firma: posta-romana
+data: 2022-11-07
+titlu: "Trimiteri poștale cu decizii de pensie, carnete de muncă și certificate de deces pierdute"
+cauza: documente-pierdute
+risc: ridicat
+date_expuse: [sanatate, angajare]
+persoane: "35 de persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Trimiteri poștale care conțineau decizii de pensie, carnete de muncă și certificate de deces au fost pierdute. Incidentul a fost notificat de operatorul de date; Poșta Română a acționat ca împuternicit."
+ce_date: "Decizii de pensie, carnete de muncă și certificate de deces."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 07.11.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_07_11_2022&lang=ro"
+    data: 2022-11-07
+    tip: oficial
+revizuit: 2026-12-20

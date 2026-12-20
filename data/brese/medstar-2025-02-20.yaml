@@ -1,0 +1,19 @@
+firma: medstar
+data: 2025-02-20
+titlu: "Rezultatele analizelor medicale ale unor pacienți trimise prin email altor pacienți"
+cauza: destinatar-gresit
+risc: foarte-ridicat
+date_expuse: [cnp, sanatate, contact]
+persoane: "mai multe persoane"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că rezultatele analizelor unor pacienți au fost trimise prin email altor pacienți, fără transmitere securizată. Firma nu a notificat incidentul și nu a informat persoanele afectate."
+ce_date: "Nume, CNP, vârstă, sex, telefon, email, istoric medical, rezultate ale analizelor, prescripții și numele medicilor."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: transmitere securizată, proceduri de detectare a incidentelor, instruire și informarea persoanelor afectate."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 20.02.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_20_02_2025&lang=ro"
+    data: 2025-02-20
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,19 @@
+firma: restart-energy-one
+data: 2023-09-26
+titlu: "Fișier cu datele clienților accesibil din motoarele de căutare timp de aproximativ 2,5 ani"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [contact, adresa]
+persoane: "cel puțin 750 de persoane"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un fișier cu date personale a putut fi accesat printr-un link indexat de motoarele de căutare timp de aproximativ doi ani și jumătate. Amenda totală cuprinde 124.150 lei în baza GDPR și 40.000 lei în baza Legii nr. 506/2004."
+ce_date: "Nume, adresă, telefon, email, numărul și data contractului."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: un plan cu testarea și evaluarea periodică a sistemelor."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 26.09.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_26_09_2023&lang=ro"
+    data: 2023-09-26
+    tip: oficial
+revizuit: 2026-12-20

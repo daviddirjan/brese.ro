@@ -1,0 +1,18 @@
+firma: mensajero
+data: 2023-10-24
+titlu: "Linkuri publice către facturile și certificatele de garanție ale clienților"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [contact, adresa, identificare]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că linkurile de descărcare a facturilor și certificatelor de garanție erau accesibile public."
+ce_date: "Nume, adresă, email, numărul și data facturii, produsele cumpărate și valoarea."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 24.10.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_24_10_2023&lang=ro"
+    data: 2023-10-24
+    tip: oficial
+revizuit: 2026-12-20

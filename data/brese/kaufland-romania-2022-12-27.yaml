@@ -1,0 +1,19 @@
+firma: kaufland-romania
+data: 2022-12-27
+titlu: "Imagini de supraveghere filmate cu telefonul de un angajat și publicate de un ziar online"
+cauza: acces-intern
+risc: mediu
+date_expuse: [imagine]
+persoane: "2 persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un șef de magazin a permis accesul unui angajat în camera de monitorizare. Angajatul a filmat imaginile cu telefonul personal și le-a distribuit pe WhatsApp, iar un ziar online le-a publicat."
+ce_date: "Imagine și număr de înmatriculare."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: interzicerea dispozitivelor personale pentru filmare sau distribuire."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 27.12.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_27_12_2022&lang=ro"
+    data: 2022-12-27
+    tip: oficial
+revizuit: 2026-12-20

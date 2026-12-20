@@ -1,0 +1,18 @@
+firma: elite-conta
+data: 2025-08-18
+titlu: "Atac cibernetic asupra unui dispozitiv de stocare în rețea (NAS)"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a vizat dispozitivul de stocare în rețea (NAS) al firmei de contabilitate."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 18.08.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_18_08_2025&lang=ro"
+    data: 2025-08-18
+    tip: oficial
+revizuit: 2026-12-20

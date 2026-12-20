@@ -1,0 +1,18 @@
+firma: la-fantana
+data: 2025-09-01
+titlu: "Incident de securitate cu date de card bancar"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [card]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un incident de securitate a afectat date de card bancar ale clienților."
+ce_date: "Date de card bancar."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 01.09.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_01.09.2025&lang=ro"
+    data: 2025-09-01
+    tip: oficial
+revizuit: 2026-12-20

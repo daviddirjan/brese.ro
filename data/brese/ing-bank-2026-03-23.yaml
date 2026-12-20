@@ -1,0 +1,19 @@
+firma: ing-bank
+data: 2026-03-23
+titlu: "Extras de cont înmânat unei terțe persoane de un angajat al sucursalei din Focșani"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [financiar]
+persoane: "o persoană"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un angajat al unității din Focșani a înmânat un extras de cont unei terțe persoane."
+ce_date: "Extras de cont bancar."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 23.03.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_23.03.2026&lang=ro"
+    data: 2026-03-23
+    tip: oficial
+revizuit: 2026-12-20

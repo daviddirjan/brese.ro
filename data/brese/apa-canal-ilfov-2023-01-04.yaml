@@ -1,0 +1,19 @@
+firma: apa-canal-ilfov
+data: 2023-01-04
+titlu: "Email trimis cu destinatarii la vedere, în loc de BCC"
+cauza: destinatar-gresit
+risc: scazut
+date_expuse: [contact]
+persoane: "număr semnificativ"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un email a fost trimis cu adresele destinatarilor în câmpul vizibil „Către”, în loc de BCC."
+ce_date: "Adrese de email."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 04.01.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_04.01.2023&lang=ro"
+    data: 2023-01-04
+    tip: oficial
+revizuit: 2026-12-20

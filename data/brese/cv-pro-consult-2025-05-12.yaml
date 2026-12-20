@@ -1,0 +1,18 @@
+firma: cv-pro-consult
+data: 2025-05-12
+titlu: "Atac cibernetic asupra unei firme de contabilitate, cu datele angajaților clienților"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a afectat datele angajaților clienților. Textul comunicatului este aproape identic cu cel privind CVA TAX & FINANCE S.R.L. (14.05.2025)."
+ce_date: "Date ale angajaților clienților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 12.05.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_12_05_2025&lang=ro"
+    data: 2025-05-12
+    tip: oficial
+revizuit: 2026-12-20

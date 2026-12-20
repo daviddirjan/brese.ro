@@ -1,0 +1,19 @@
+firma: vodafone-romania
+data: 2025-01-20
+titlu: "Dezvăluiri repetate ale datelor clienților de către angajați și furnizori"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [cnp, contact, adresa]
+persoane: "mai mulți clienți"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Angajați și împuterniciți care nu au respectat procedurile au dezvăluit în repetate rânduri date ale clienților: fotografia unei facturi trimisă unei terțe persoane, adrese de email puse fără BCC, o captură de ecran trimisă pe WhatsApp și o factură trimisă altei persoane."
+ce_date: "Nume, email, CNP, cod de client și adresă."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 20.01.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_20_01_2025&lang=ro"
+    data: 2025-01-20
+    tip: oficial
+revizuit: 2026-12-20

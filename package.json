@@ -9,7 +9,8 @@
     "valideaza": "node scripts/valideaza.mjs",
     "build": "node scripts/valideaza.mjs && astro build",
     "preview": "astro preview",
-    "verifica-html": "html-validate \"dist/**/*.html\""
+    "verifica-html": "html-validate \"dist/**/*.html\"",
+    "verifica-surse": "node scripts/verifica-surse.mjs"
   },
   "engines": {
     "node": ">=22"

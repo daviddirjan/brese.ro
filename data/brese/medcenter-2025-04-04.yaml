@@ -1,0 +1,18 @@
+firma: medcenter
+data: 2025-04-04
+titlu: "Acces neautorizat la CNP-urile, datele de asigurare și analizele medicale ale clienților"
+cauza: atac-cibernetic
+risc: foarte-ridicat
+date_expuse: [cnp, sanatate]
+notificata_anspdcp: true
+ce_s_a_intamplat: "A avut loc un acces neautorizat la datele clienților unei clinici. ANSPDCP a dat și un avertisment pentru neinformarea persoanelor afectate (art. 34)."
+ce_date: "CNP, date de asigurare, date privind sănătatea și rezultate de laborator."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: jurnalizarea încercărilor de acces, copii de siguranță și informarea persoanelor afectate."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 04.04.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_04_04_2025&lang=ro"
+    data: 2025-04-04
+    tip: oficial
+revizuit: 2026-12-20

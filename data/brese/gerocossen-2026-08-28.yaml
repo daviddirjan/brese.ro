@@ -1,0 +1,18 @@
+firma: gerocossen
+data: 2026-08-28
+titlu: "Atac cibernetic cu acces la date de identificare și de contact"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [identificare, contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic asupra operatorului a dus la acces neautorizat la date personale. ANSPDCP a constatat încălcarea art. 32 din GDPR."
+ce_date: "Date de identificare și de contact."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: jurnalizarea accesului, cu păstrarea jurnalelor cel puțin 30 de zile, și copii de siguranță."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 28.08.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_28.08.2026&lang=ro"
+    data: 2026-08-28
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,18 @@
+firma: artima
+data: 2023-06-15
+titlu: "Imagini de pe camerele de supraveghere filmate de angajați și publicate pe Facebook"
+cauza: acces-intern
+risc: mediu
+date_expuse: [imagine]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Angajați au filmat cu telefoanele personale monitorul sistemului de supraveghere video, iar imaginile au ajuns la o terță persoană care le-a publicat pe Facebook."
+ce_date: "Imaginea unei persoane și numărul de înmatriculare, culoarea și marca unui autovehicul."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: o soluție de monitorizare a respectării procedurilor de lucru."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 15.06.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_15.06.2023&lang=ro"
+    data: 2023-06-15
+    tip: oficial
+revizuit: 2026-12-20

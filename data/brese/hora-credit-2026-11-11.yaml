@@ -1,0 +1,19 @@
+firma: hora-credit
+data: 2026-11-11
+titlu: "Atac cibernetic cu acces neautorizat la datele unui număr foarte mare de persoane"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+persoane: "un număr foarte mare de persoane, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a dus la acces neautorizat la datele unui număr foarte mare de persoane vizate. ANSPDCP a constatat încălcarea art. 32 din GDPR."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date. Detaliile sunt în comunicatul ANSPDCP."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 11.11.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_11.11.2026&lang=ro"
+    data: 2026-11-11
+    tip: oficial
+revizuit: 2026-12-20

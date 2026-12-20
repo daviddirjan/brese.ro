@@ -1,0 +1,18 @@
+firma: bitdefender
+data: 2025-04-30
+titlu: "Eroare de programare într-o actualizare, care a dezvăluit numele și emailurile clienților"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "O eroare de programare într-o actualizare a unui produs de securitate pentru email a dezvăluit date ale clienților."
+ce_date: "Nume, prenume și adresă de email."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 30.04.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_30_04_2025&lang=ro"
+    data: 2025-04-30
+    tip: oficial
+revizuit: 2026-12-20

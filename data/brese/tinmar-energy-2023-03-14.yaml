@@ -1,0 +1,18 @@
+firma: tinmar-energy
+data: 2023-03-14
+titlu: "Acces neautorizat la serverul de email al firmei"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, contact, adresa]
+notificata_anspdcp: true
+ce_s_a_intamplat: "A avut loc un acces neautorizat la serverul de email al firmei."
+ce_date: "Nume, prenume, email, CNP, numere de telefon și adrese de domiciliu."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 14.03.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_14_03_2023&lang=ro"
+    data: 2023-03-14
+    tip: oficial
+revizuit: 2026-12-20

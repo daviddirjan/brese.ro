@@ -1,0 +1,18 @@
+firma: otp-leasing-romania
+data: 2022-11-25
+titlu: "Acces neautorizat la platforma MyLeasing prin modificarea adresei web"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Platforma MyLeasing a fost accesată neautorizat prin modificarea adresei web și crearea unui cont de administrator. Persoanele afectate nu au fost informate."
+ce_date: "Nume, emailuri și telefoane ale reprezentanților persoanelor juridice."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 25.11.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_25_11_2022&lang=ro"
+    data: 2022-11-25
+    tip: oficial
+revizuit: 2026-12-20

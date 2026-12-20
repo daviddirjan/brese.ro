@@ -6,11 +6,11 @@ export type Sursa = { publicatie: string; titlu: string; url?: string; data: str
 export type Firma = { id: string; nume: string; nume_scurt: string; tip: string; sector: string; etichete: string[]; cui?: string; site?: string; email_dpo?: string; logo?: string };
 export type Bresa = {
   id: string; firma: string; data: string; incident?: string; detectare?: string; titlu: string; risc: Risc;
-  date_expuse: string[]; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;
+  date_expuse: string[]; cauza: string; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;
   ce_a_facut_firma: string; amploare_neconfirmata: boolean; furnizor?: string; ransomware?: { grup: string; confirmat: boolean };
   surse: Sursa[]; revizuit: string;
 };
-export type Amenda = { id: string; firma: string; bresa?: string; autoritate: string; data: string; suma_lei: number; suma_eur?: number; articole: string; motiv: string; stare: string; url: string };
+export type Amenda = { id: string; firma: string; bresa?: string; autoritate: string; data: string; suma_lei: number; componente_lei?: number[]; suma_eur?: number; articole: string; motiv: string; stare: string; url: string };
 export type Risc = 'foarte-ridicat' | 'ridicat' | 'mediu' | 'scazut';
 
 const citeste = <T>(dir: string): T[] =>
@@ -50,7 +50,14 @@ export const SECTOR: Record<string, string> = {
 export const DATE_EXPUSE: Record<string, string> = {
   cnp: 'CNP', 'act-identitate': 'Act de identitate', sanatate: 'Date medicale', financiar: 'Date bancare și financiare',
   card: 'Card bancar', parola: 'Parole', cont: 'Conturi de utilizator', contact: 'Date de contact', adresa: 'Adresă',
-  angajare: 'Date de angajare', identificare: 'Date de identificare', sensibile: 'Date sensibile (religie, copii etc.)',
+  angajare: 'Date de angajare', identificare: 'Date de identificare', sensibile: 'Date sensibile (religie, opinii politice etc.)',
+  imagine: 'Imagini video', nespecificat: 'Date nespecificate în sursă',
+};
+
+export const CAUZA: Record<string, string> = {
+  'atac-cibernetic': 'Atac cibernetic', ransomware: 'Ransomware', phishing: 'Phishing', vulnerabilitate: 'Vulnerabilitate sau eroare de configurare',
+  'expunere-publica': 'Date lăsate la vedere publică', 'destinatar-gresit': 'Trimise la destinatarul greșit', 'acces-intern': 'Abuz din interior (angajați, furnizori)',
+  'documente-pierdute': 'Documente pierdute sau furate', alta: 'Altă cauză',
 };
 
 export const ETICHETA: Record<string, string> = {
@@ -61,6 +68,6 @@ export const ETICHETA: Record<string, string> = {
 const LUNI = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
 export const dataRo = (d: string) => { const [a, l, z] = d.split('-'); return `${Number(z)} ${LUNI[Number(l) - 1]} ${a}`; };
 export const zile = (de: string, pana: string) => Math.round((Date.parse(pana) - Date.parse(de)) / 86400000);
-export const lei = (n: number) => n.toLocaleString('ro-RO');
+export const lei = (n: number) => n.toLocaleString('ro-RO', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 export const urlBresa = (b: Bresa) => `/bresa/${b.id}/`;
 export const urlFirma = (id: string) => `/firma/${id}/`;

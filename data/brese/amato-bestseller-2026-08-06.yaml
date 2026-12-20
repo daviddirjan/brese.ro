@@ -1,0 +1,18 @@
+firma: amato-bestseller
+data: 2026-08-06
+titlu: "Angajați și foști angajați au folosit abuziv accesul la datele personale ale altor persoane"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [contact, financiar, sanatate, sensibile]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unor plângeri, ANSPDCP a constatat că angajați și foști angajați au folosit abuziv accesul la date personale. Amenda totală cuprinde patru sancțiuni: 78.465 lei pentru art. 32 alin. (4), 52.310 lei pentru art. 14, 104.620 lei pentru art. 5 coroborat cu art. 9 din GDPR și 50.000 lei în baza Legii nr. 506/2004."
+ce_date: "Nume, telefon, grad de rudenie, venituri, date despre familie și date privind sănătatea."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: instrucțiuni pentru personal, acces diferențiat la date și instruire."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 06.08.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_06.08.2026&lang=ro"
+    data: 2026-08-06
+    tip: oficial
+revizuit: 2026-12-20

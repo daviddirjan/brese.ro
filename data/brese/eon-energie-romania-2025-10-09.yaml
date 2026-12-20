@@ -1,0 +1,18 @@
+firma: eon-energie-romania
+data: 2025-10-09
+titlu: "Conturi de utilizator, cu emailuri și parole, scoase din sistemele firmei"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cont, parola, contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Date ale conturilor de utilizator, inclusiv adrese de email și parole, au fost extrase din sistemele operatorului."
+ce_date: "Adrese de email și parole ale conturilor de utilizator."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: autentificare multifactor obligatorie."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 09.10.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_09_10_2025&lang=ro"
+    data: 2025-10-09
+    tip: oficial
+revizuit: 2026-12-20

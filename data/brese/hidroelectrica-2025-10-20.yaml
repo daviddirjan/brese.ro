@@ -1,0 +1,18 @@
+firma: hidroelectrica
+data: 2025-10-20
+titlu: "Eroare de facturare care a trimis datele unui client către alt destinatar"
+cauza: destinatar-gresit
+risc: mediu
+date_expuse: [identificare, financiar]
+notificata_anspdcp: true
+ce_s_a_intamplat: "O eroare în procesul de facturare a dus la transmiterea datelor unui client către un alt destinatar."
+ce_date: "Date din factură."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 20.10.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_20_10_2025&lang=ro"
+    data: 2025-10-20
+    tip: oficial
+revizuit: 2026-12-20

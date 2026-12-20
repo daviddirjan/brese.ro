@@ -1,0 +1,19 @@
+firma: orange-romania
+data: 2026-07-17
+titlu: "Clienți care au putut descărca facturile altor clienți și o aplicație expusă fără VPN"
+cauza: vulnerabilitate
+risc: ridicat
+date_expuse: [cnp, act-identitate, card, financiar]
+persoane: "un volum foarte mare de date, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "O eroare de sincronizare a permis clienților să descarce facturile altor clienți, iar o aplicație de tichete era accesibilă fără VPN și autentificare multifactor. ANSPDCP a aplicat două amenzi: 104.780 lei pentru art. 25 și 419.120 lei pentru art. 32."
+ce_date: "CNP, date din actul de identitate, date de card bancar, IBAN și date despre cartela SIM."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 17.07.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_17.07.2026&lang=ro"
+    data: 2026-07-17
+    tip: oficial
+revizuit: 2026-12-20

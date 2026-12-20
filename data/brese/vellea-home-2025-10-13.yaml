@@ -1,0 +1,18 @@
+firma: vellea-home
+data: 2025-10-13
+titlu: "Atac cibernetic asupra magazinului online"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Magazinul online al operatorului a fost ținta unui atac cibernetic."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un plan de răspuns la incidente și scanarea vulnerabilităților."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 13.10.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_13_10_2025&lang=ro"
+    data: 2025-10-13
+    tip: oficial
+revizuit: 2026-12-20

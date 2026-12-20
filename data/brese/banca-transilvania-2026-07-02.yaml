@@ -1,0 +1,18 @@
+firma: banca-transilvania
+data: 2026-07-02
+titlu: "Un angajat a accesat fără drept extrase de cont, la cererea unei terțe persoane"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [financiar]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un angajat a accesat fără autorizare extrase de cont, la cererea unei terțe persoane."
+ce_date: "Extrase de cont bancar."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 02.07.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_02_07_2026&lang=ro"
+    data: 2026-07-02
+    tip: oficial
+revizuit: 2026-12-20

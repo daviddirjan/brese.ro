@@ -1,0 +1,17 @@
+firma: vm-contab-management
+data: 2025-02-04
+titlu: "Parole de acces la Revisal trimise pe WhatsApp, cu expunerea datelor angajaților"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cnp, adresa, cont, parola, angajare]
+ce_s_a_intamplat: "Parolele de acces la platforma Revisal au fost trimise prin WhatsApp, ceea ce a expus datele angajaților. În același comunicat, ANSPDCP a aplicat separat 9.954 lei pentru nefurnizarea informațiilor cerute."
+ce_date: "Nume, CNP, cetățenie și domiciliu ale angajaților."
+ce_a_facut_firma: "Comunicatul ANSPDCP nu precizează dacă incidentul a fost notificat de firmă. ANSPDCP a dispus: schimbarea tuturor datelor de acces la Revisal."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 04.02.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_04.02.2025&lang=ro"
+    data: 2025-02-04
+    tip: oficial
+revizuit: 2026-12-20

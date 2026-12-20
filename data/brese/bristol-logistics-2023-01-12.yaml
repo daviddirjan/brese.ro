@@ -1,0 +1,19 @@
+firma: bristol-logistics
+data: 2023-01-12
+titlu: "Bibliorafturi cu dosarele de personal a 12 angajați furate"
+cauza: documente-pierdute
+risc: ridicat
+date_expuse: [identificare, contact, angajare, sanatate]
+persoane: "12 angajați"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un biblioraft cu dosarele de personal a 12 angajați a fost furat pe 3 iunie 2021."
+ce_date: "Date de identificare și contact, studii, date de angajare, deduceri fiscale și persoane în întreținere, aviz de medicina muncii."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea măsurilor și instruirea personalului."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 12.01.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_12_01_2023&lang=ro"
+    data: 2023-01-12
+    tip: oficial
+revizuit: 2026-12-20

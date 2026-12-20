@@ -1,0 +1,19 @@
+firma: automobilus-international
+data: 2025-03-12
+titlu: "Vulnerabilitate a serverului exploatată, cu numele, telefoanele și adresele clienților"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [contact, adresa]
+persoane: "mulți clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "O vulnerabilitate a serverului a fost exploatată, iar datele clienților au fost accesate."
+ce_date: "Nume, telefon și adresă de livrare."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un anunț pe prima pagină a site-ului pentru informarea persoanelor afectate."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 12.03.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_12_03_2025&lang=ro"
+    data: 2025-03-12
+    tip: oficial
+revizuit: 2026-12-20

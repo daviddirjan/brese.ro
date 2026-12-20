@@ -1,6 +1,7 @@
 firma: greencorp
 data: 2025-11-19
 titlu: Baza de date criptată în urma unui atac cibernetic, cu acces la toate datele angajaților
+cauza: atac-cibernetic
 risc: foarte-ridicat
 date_expuse: [cnp, act-identitate, sanatate, financiar, contact, angajare, sensibile]
 persoane: număr semnificativ, necuantificat public

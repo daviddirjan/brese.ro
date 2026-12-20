@@ -1,0 +1,18 @@
+firma: ssg-select-solutions
+data: 2026-06-15
+titlu: "Imagini din camera de supraveghere ajunse pe rețelele sociale prin angajatul unui furnizor"
+cauza: acces-intern
+risc: mediu
+date_expuse: [imagine]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Firma, în calitate de împuternicit al Kaufland România, a avut un angajat care a permis accesul unei terțe persoane în camera de monitorizare video. Imaginile au fost publicate pe rețelele sociale. Incidentul a fost notificat de Kaufland România, operatorul de date."
+ce_date: "Imagini din sistemul de supraveghere video."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 15.06.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_15_06_2026&lang=ro"
+    data: 2026-06-15
+    tip: oficial
+revizuit: 2026-12-20

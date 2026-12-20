@@ -1,0 +1,19 @@
+firma: accounting-audit
+data: 2025-06-10
+titlu: "Atac cibernetic asupra unei firme de contabilitate, cu fluturași de salariu ai clienților"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [financiar, angajare]
+persoane: "un număr foarte mare de persoane, mai ales angajați ai clienților"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic asupra firmei de contabilitate, care lucra ca împuternicit, a afectat date ale unui număr foarte mare de persoane, mai ales angajați ai clienților."
+ce_date: "Fluturași de salariu, acte constitutive și documente financiare."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 10.06.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_10_06_2025&lang=ro"
+    data: 2025-06-10
+    tip: oficial
+revizuit: 2026-12-20

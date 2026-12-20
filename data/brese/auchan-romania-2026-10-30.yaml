@@ -1,6 +1,7 @@
 firma: auchan-romania
 data: 2026-10-30
 titlu: Cont de administrator compromis într-un atac cibernetic asupra unui sistem de securitate
+cauza: atac-cibernetic
 risc: ridicat
 date_expuse: [cont, parola, contact]
 persoane: număr semnificativ de utilizatori interni, necuantificat public

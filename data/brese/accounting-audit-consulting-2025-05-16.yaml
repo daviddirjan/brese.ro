@@ -1,0 +1,18 @@
+firma: accounting-audit-consulting
+data: 2025-05-16
+titlu: "Acces neautorizat la datele angajaților clienților, inclusiv CNP și salariu"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cnp, adresa, financiar, angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "A avut loc un acces neautorizat la datele angajaților clienților firmei de contabilitate."
+ce_date: "CNP, adresă și salariu."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: verificări periodice și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.05.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_16_05_2025&lang=ro"
+    data: 2025-05-16
+    tip: oficial
+revizuit: 2026-12-20

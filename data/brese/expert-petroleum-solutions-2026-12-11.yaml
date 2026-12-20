@@ -1,6 +1,7 @@
 firma: expert-petroleum-solutions
 data: 2026-12-11
 titlu: Atac cibernetic asupra infrastructurii IT, cu acces neautorizat la datele unui număr semnificativ de persoane
+cauza: atac-cibernetic
 risc: foarte-ridicat
 date_expuse: [cnp, act-identitate, sanatate, financiar, contact, adresa, angajare]
 persoane: număr semnificativ, necuantificat public

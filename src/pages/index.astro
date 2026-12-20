@@ -12,10 +12,10 @@ const totalLei = amenzi.reduce((s, a) => s + a.suma_lei, 0);
   <ul class="cifre">
     <li><b>{brese.length}</b><span>breșe documentate</span></li>
     <li><b>{firme.length}</b><span>firme și instituții</span></li>
-    <li><b>{lei(totalLei)} lei</b><span>amenzi ANSPDCP pentru securitate</span></li>
+    <li><b>{lei(Math.round(totalLei))} lei</b><span>amenzi ANSPDCP pentru securitate</span></li>
   </ul>
 
-  <h2>Pe niveluri de risc</h2>
+  <div class="titlu-sectiune"><h2>Pe niveluri de risc</h2><a href="/statistici/">Toate statisticile</a></div>
   <Distributie brese={brese} />
 
   <div class="titlu-sectiune"><h2>Cele mai grave cazuri recente</h2></div>

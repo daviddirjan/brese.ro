@@ -1,0 +1,31 @@
+---
+// Grafic cu bare orizontale: o singură serie, valoarea la capătul barei, tooltip la hover/focus și tabel de rezervă
+interface Rand { eticheta: string; valoare: number; detaliu?: string; href?: string }
+interface Props { titlu: string; subtitlu?: string; randuri: Rand[]; unitate?: (n: number) => string; total?: number; coloana?: string }
+const { titlu, subtitlu, randuri, unitate = (n: number) => String(n), total, coloana = 'Valoare' } = Astro.props;
+const max = Math.max(...randuri.map((r) => r.valoare), 1);
+const procent = (n: number) => (total ? ` (${Math.round((n / total) * 100)}%)` : '');
+---
+<figure class="grafic">
+  <figcaption><h2>{titlu}</h2>{subtitlu && <p>{subtitlu}</p>}</figcaption>
+  <div class="bare">
+    {randuri.map((r) => {
+      const tip = `${unitate(r.valoare)}${procent(r.valoare)} · ${r.eticheta}${r.detaliu ? ` · ${r.detaliu}` : ''}`;
+      const continut = <>
+        <span class="bara-eticheta">{r.eticheta}</span>
+        <span class="bara-pista"><span class="bara" style={`width:${Math.max((r.valoare / max) * 100, 0.8)}%`} /></span>
+        <span class="bara-valoare">{unitate(r.valoare)}</span>
+      </>;
+      return r.href
+        ? <a class="bara-rand" href={r.href} data-tip={tip}>{continut}</a>
+        : <div class="bara-rand" tabindex="0" data-tip={tip}>{continut}</div>;
+    })}
+  </div>
+  <details class="tabel-grafic">
+    <summary>Vezi datele în tabel</summary>
+    <table>
+      <thead><tr><th>Categorie</th><th class="suma">{coloana}</th>{total && <th class="suma">Procent</th>}</tr></thead>
+      <tbody>{randuri.map((r) => <tr><td>{r.eticheta}</td><td class="suma">{unitate(r.valoare)}</td>{total && <td class="suma">{Math.round((r.valoare / total) * 100)}%</td>}</tr>)}</tbody>
+    </table>
+  </details>
+</figure>

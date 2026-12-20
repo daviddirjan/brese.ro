@@ -1,0 +1,19 @@
+firma: med-life
+data: 2023-03-16
+titlu: "Un pacient a primit prin email rezultatele altor cinci pacienți"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [sanatate, identificare]
+persoane: "5 persoane"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un pacient a primit prin email rezultatele investigațiilor altor cinci pacienți."
+ce_date: "Nume, prenume, data nașterii, data și motivul investigației, rezultat, diagnostic și concluzii."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: revizuirea măsurilor și o procedură de notificare a incidentelor."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.03.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_16_03_2023&lang=ro"
+    data: 2023-03-16
+    tip: oficial
+revizuit: 2026-12-20

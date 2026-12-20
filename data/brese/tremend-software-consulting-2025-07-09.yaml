@@ -1,0 +1,18 @@
+firma: tremend-software-consulting
+data: 2025-07-09
+titlu: "Acces neautorizat la datele angajaților între decembrie 2024 și februarie 2025"
+cauza: acces-intern
+risc: mediu
+date_expuse: [angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Între decembrie 2024 și februarie 2025 a avut loc un acces neautorizat la datele angajaților."
+ce_date: "Date ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 09.07.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_09_07_2025&lang=ro"
+    data: 2025-07-09
+    tip: oficial
+revizuit: 2026-12-20

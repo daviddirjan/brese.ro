@@ -1,0 +1,18 @@
+firma: vodafone-romania
+data: 2022-09-19
+titlu: "Telefoane cumpărate fraudulos de terți, din cauza neverificării identității apelanților"
+cauza: alta
+risc: ridicat
+date_expuse: [cnp, adresa, contact, cont]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Terțe persoane au cumpărat fraudulos telefoane noi pe numele clienților, pentru că împuterniciții nu au verificat identitatea celor care sunau."
+ce_date: "Nume, adresă, CNP, telefon, cod PUK, seria cartelei SIM, trafic de date și datele contului My Vodafone."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 19.09.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_19_09_2022_1&lang=ro"
+    data: 2022-09-19
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,19 @@
+firma: otp-bank-romania
+data: 2023-11-03
+titlu: "Datele unui client trimise prin email altei persoane"
+cauza: destinatar-gresit
+risc: mediu
+date_expuse: [nespecificat]
+persoane: "o persoană"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că datele unui client au fost trimise prin email altei persoane. Firma nu a notificat incidentul."
+ce_date: "Comunicatul nu enumeră categoriile de date."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: reguli pentru transmiterea fișierelor, detectarea incidentelor și instruire."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 03.11.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_03_11_2023&lang=ro"
+    data: 2023-11-03
+    tip: oficial
+revizuit: 2026-12-20

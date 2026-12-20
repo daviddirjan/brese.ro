@@ -1,0 +1,19 @@
+firma: posta-romana
+data: 2026-06-12
+titlu: "Corespondență pierdută sau distrusă, trimisă de DGASPC Constanța"
+cauza: documente-pierdute
+risc: mediu
+date_expuse: [nespecificat]
+persoane: "mai multe persoane, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Trimiteri poștale ale DGASPC Constanța au fost pierdute sau distruse. Incidentul a fost notificat de DGASPC Constanța, operatorul de date; Poșta Română a acționat ca împuternicit."
+ce_date: "Conținutul corespondenței nu este detaliat în rezumatul nostru."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 12.06.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_12.06.2026&lang=ro"
+    data: 2026-06-12
+    tip: oficial
+revizuit: 2026-12-20

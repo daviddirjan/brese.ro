@@ -1,0 +1,19 @@
+firma: webrasoft
+data: 2025-03-04
+titlu: "Atac cibernetic asupra unui site de facturare online, cu acces la baza de date a clienților"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, adresa, contact, financiar]
+persoane: "un număr mare de clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un site de facturare online a fost ținta unui atac cibernetic, iar serverul cu baza de date a clienților a fost accesat ilegal. ANSPDCP a reținut lipsa testării periodice a măsurilor de securitate."
+ce_date: "Nume, prenume, CNP, adresă de domiciliu, telefon, email și număr de cont bancar."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: jurnalizarea tuturor accesărilor și încercărilor eșuate pe servere, cu păstrarea jurnalelor cel puțin 30 de zile și copii de siguranță."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 04.03.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_04_03_2025&lang=ro"
+    data: 2025-03-04
+    tip: oficial
+revizuit: 2026-12-20

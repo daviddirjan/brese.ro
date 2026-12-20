@@ -1,0 +1,19 @@
+firma: centrul-medical-dr-furtuna-dan
+data: 2023-03-16
+titlu: "Rezultatele analizelor a doi pacienți trimise pe WhatsApp altei persoane"
+cauza: destinatar-gresit
+risc: foarte-ridicat
+date_expuse: [cnp, sanatate, contact]
+persoane: "2 persoane"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un mesaj pe WhatsApp cu rezultatele analizelor a doi pacienți a fost trimis altei persoane."
+ce_date: "Nume, prenume, CNP, telefon și rezultatele analizelor."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: revizuirea măsurilor și un registru al incidentelor."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.03.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_16_03_2023&lang=ro"
+    data: 2023-03-16
+    tip: oficial
+revizuit: 2026-12-20

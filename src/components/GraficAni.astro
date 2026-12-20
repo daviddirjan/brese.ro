@@ -1,0 +1,24 @@
+---
+// Coloane pe ani. Anii încă neprelucrați apar marcați, nu ca zero.
+interface An { an: string; valoare: number; neprelucrat?: boolean }
+interface Props { titlu: string; subtitlu?: string; ani: An[] }
+const { titlu, subtitlu, ani } = Astro.props;
+const max = Math.max(...ani.map((a) => a.valoare), 1);
+---
+<figure class="grafic">
+  <figcaption><h2>{titlu}</h2>{subtitlu && <p>{subtitlu}</p>}</figcaption>
+  <div class="coloane" style={`--n:${ani.length}`}>
+    {ani.map((a) => (
+      <div class:list={['coloana', { neprelucrat: a.neprelucrat }]} tabindex="0" data-tip={a.neprelucrat ? `${a.an}: comunicatele nu au fost încă prelucrate` : `${a.valoare} breșe în ${a.an}`}>
+        <span class="coloana-valoare">{a.neprelucrat ? 'în lucru' : a.valoare}</span>
+        <span class="coloana-pista">{a.neprelucrat ? <span class="coloana-bara gol" style="height:100%" /> : <span class="coloana-bara" style={`height:${(a.valoare / max) * 100}%`} />}</span>
+        <span class="coloana-an">{a.an}</span>
+      </div>
+    ))}
+  </div>
+  <details class="tabel-grafic">
+    <summary>Vezi datele în tabel</summary>
+    <table><thead><tr><th>An</th><th class="suma">Breșe</th></tr></thead>
+      <tbody>{ani.map((a) => <tr><td>{a.an}</td><td class="suma">{a.neprelucrat ? 'neprelucrat' : a.valoare}</td></tr>)}</tbody></table>
+  </details>
+</figure>

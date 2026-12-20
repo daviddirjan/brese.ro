@@ -1,0 +1,18 @@
+firma: prime-transaction
+data: 2025-10-16
+titlu: "Atac cibernetic în 9 și 10 iunie 2025"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a avut loc în 9 și 10 iunie 2025 asupra sistemelor operatorului."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.10.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_16.10.2025&lang=ro"
+    data: 2025-10-16
+    tip: oficial
+revizuit: 2026-12-20

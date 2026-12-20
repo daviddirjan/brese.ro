@@ -1,0 +1,10 @@
+firma: otp-bank-romania
+bresa: otp-bank-romania-2023-11-03
+autoritate: ANSPDCP
+data: 2023-11-03
+suma_lei: 14889.30
+suma_eur: 3000
+articole: "art. 32, cu avertisment pentru art. 33"
+motiv: "Datele unui client trimise prin email altei persoane."
+stare: necunoscuta
+url: "https://www.dataprotection.ro/?page=Comunicat_Presa_03_11_2023&lang=ro"

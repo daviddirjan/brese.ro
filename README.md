@@ -24,6 +24,7 @@ npm ci
 npm run valideaza   # verifică datele
 npm run dev         # http://localhost:4321
 npm run build       # generează site-ul în dist/
+npm run verifica-surse  # compară amenzile cu comunicatele ANSPDCP (internet)
 ```
 
 ## Contribuții

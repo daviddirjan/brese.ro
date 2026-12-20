@@ -1,0 +1,18 @@
+firma: altex-romania
+data: 2026-06-18
+titlu: "Defect în aplicația mobilă care a permis unei terțe persoane să vadă facturile altui client"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [identificare, adresa]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un defect de validare din aplicația mobilă a permis unei terțe persoane să vadă datele altui client. Firma nu a notificat incidentul și nu a informat persoanele afectate. Amenda totală cuprinde 36.461 lei pentru art. 32, 10.417 lei pentru art. 33 și 5.208 lei pentru art. 34."
+ce_date: "Nume, prenume, facturi și adrese de livrare."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 18.06.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_18_06_2026&lang=ro"
+    data: 2026-06-18
+    tip: oficial
+revizuit: 2026-12-20

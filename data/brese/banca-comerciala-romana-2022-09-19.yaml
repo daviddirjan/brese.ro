@@ -1,0 +1,19 @@
+firma: banca-comerciala-romana
+data: 2022-09-19
+titlu: "Eroare a unei aplicații care a trimis datele unor clienți către alți clienți"
+cauza: vulnerabilitate
+risc: ridicat
+date_expuse: [cnp, adresa, contact, financiar]
+persoane: "564 de persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "O eroare a unei aplicații informatice a trimis emailuri cu datele unor clienți către alți clienți."
+ce_date: "Nume, CNP, adresă, telefon, email și date financiare."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 19.09.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_19_09_2022&lang=ro"
+    data: 2022-09-19
+    tip: oficial
+revizuit: 2026-12-20

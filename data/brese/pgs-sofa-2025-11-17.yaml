@@ -1,0 +1,18 @@
+firma: pgs-sofa
+data: 2025-11-17
+titlu: "Atac cibernetic cu acces la datele bancare ale angajaților și clienților"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [financiar]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a dus la acces neautorizat la date ale angajaților și clienților, inclusiv date bancare."
+ce_date: "Date bancare ale angajaților și clienților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: autentificare multifactor și o politică pentru parole."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 17.11.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_17.11.2025&lang=ro"
+    data: 2025-11-17
+    tip: oficial
+revizuit: 2026-12-20

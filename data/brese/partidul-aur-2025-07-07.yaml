@@ -1,0 +1,18 @@
+firma: partidul-aur
+data: 2025-07-07
+titlu: "Vulnerabilitate a unei aplicații exploatată, cu datele susținătorilor partidului"
+cauza: vulnerabilitate
+risc: foarte-ridicat
+date_expuse: [cnp, contact, sensibile]
+notificata_anspdcp: true
+ce_s_a_intamplat: "O vulnerabilitate a unei aplicații a fost exploatată, iar datele susținătorilor partidului au fost accesate. Amenda totală cuprinde 50.587 lei pentru art. 32 și 75.880,50 lei pentru art. 5."
+ce_date: "CNP, telefon, religie și alte date ale susținătorilor."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 07.07.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_07_07_2025&lang=ro"
+    data: 2025-07-07
+    tip: oficial
+revizuit: 2026-12-20

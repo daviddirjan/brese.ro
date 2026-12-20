@@ -1,0 +1,19 @@
+firma: ag-broker-asigurare
+data: 2025-05-30
+titlu: "Atac cibernetic asupra unui NAS fără acces securizat, cu CNP-uri și copii după acte"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, act-identitate]
+persoane: "mulți clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a vizat un dispozitiv de stocare în rețea (NAS) fără acces securizat."
+ce_date: "CNP, copii ale actelor de identitate, permise de conducere și alte documente ale clienților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 30.05.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_30.05.2025&lang=ro"
+    data: 2025-05-30
+    tip: oficial
+revizuit: 2026-12-20

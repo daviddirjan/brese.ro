@@ -1,0 +1,19 @@
+firma: beko-romania
+data: 2025-03-03
+titlu: "Vulnerabilitate de programare a site-ului, cu acces la baza de date a clienților"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [contact, adresa]
+persoane: "un număr mare de clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "O persoană neautorizată a exploatat o vulnerabilitate de programare a site-ului și a accesat baza de date a clienților."
+ce_date: "Nume, prenume, telefon, email, adresă și detalii despre produse."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un sistem de analiză a volumului de date din infrastructura IT, inclusiv copiile de siguranță."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 03.03.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_03_03_2025&lang=ro"
+    data: 2025-03-03
+    tip: oficial
+revizuit: 2026-12-20

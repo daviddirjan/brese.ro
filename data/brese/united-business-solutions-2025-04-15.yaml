@@ -1,0 +1,19 @@
+firma: united-business-solutions
+data: 2025-04-15
+titlu: "Document fiscal cu datele din actul de identitate al unui oaspete trimis altei persoane"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [act-identitate]
+persoane: "o persoană"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că un document fiscal cu numele și datele din actul de identitate al unui oaspete a fost trimis prin email unei terțe persoane."
+ce_date: "Nume și date din actul de identitate."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: proceduri și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 15.04.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_15_04_2025&lang=ro"
+    data: 2025-04-15
+    tip: oficial
+revizuit: 2026-12-20

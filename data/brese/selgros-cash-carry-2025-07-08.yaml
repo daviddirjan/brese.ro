@@ -1,0 +1,18 @@
+firma: selgros-cash-carry
+data: 2025-07-08
+titlu: "Eroare de programare care a dezvăluit nume, numere de marcă și salarii ale angajaților"
+cauza: vulnerabilitate
+risc: ridicat
+date_expuse: [angajare, financiar]
+notificata_anspdcp: true
+ce_s_a_intamplat: "O eroare de programare a dezvăluit date ale angajaților. ANSPDCP a reținut lipsa testării periodice a măsurilor de securitate."
+ce_date: "Nume, numere de marcă și informații salariale."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 08.07.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_08_07_2025&lang=ro"
+    data: 2025-07-08
+    tip: oficial
+revizuit: 2026-12-20

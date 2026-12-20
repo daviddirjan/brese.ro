@@ -1,0 +1,18 @@
+firma: hora-credit
+data: 2023-12-07
+titlu: "Documente cu datele altui client trimise prin email, cu eroarea necorectată"
+cauza: destinatar-gresit
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că unui client i-au fost trimise prin email documente cu datele altui client, iar eroarea nu a fost corectată. Firma nu a notificat incidentul."
+ce_date: "Documente ale altui client. Comunicatul nu enumeră categoriile de date."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: transmitere securizată, instruire, informarea clientului afectat și o politică privind incidentele."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 07.12.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_07_12_2023&lang=ro"
+    data: 2023-12-07
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,19 @@
+firma: automobile-bavaria
+data: 2023-05-18
+titlu: "Datele a 290 de clienți accesibile public pe site, din iulie până în august 2022"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [contact, identificare]
+persoane: "290 de persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Datele clienților au fost accesibile public pe site-ul firmei între iulie și 4 august 2022."
+ce_date: "Nume, prenume, oraș, email, telefon, model și an al mașinii, opțiuni de cumpărare, buget și consimțăminte de marketing."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un plan cu testarea periodică a sistemelor."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 18.05.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_18_05_2023&lang=ro"
+    data: 2023-05-18
+    tip: oficial
+revizuit: 2026-12-20

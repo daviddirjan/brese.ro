@@ -1,0 +1,18 @@
+firma: casa-rusu
+data: 2022-12-09
+titlu: "Formular neautorizat introdus în pagina de plată, care a colectat datele cardurilor"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [card]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un formular neautorizat a fost introdus în secțiunea de plată online a site-ului și a colectat datele cardurilor."
+ce_date: "Numele titularului, numărul cardului, data expirării și codul CVC."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea măsurilor și testarea periodică."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 09.12.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_09_12_2022&lang=ro"
+    data: 2022-12-09
+    tip: oficial
+revizuit: 2026-12-20

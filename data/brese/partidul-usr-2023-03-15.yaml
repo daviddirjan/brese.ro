@@ -1,0 +1,18 @@
+firma: partidul-usr
+data: 2023-03-15
+titlu: "Atac de tip phishing asupra serverului unei aplicații, cu date despre afilierea politică"
+cauza: phishing
+risc: foarte-ridicat
+date_expuse: [cnp, contact, sensibile]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac de tip phishing asupra serverului care găzduia o aplicație a dus la acces neautorizat la date personale."
+ce_date: "Nume, prenume, CNP, email, telefon și afiliere politică."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: măsuri tehnice și organizatorice și proceduri actualizate."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 15.03.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_15_03_2023&lang=ro"
+    data: 2023-03-15
+    tip: oficial
+revizuit: 2026-12-20

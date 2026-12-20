@@ -82,7 +82,7 @@ main { padding-bottom: 5rem; min-height: 60vh; }
 .r-ridicat { --c: var(--r3); }
 .r-mediu { --c: var(--r2); }
 .r-scazut { --c: var(--r1); }
-.risc { display: inline-flex; align-items: center; gap: .5rem; color: var(--c); font-weight: 600; font-size: .875rem; white-space: nowrap; }
+.risc { display: inline-flex; align-items: center; gap: .5rem; color: var(--text); font-weight: 600; font-size: .875rem; white-space: nowrap; }
 .nivel { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
 .nivel i { width: 4px; border-radius: 1px; background: var(--c); opacity: .2; }
 .nivel i:nth-child(1) { height: 35%; } .nivel i:nth-child(2) { height: 57%; } .nivel i:nth-child(3) { height: 79%; } .nivel i:nth-child(4) { height: 100%; }
@@ -95,7 +95,8 @@ main { padding-bottom: 5rem; min-height: 60vh; }
 .bara-risc span { background: var(--c); }
 .niveluri { display: flex; flex-wrap: wrap; gap: .25rem 2rem; list-style: none; padding: 0; margin: .9rem 0 0; }
 .nivel-link { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--text); font-size: .925rem; padding: .2rem 0; border-bottom: 2px solid transparent; }
-.nivel-link b { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--c); min-width: 1ch; }
+.nivel-link b { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 1ch; }
+.nivel-link .nivel i { background: var(--c); }
 .nivel-link:hover, .nivel-link.activ { border-bottom-color: var(--c); }
 
 /* Tabelul cu breșe */
@@ -182,3 +183,35 @@ td small { color: var(--text-3); }
 .subsol a:hover { color: var(--text); }
 .subsol-legal { grid-column: 1 / -1; font-size: .8rem; color: var(--text-3); padding-top: 1.5rem; border-top: 1px solid var(--linie); margin: 0; }
 @media (max-width: 700px) { .subsol-grila { grid-template-columns: 1fr; } }
+
+/* Grafice: o singură serie, albastrul din steag; textul rămâne în culorile de text */
+:root { --serie: #002b7f; --pista: #f1f1ef; }
+@media (prefers-color-scheme: dark) { :root { --serie: #8fb0ff; --pista: #1c1c1b; } }
+.grafic { margin: 3.5rem 0 0; }
+.grafic figcaption h2 { margin: 0 0 .35rem; }
+.grafic figcaption p { color: var(--text-2); max-width: 44rem; margin: 0 0 1.25rem; font-size: .95rem; }
+.bare { border-top: 1px solid var(--text); padding-top: .5rem; }
+.bara-rand { display: grid; grid-template-columns: minmax(9rem, 16rem) minmax(0, 1fr) 7.5rem; align-items: center; gap: 1rem; padding: .4rem .25rem; color: inherit; text-decoration: none; border-radius: 4px; }
+.bara-rand:hover, .bara-rand:focus-visible { background: var(--fundal-2); }
+.bara-eticheta { font-size: .9rem; color: var(--text); }
+.bara-pista { display: block; height: 14px; }
+.bara { display: block; height: 100%; background: var(--serie); border-radius: 0 4px 4px 0; transition: opacity .12s; }
+.bara-rand:hover .bara { opacity: .85; }
+.bara-valoare { font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--text); text-align: right; white-space: nowrap; }
+@media (max-width: 640px) {
+  .bara-rand { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; }
+  .bara-pista { grid-column: 1 / -1; grid-row: 2; }
+}
+.coloane { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1rem; height: 220px; border-bottom: 1px solid var(--text); max-width: 36rem; }
+.coloana { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: end; position: relative; outline-offset: 4px; }
+.coloana-valoare { font-size: .9rem; font-variant-numeric: tabular-nums; margin-bottom: .3rem; }
+.neprelucrat .coloana-valoare { color: var(--text-3); font-size: .8rem; }
+.coloana-pista { width: 100%; max-width: 24px; height: 100%; display: flex; align-items: flex-end; }
+.coloana-bara { width: 100%; background: var(--serie); border-radius: 4px 4px 0 0; }
+.coloana-bara.gol { background: repeating-linear-gradient(135deg, var(--linie-tare) 0 2px, transparent 2px 7px); border-radius: 4px 4px 0 0; }
+.coloana-an { position: absolute; bottom: -1.6rem; font-size: .85rem; color: var(--text-2); }
+.coloane + .tabel-grafic { margin-top: 2.25rem; }
+.tabel-grafic { margin-top: .9rem; font-size: .875rem; }
+.tabel-grafic summary { cursor: pointer; color: var(--text-2); }
+.tabel-grafic table { margin-top: .75rem; max-width: 36rem; }
+.tooltip { position: absolute; z-index: 20; pointer-events: none; background: var(--text); color: var(--fundal); font-size: .8rem; padding: .35rem .6rem; border-radius: 4px; max-width: 22rem; }

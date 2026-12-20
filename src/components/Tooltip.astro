@@ -1,0 +1,15 @@
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script>
+  // Un singur tooltip pentru toate graficele; textul se pune cu textContent
+  const tip = document.getElementById('tooltip')!;
+  const arata = (el: HTMLElement) => {
+    tip.textContent = el.dataset.tip || ''; tip.hidden = false;
+    const r = el.querySelector('.bara, .coloana-bara')?.getBoundingClientRect() ?? el.getBoundingClientRect();
+    const x = Math.min(r.right + window.scrollX + 8, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8);
+    tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${r.top + window.scrollY - tip.offsetHeight - 6}px`;
+  };
+  for (const el of document.querySelectorAll<HTMLElement>('[data-tip]')) {
+    el.addEventListener('pointerenter', () => arata(el)); el.addEventListener('focus', () => arata(el));
+    el.addEventListener('pointerleave', () => (tip.hidden = true)); el.addEventListener('blur', () => (tip.hidden = true));
+  }
+</script>

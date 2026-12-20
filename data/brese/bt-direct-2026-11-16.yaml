@@ -1,6 +1,7 @@
 firma: bt-direct
 data: 2026-11-16
 titlu: Documente de asigurare trimise altor persoane decât destinatarii autorizați, timp de 3 luni
+cauza: destinatar-gresit
 risc: mediu
 date_expuse: [identificare]
 persoane: număr semnificativ, necuantificat public

@@ -1,0 +1,18 @@
+firma: medicover
+data: 2022-11-24
+titlu: "Email către un client cu acte adiționale ale altor clienți"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [cnp, adresa]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un email trimis unui client conținea acte adiționale la contractele altor clienți."
+ce_date: "Nume, prenume, CNP, adresă și semnătură."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 24.11.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_24_11_2022&lang=ro"
+    data: 2022-11-24
+    tip: oficial
+revizuit: 2026-12-20

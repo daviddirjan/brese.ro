@@ -1,0 +1,18 @@
+firma: cva-tax-finance
+data: 2025-05-14
+titlu: "Atac cibernetic asupra unei firme de contabilitate, cu datele angajaților clienților"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a afectat datele angajaților clienților firmei de contabilitate."
+ce_date: "Date ale angajaților clienților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: verificări periodice și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 14.05.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_14_05_2025&lang=ro"
+    data: 2025-05-14
+    tip: oficial
+revizuit: 2026-12-20

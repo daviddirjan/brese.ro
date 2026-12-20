@@ -1,6 +1,7 @@
 firma: turism-lotus-felix
 data: 2026-11-17
 titlu: Atac ransomware printr-o conexiune la distanță fără autentificare multifactor
+cauza: ransomware
 risc: ridicat
 date_expuse: [contact, cont, sanatate]
 persoane: număr semnificativ de angajați și clienți, necuantificat public

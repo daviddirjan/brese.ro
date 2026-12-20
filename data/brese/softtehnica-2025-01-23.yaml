@@ -1,0 +1,19 @@
+firma: softtehnica
+data: 2025-01-23
+titlu: "Atac ransomware asupra infrastructurii IT"
+cauza: ransomware
+risc: mediu
+date_expuse: [contact, adresa]
+persoane: "număr semnificativ, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac de tip ransomware a vizat infrastructura IT a operatorului. ANSPDCP a reținut lipsa testării periodice a măsurilor de securitate."
+ce_date: "Nume, prenume, adresă, email și date de contact."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 23.01.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_23_01_2025&lang=ro"
+    data: 2025-01-23
+    tip: oficial
+revizuit: 2026-12-20

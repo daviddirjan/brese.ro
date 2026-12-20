@@ -3,40 +3,178 @@
   "title": "Breșă de securitate",
   "type": "object",
   "additionalProperties": false,
-  "required": ["firma", "data", "titlu", "risc", "date_expuse", "ce_s_a_intamplat", "ce_date", "ce_a_facut_firma", "amploare_neconfirmata", "surse", "revizuit"],
+  "required": [
+    "firma",
+    "data",
+    "titlu",
+    "risc",
+    "date_expuse",
+    "ce_s_a_intamplat",
+    "ce_date",
+    "ce_a_facut_firma",
+    "amploare_neconfirmata",
+    "surse",
+    "revizuit",
+    "cauza"
+  ],
   "properties": {
-    "firma": { "type": "string" },
-    "data": { "type": "string", "format": "date", "description": "Data anunțului sau a primei publicări" },
-    "incident": { "type": "string", "format": "date", "description": "Doar dacă sursa dă data exactă" },
-    "detectare": { "type": "string", "format": "date", "description": "Doar dacă sursa dă data exactă" },
-    "titlu": { "type": "string", "minLength": 20, "maxLength": 140 },
-    "risc": { "enum": ["foarte-ridicat", "ridicat", "mediu", "scazut"] },
-    "date_expuse": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["cnp", "act-identitate", "sanatate", "financiar", "card", "parola", "cont", "contact", "adresa", "angajare", "identificare", "sensibile"] } },
-    "persoane": { "type": "string" },
-    "notificata_anspdcp": { "type": "boolean" },
-    "ce_s_a_intamplat": { "type": "string", "minLength": 40 },
-    "ce_date": { "type": "string", "minLength": 10 },
-    "ce_a_facut_firma": { "type": "string", "minLength": 10 },
-    "amploare_neconfirmata": { "type": "boolean" },
-    "furnizor": { "type": "string", "description": "id-ul firmei furnizoare, dacă atacul a venit prin ea" },
-    "ransomware": {
-      "type": "object", "additionalProperties": false, "required": ["grup", "confirmat"],
-      "properties": { "grup": { "type": "string" }, "confirmat": { "type": "boolean" } }
+    "firma": {
+      "type": "string"
     },
-    "surse": {
-      "type": "array", "minItems": 1,
+    "data": {
+      "type": "string",
+      "format": "date",
+      "description": "Data anunțului sau a primei publicări"
+    },
+    "incident": {
+      "type": "string",
+      "format": "date",
+      "description": "Doar dacă sursa dă data exactă"
+    },
+    "detectare": {
+      "type": "string",
+      "format": "date",
+      "description": "Doar dacă sursa dă data exactă"
+    },
+    "titlu": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 140
+    },
+    "risc": {
+      "enum": [
+        "foarte-ridicat",
+        "ridicat",
+        "mediu",
+        "scazut"
+      ]
+    },
+    "date_expuse": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["publicatie", "titlu", "data", "tip"],
-        "properties": {
-          "publicatie": { "type": "string" },
-          "titlu": { "type": "string" },
-          "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
-          "data": { "type": "string", "format": "date" },
-          "tip": { "enum": ["oficial", "firma", "presa", "bvb", "ransomware-live", "email-clienti"] },
-          "arhiva": { "type": "string", "format": "uri" }
+        "enum": [
+          "cnp",
+          "act-identitate",
+          "sanatate",
+          "financiar",
+          "card",
+          "parola",
+          "cont",
+          "contact",
+          "adresa",
+          "angajare",
+          "identificare",
+          "sensibile",
+          "nespecificat",
+          "imagine"
+        ]
+      }
+    },
+    "persoane": {
+      "type": "string"
+    },
+    "notificata_anspdcp": {
+      "type": "boolean"
+    },
+    "ce_s_a_intamplat": {
+      "type": "string",
+      "minLength": 40
+    },
+    "ce_date": {
+      "type": "string",
+      "minLength": 10
+    },
+    "ce_a_facut_firma": {
+      "type": "string",
+      "minLength": 10
+    },
+    "amploare_neconfirmata": {
+      "type": "boolean"
+    },
+    "furnizor": {
+      "type": "string",
+      "description": "id-ul firmei furnizoare, dacă atacul a venit prin ea"
+    },
+    "ransomware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grup",
+        "confirmat"
+      ],
+      "properties": {
+        "grup": {
+          "type": "string"
+        },
+        "confirmat": {
+          "type": "boolean"
         }
       }
     },
-    "revizuit": { "type": "string", "format": "date" }
+    "surse": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "publicatie",
+          "titlu",
+          "data",
+          "tip"
+        ],
+        "properties": {
+          "publicatie": {
+            "type": "string"
+          },
+          "titlu": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "tip": {
+            "enum": [
+              "oficial",
+              "firma",
+              "presa",
+              "bvb",
+              "ransomware-live",
+              "email-clienti"
+            ]
+          },
+          "arhiva": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "revizuit": {
+      "type": "string",
+      "format": "date"
+    },
+    "cauza": {
+      "enum": [
+        "atac-cibernetic",
+        "ransomware",
+        "phishing",
+        "vulnerabilitate",
+        "expunere-publica",
+        "destinatar-gresit",
+        "acces-intern",
+        "documente-pierdute",
+        "alta"
+      ],
+      "description": "Cauza, exact cum o descrie sursa"
+    }
   }
 }

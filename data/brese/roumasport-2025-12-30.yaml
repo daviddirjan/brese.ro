@@ -1,6 +1,7 @@
 firma: roumasport
 data: 2025-12-30
 titlu: Atacuri cibernetice repetate cu acces neautorizat la conturile clienților
+cauza: atac-cibernetic
 risc: ridicat
 date_expuse: [cont, parola, contact, adresa]
 persoane: număr semnificativ de clienți, necuantificat public

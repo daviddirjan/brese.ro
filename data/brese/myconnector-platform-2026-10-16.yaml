@@ -1,6 +1,7 @@
 firma: myconnector-platform
 data: 2026-10-16
 titlu: Atac cibernetic asupra unui server de test care conținea date personale reale
+cauza: atac-cibernetic
 risc: ridicat
 date_expuse: [cnp, act-identitate, contact]
 persoane: număr semnificativ, necuantificat public

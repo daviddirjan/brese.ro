@@ -1,0 +1,18 @@
+firma: new-gambling-solutions
+data: 2025-04-11
+titlu: "Atac cibernetic cu acces la CNP-urile și actele de identitate ale angajaților"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, act-identitate, adresa, angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a dus la acces neautorizat la datele angajaților."
+ce_date: "CNP, date din actul de identitate, adresă și date profesionale ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 11.04.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_11_04_2025&lang=ro"
+    data: 2025-04-11
+    tip: oficial
+revizuit: 2026-12-20

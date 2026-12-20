@@ -1,0 +1,19 @@
+firma: car-flexicredit
+data: 2025-08-12
+titlu: "Angajata unei școli a folosit emailul școlii pentru a obține 17 împrumuturi"
+cauza: acces-intern
+risc: mediu
+date_expuse: [identificare, financiar]
+persoane: "17 împrumuturi frauduloase"
+notificata_anspdcp: false
+ce_s_a_intamplat: "O angajată a unei școli a folosit adresa de email a școlii pentru a obține 17 împrumuturi de la casa de ajutor reciproc."
+ce_date: "Date de identificare și financiare ale membrilor."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 12.08.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_12.08.2025&lang=ro"
+    data: 2025-08-12
+    tip: oficial
+revizuit: 2026-12-20

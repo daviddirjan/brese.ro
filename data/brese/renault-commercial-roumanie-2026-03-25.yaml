@@ -1,0 +1,19 @@
+firma: renault-commercial-roumanie
+data: 2026-03-25
+titlu: "Atac cibernetic asupra unei aplicații administrate de un furnizor, cu date publicate pe o platformă"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+persoane: "un număr foarte mare de persoane, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic asupra unei aplicații administrate de un împuternicit a dus la publicarea datelor pe o platformă online. Este cea mai mare amendă pentru o breșă de securitate din acest registru."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date. Detaliile sunt în comunicatul ANSPDCP."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 25.03.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_25.03.2026&lang=ro"
+    data: 2026-03-25
+    tip: oficial
+revizuit: 2026-12-20

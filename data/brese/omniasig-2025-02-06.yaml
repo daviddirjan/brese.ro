@@ -1,0 +1,19 @@
+firma: omniasig
+data: 2025-02-06
+titlu: "Angajatul unui furnizor a folosit identitatea clienților pentru daune false"
+cauza: acces-intern
+risc: foarte-ridicat
+date_expuse: [cnp, act-identitate, sanatate, financiar, adresa]
+persoane: "număr semnificativ, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un angajat al unui împuternicit, cu acces la dosarele de daună, a depus cereri de despăgubire false folosind identitatea clienților și a încasat sume necuvenite."
+ce_date: "Nume, adresă, imagine, CNP, seria și numărul actului de identitate, date medicale și financiare."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un plan de inspecție și audit al împuternicitului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 06.02.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_06_02_2025&lang=ro"
+    data: 2025-02-06
+    tip: oficial
+revizuit: 2026-12-20

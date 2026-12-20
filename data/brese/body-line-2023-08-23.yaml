@@ -1,0 +1,19 @@
+firma: body-line
+data: 2023-08-23
+titlu: "Înregistrare video a unei cliente accesată din sistemul de supraveghere și publicată online"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [imagine, sensibile]
+persoane: "o persoană"
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că o înregistrare audio-video a unei persoane a fost accesată din sistemul de supraveghere și publicată pe rețelele sociale, iar comentariile au dezvăluit o posibilă origine etnică."
+ce_date: "Imagine, voce, nume și prenume, indicii despre originea etnică."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: proceduri scrise, ștergerea postărilor, instruire, conturi individuale și verificarea periodică a accesului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 23.08.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_23.08.2023&lang=ro"
+    data: 2023-08-23
+    tip: oficial
+revizuit: 2026-12-20

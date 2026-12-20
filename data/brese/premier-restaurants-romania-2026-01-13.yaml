@@ -1,0 +1,18 @@
+firma: premier-restaurants-romania
+data: 2026-01-13
+titlu: "Atac cibernetic asupra unei aplicații, cu acces la datele angajaților"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic asupra unei aplicații folosite de operator a dus la acces neautorizat la datele angajaților."
+ce_date: "Date ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 13.01.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_13_01_2026&lang=ro"
+    data: 2026-01-13
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,19 @@
+firma: ntt-data-romania
+data: 2025-03-25
+titlu: "Atac cibernetic cu copii ale actelor de identitate și date medicale ale angajaților"
+cauza: atac-cibernetic
+risc: foarte-ridicat
+date_expuse: [act-identitate, sanatate]
+persoane: "multe persoane, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a afectat date ale multor persoane. ANSPDCP a dat și un avertisment pentru că incidentul nu a fost notificat în 72 de ore."
+ce_date: "Copii ale actelor de identitate și date privind sănătatea angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 25.03.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_25.03.2025&lang=ro"
+    data: 2025-03-25
+    tip: oficial
+revizuit: 2026-12-20

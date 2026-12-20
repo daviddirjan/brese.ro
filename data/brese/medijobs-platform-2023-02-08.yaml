@@ -1,0 +1,18 @@
+firma: medijobs-platform
+data: 2023-02-08
+titlu: "Acces neautorizat care a permis descărcarea și ștergerea CV-urilor"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [contact, angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un acces neautorizat a permis descărcarea și ștergerea datelor din CV-uri."
+ce_date: "Nume, prenume, email, telefon, istoric profesional și educațional, hobby-uri și stare civilă."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea măsurilor și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 08.02.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_08.02.2023&lang=ro"
+    data: 2023-02-08
+    tip: oficial
+revizuit: 2026-12-20

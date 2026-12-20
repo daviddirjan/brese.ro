@@ -1,0 +1,18 @@
+firma: curtea-veche-publishing
+data: 2022-09-21
+titlu: "Baza de date a clienților publicată pe un forum și un atac ransomware"
+cauza: ransomware
+risc: ridicat
+date_expuse: [contact, parola]
+persoane: "10.739 de clienți și aproximativ 100 de angajați și colaboratori"
+ce_s_a_intamplat: "Comunicatul descrie două incidente: un fișier cu baza de date a clienților din 2019–2021 a fost publicat pe un forum public, iar un atac ransomware a afectat datele angajaților și colaboratorilor."
+ce_date: "Nume, telefon, email, parolă criptată și adresă IP ale clienților."
+ce_a_facut_firma: "Comunicatul ANSPDCP nu precizează dacă incidentul a fost notificat de firmă. ANSPDCP a dispus: revizuirea și securizarea suplimentară a sistemelor."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 21.09.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_21_09_2022&lang=ro"
+    data: 2022-09-21
+    tip: oficial
+revizuit: 2026-12-20

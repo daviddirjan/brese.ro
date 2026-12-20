@@ -3,17 +3,75 @@
   "title": "Amendă / sancțiune",
   "type": "object",
   "additionalProperties": false,
-  "required": ["firma", "autoritate", "data", "suma_lei", "articole", "motiv", "stare", "url"],
+  "required": [
+    "firma",
+    "autoritate",
+    "data",
+    "suma_lei",
+    "articole",
+    "motiv",
+    "stare",
+    "url"
+  ],
   "properties": {
-    "firma": { "type": "string" },
-    "bresa": { "type": "string" },
-    "autoritate": { "enum": ["ANSPDCP", "DNSC", "ANCOM", "ASF", "BNR"] },
-    "data": { "type": "string", "format": "date", "description": "Data comunicatului" },
-    "suma_lei": { "type": "integer", "minimum": 0 },
-    "suma_eur": { "type": "integer", "minimum": 0 },
-    "articole": { "type": "string" },
-    "motiv": { "type": "string", "minLength": 10 },
-    "stare": { "enum": ["necunoscuta", "definitiva", "contestata", "anulata", "redusa"] },
-    "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+    "firma": {
+      "type": "string"
+    },
+    "bresa": {
+      "type": "string"
+    },
+    "autoritate": {
+      "enum": [
+        "ANSPDCP",
+        "DNSC",
+        "ANCOM",
+        "ASF",
+        "BNR"
+      ]
+    },
+    "data": {
+      "type": "string",
+      "format": "date",
+      "description": "Data comunicatului"
+    },
+    "suma_lei": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Suma în lei, exact ca în comunicat (cu bani, dacă există)"
+    },
+    "suma_eur": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "articole": {
+      "type": "string"
+    },
+    "motiv": {
+      "type": "string",
+      "minLength": 10
+    },
+    "stare": {
+      "enum": [
+        "necunoscuta",
+        "definitiva",
+        "contestata",
+        "anulata",
+        "redusa"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "componente_lei": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "Amenzile separate din același comunicat, când suma_lei este totalul lor"
+    }
   }
 }

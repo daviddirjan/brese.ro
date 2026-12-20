@@ -1,0 +1,18 @@
+firma: nn-asigurari-de-viata
+data: 2023-05-12
+titlu: "Configurare greșită în aplicația NN Direct, care a arătat datele altor utilizatori"
+cauza: vulnerabilitate
+risc: ridicat
+date_expuse: [cnp, adresa, contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Aceeași problemă de configurare a aplicației NN Direct, din comunicatul privind NN Pensii, a afișat datele altor utilizatori."
+ce_date: "Nume, prenume, CNP, adresă de domiciliu și de corespondență, email și telefon."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un mecanism documentat de testare a configurațiilor aplicației."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 12.05.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_12_05_2023&lang=ro"
+    data: 2023-05-12
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,18 @@
+firma: your-consulting
+data: 2026-02-19
+titlu: "Aplicație care a dezvăluit date personale în martie și aprilie 2024"
+cauza: vulnerabilitate
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei plângeri, ANSPDCP a constatat că o aplicație a operatorului a dezvăluit date personale în perioada martie–aprilie 2024."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 19.02.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_19_02_2026&lang=ro"
+    data: 2026-02-19
+    tip: oficial
+revizuit: 2026-12-20

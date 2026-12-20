@@ -1,0 +1,19 @@
+firma: bitfactor
+data: 2022-09-22
+titlu: "Aplicație de marketing defectă care a trimis mesaje utilizatorilor site-ului"
+cauza: vulnerabilitate
+risc: scazut
+date_expuse: [contact]
+persoane: "1.757 persoane"
+notificata_anspdcp: true
+ce_s_a_intamplat: "O aplicație de marketing care a funcționat defectuos a trimis comunicări către utilizatorii site-ului."
+ce_date: "Date de contact."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 22.09.2022
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_22_09_2022&lang=ro"
+    data: 2022-09-22
+    tip: oficial
+revizuit: 2026-12-20

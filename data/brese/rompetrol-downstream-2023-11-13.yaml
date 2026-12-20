@@ -1,0 +1,18 @@
+firma: rompetrol-downstream
+data: 2023-11-13
+titlu: "Acces intern la baza de date a clienților, cu date folosite pentru credite la IFN-uri"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cnp, act-identitate, adresa, financiar]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Date din baza de date a clienților au fost accesate din interior și folosite fără drept pentru obținerea de credite la instituții financiare nebancare. Firma a notificat incidentele între iulie 2021 și februarie 2022."
+ce_date: "Date din actul de identitate (nume, serie și număr, CNP, adresă, locul nașterii, fotografie) și date din adeverințe de salariu."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 13.11.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_13_11_2023&lang=ro"
+    data: 2023-11-13
+    tip: oficial
+revizuit: 2026-12-20

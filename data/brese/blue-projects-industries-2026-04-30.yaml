@@ -1,0 +1,19 @@
+firma: blue-projects-industries
+data: 2026-04-30
+titlu: "Atac cibernetic asupra infrastructurii IT, cu date ale angajaților și colaboratorilor"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, adresa, contact, angajare]
+persoane: "număr semnificativ (angajați, colaboratori, corespondenți)"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic asupra infrastructurii IT a dus la acces neautorizat la datele unui număr semnificativ de persoane. Un caz cu text aproape identic privește BLUE PROJECTS S.R.L. (03.04.2026)."
+ce_date: "Nume, prenume, CNP, adresă de domiciliu, date de contact, emailuri, funcție și CV."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un sistem tehnic și procedural de monitorizare a fluxurilor de date."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 30.04.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_30_04_2026&lang=ro"
+    data: 2026-04-30
+    tip: oficial
+revizuit: 2026-12-20

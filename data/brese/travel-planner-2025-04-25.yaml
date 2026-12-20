@@ -1,0 +1,18 @@
+firma: travel-planner
+data: 2025-04-25
+titlu: "Tabel cu numele turiștilor și codurile rezervărilor publicat pe Facebook"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [identificare]
+notificata_anspdcp: false
+ce_s_a_intamplat: "Un tabel cu numele turiștilor și codurile rezervărilor a fost publicat pe Facebook, iar firma nu a notificat incidentul. Amenda totală cuprinde 24.886 lei pentru art. 32 și 4.977,20 lei pentru art. 33."
+ce_date: "Nume și coduri de rezervare."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere. ANSPDCP a dispus: măsuri de securitate, o procedură de detectare și notificare a incidentelor și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 25.04.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_25_04_2025&lang=ro"
+    data: 2025-04-25
+    tip: oficial
+revizuit: 2026-12-20

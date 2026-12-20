@@ -1,0 +1,18 @@
+firma: maravet
+data: 2025-05-19
+titlu: "Un fost angajat a copiat date ale firmei și le-a publicat pe site-ul noului angajator"
+cauza: acces-intern
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un fost angajat a copiat date ale firmei și le-a publicat pe site-ul noului său angajator."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 19.05.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_19.05.2025&lang=ro"
+    data: 2025-05-19
+    tip: oficial
+revizuit: 2026-12-20

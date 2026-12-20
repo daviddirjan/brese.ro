@@ -1,0 +1,19 @@
+firma: agricola-international
+data: 2025-07-23
+titlu: "Atac cibernetic asupra unui NAS nesecurizat, cu CNP-uri și copii ale actelor de identitate"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, act-identitate, financiar]
+persoane: "număr semnificativ de angajați, membri de familie și clienți"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a vizat un dispozitiv de stocare în rețea (NAS) nesecurizat."
+ce_date: "Copii ale actelor de identitate, nume, CNP și conturi bancare ale angajaților, membrilor lor de familie și clienților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: sistem de operare actualizat, antivirus și acces doar prin VPN, autentificare multifactor sau restricție de IP."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 23.07.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_23.07.2025&lang=ro"
+    data: 2025-07-23
+    tip: oficial
+revizuit: 2026-12-20

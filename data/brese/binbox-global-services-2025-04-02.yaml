@@ -1,0 +1,18 @@
+firma: binbox-global-services
+data: 2025-04-02
+titlu: "Atac cibernetic care a criptat infrastructura, cu acces la datele clienților"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a criptat infrastructura operatorului, iar datele clienților au fost accesate."
+ce_date: "Rezumatul nostru al comunicatului nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 02.04.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_02_04_2025&lang=ro"
+    data: 2025-04-02
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,72 @@
+---
+import Baza from '../../layouts/Baza.astro';
+import GraficBare from '../../components/GraficBare.astro';
+import GraficAni from '../../components/GraficAni.astro';
+import Distributie from '../../components/Distributie.astro';
+import Tooltip from '../../components/Tooltip.astro';
+import { brese, amenzi, firma, DATE_EXPUSE, CAUZA, SECTOR, lei } from '../../lib/date';
+
+const n = brese.length;
+const numara = <T extends string>(chei: T[]) => chei.reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {});
+const sortat = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b[1] - a[1]);
+
+// Ani: doar cei parcurși integral sau parțial; anii încă neprelucrați sunt marcați, nu arătați ca zero
+const peAn = numara(brese.map((b) => b.data.slice(0, 4)));
+const ani = ['2022', '2023', '2024', '2025', '2026'].map((an) => ({ an, valoare: peAn[an] ?? 0, neprelucrat: an === '2024' }));
+
+const date = sortat(numara(brese.flatMap((b) => b.date_expuse).filter((d) => d !== 'nespecificat')));
+const nespecificat = brese.filter((b) => b.date_expuse.includes('nespecificat')).length;
+const cuCnp = brese.filter((b) => b.date_expuse.includes('cnp') || b.date_expuse.includes('act-identitate')).length;
+const cuMedicale = brese.filter((b) => b.date_expuse.includes('sanatate')).length;
+
+const cauze = sortat(numara(brese.map((b) => b.cauza)));
+const sectoare = sortat(numara(brese.map((b) => firma(b.firma).sector))).slice(0, 10);
+
+const notificate = brese.filter((b) => b.notificata_anspdcp === true).length;
+const plangeri = brese.filter((b) => b.notificata_anspdcp === false).length;
+
+const sume = amenzi.map((a) => a.suma_lei).sort((a, b) => a - b);
+const mediana = sume.length % 2 ? sume[(sume.length - 1) / 2] : (sume[sume.length / 2 - 1] + sume[sume.length / 2]) / 2;
+const topAmenzi = [...amenzi].sort((a, b) => b.suma_lei - a.suma_lei).slice(0, 10);
+const leiScurt = (x: number) => `${lei(Math.round(x))} lei`;
+const pct = (x: number) => `${Math.round((x / n) * 100)}%`;
+---
+<Baza titlu="Statistici" descriere="Ce date se scurg cel mai des, cum se produc breșele și ce amenzi dă ANSPDCP, pe baza registrului brese.ro.">
+  <h1>Statistici</h1>
+  <p class="intro">Ce arată cele {n} breșe din registru: ce date se scurg cel mai des, cum se produc și cât costă firmele. Registrul este parțial, așa că cifrele arată tendințe, nu totaluri oficiale.</p>
+
+  <ul class="cifre">
+    <li><b>{pct(cuCnp)}</b><span>dintre breșe au expus CNP-uri sau date din acte</span></li>
+    <li><b>{cuMedicale}</b><span>breșe cu date medicale</span></li>
+    <li><b>{pct(plangeri)}</b><span>au ajuns la ANSPDCP din plângeri, nu de la firmă</span></li>
+    <li><b>{leiScurt(mediana)}</b><span>amenda tipică (mediana)</span></li>
+  </ul>
+
+  <h2>Pe niveluri de risc</h2>
+  <Distributie brese={brese} />
+
+  <GraficBare titlu="Ce date au fost expuse" subtitlu={`Numărul de breșe în care a apărut fiecare tip de date. O breșă poate expune mai multe tipuri. La ${nespecificat} breșe, sursa nu precizează datele.`}
+    randuri={date.map(([k, v]) => ({ eticheta: DATE_EXPUSE[k], valoare: v }))} total={n} coloana="Breșe" />
+
+  <GraficBare titlu="Cum s-au produs breșele" subtitlu="Cauza, așa cum o descrie sursa. Atacurile din afară sunt cele mai dese, dar o parte importantă vine din greșeli și abuzuri din interior."
+    randuri={cauze.map(([k, v]) => ({ eticheta: CAUZA[k], valoare: v }))} total={n} coloana="Breșe" />
+
+  <GraficBare titlu="Sectoarele cu cele mai multe breșe" subtitlu="Primele 10 sectoare, după numărul de breșe documentate."
+    randuri={sectoare.map(([k, v]) => ({ eticheta: SECTOR[k], valoare: v }))} total={n} coloana="Breșe" />
+
+  <GraficBare titlu="Cine a anunțat breșa" subtitlu="Firmele sunt obligate să notifice ANSPDCP în 72 de ore (art. 33 GDPR). Unele breșe au ieșit la iveală doar pentru că oamenii afectați au făcut plângere."
+    randuri={[
+      { eticheta: 'Firma a notificat ANSPDCP', valoare: notificate },
+      { eticheta: 'Descoperită din plângeri', valoare: plangeri },
+      { eticheta: 'Nu reiese din sursă', valoare: n - notificate - plangeri },
+    ]} total={n} coloana="Breșe" />
+
+  <GraficBare titlu="Cele mai mari amenzi pentru breșe" subtitlu="Sumele stabilite de ANSPDCP, înainte de eventuale contestații în instanță."
+    randuri={topAmenzi.map((a) => ({ eticheta: firma(a.firma).nume_scurt, valoare: a.suma_lei, detaliu: a.data.slice(0, 4), href: a.bresa ? `/bresa/${a.bresa}/` : `/firma/${a.firma}/` }))}
+    unitate={leiScurt} coloana="Amendă" />
+
+  <GraficAni titlu="Breșe documentate pe ani" subtitlu="Doar cazurile din comunicatele ANSPDCP prelucrate până acum. Anul 2022 este parcurs parțial, iar 2024 și anii 2019–2021 urmează. Creșterea nu înseamnă neapărat mai multe breșe, ci și mai multe sancțiuni publicate." ani={ani} />
+
+  <p class="mic">Datele complete se pot descărca din pagina <a href="/date/">Date deschise</a>.</p>
+  <Tooltip />
+</Baza>

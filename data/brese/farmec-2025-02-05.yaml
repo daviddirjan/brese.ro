@@ -1,0 +1,19 @@
+firma: farmec
+data: 2025-02-05
+titlu: "Atac cibernetic cu extragerea bazei de date a utilizatorilor site-ului"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [contact, parola, cont]
+persoane: "număr semnificativ, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "În urma unui atac cibernetic, baza de date cu utilizatorii și administratorii site-ului a fost accesată și extrasă. Sistemele nu erau actualizate la ultima versiune."
+ce_date: "Nume, prenume, email și parola contului (criptată)."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 05.02.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_05_02_2025&lang=ro"
+    data: 2025-02-05
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,18 @@
+firma: homelux
+data: 2026-07-31
+titlu: "Atac cibernetic asupra platformei site-ului, cu sistem neactualizat și parole slabe"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [contact, adresa, parola]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Platforma site-ului a fost compromisă printr-un atac cibernetic, pe fondul unui sistem neactualizat și al unor parole slabe. Amenda totală cuprinde 78.570 lei în baza GDPR și 30.000 lei în baza Legii nr. 506/2004."
+ce_date: "Nume, adrese, adrese de email și parole."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: autentificare multifactor, o politică pentru parole și testarea periodică a securității."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 31.07.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_31.07.2026&lang=ro"
+    data: 2026-07-31
+    tip: oficial
+revizuit: 2026-12-20

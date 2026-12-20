@@ -1,0 +1,18 @@
+firma: unita-turism-holding
+data: 2025-09-09
+titlu: "Atac cibernetic cu dezvăluirea datelor angajaților"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac cibernetic a dus la dezvăluirea datelor angajaților."
+ce_date: "Date ale angajaților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 09.09.2025
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_09_09_2025&lang=ro"
+    data: 2025-09-09
+    tip: oficial
+revizuit: 2026-12-20

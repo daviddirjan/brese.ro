@@ -1,0 +1,18 @@
+firma: cez-vanzare
+data: 2023-10-02
+titlu: "Notificări de deconectare trimise unor adrese de email greșite"
+cauza: destinatar-gresit
+risc: mediu
+date_expuse: [adresa, identificare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Notificări de deconectare au fost trimise prin email unor destinatari greșiți, din cauza adreselor tastate greșit."
+ce_date: "Nume, prenume, adresa de corespondență, adresa locului de consum, codul de client și codul locului de consum."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 02.10.2023
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_02_10_2023&lang=ro"
+    data: 2023-10-02
+    tip: oficial
+revizuit: 2026-12-20
