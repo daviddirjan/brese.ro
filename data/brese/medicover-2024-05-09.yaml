@@ -1,0 +1,19 @@
+firma: medicover
+data: 2024-05-09
+titlu: "Raportul medical al unui pacient, înmânat altui pacient"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [sanatate, identificare]
+persoane: "1 pacient"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Raportul unei consultații medicale a fost dat unui alt pacient, căruia nu îi era destinat."
+ce_date: "Nume, data nașterii, vârsta, motivul vizitei, antecedente, diagnostic, recomandări, medicație, spitalizare și trimiteri."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 09.05.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_09_05_2024&lang=ro"
+    data: 2024-05-09
+    tip: oficial
+revizuit: 2026-12-20

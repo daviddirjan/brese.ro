@@ -1,0 +1,19 @@
+firma: ana-hotels
+data: 2024-08-20
+titlu: "Atac ransomware cu date ale angajaților"
+cauza: ransomware
+risc: ridicat
+date_expuse: [angajare]
+persoane: "un număr semnificativ de angajați, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac de tip ransomware asupra sistemelor informatice ale firmei a dus la divulgarea datelor unui număr semnificativ de angajați."
+ce_date: "Date ale angajaților. Comunicatul nu enumeră categoriile."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: testarea periodică a sistemelor IT, jurnalizarea accesului și a traficului pe cel puțin 30 de zile și copii de siguranță."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 20.08.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_20.08.2024&lang=ro"
+    data: 2024-08-20
+    tip: oficial
+revizuit: 2026-12-20

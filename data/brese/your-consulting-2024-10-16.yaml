@@ -1,0 +1,23 @@
+firma: your-consulting
+data: 2024-10-16
+titlu: "Aplicație care a dezvăluit CNP-uri și date despre vouchere de vacanță"
+cauza: vulnerabilitate
+risc: ridicat
+date_expuse: [cnp, identificare, angajare]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În urma unei sesizări, ANSPDCP a constatat că prin aplicația your-scim.herokuapp.com au putut fi accesate date personale, în martie și aprilie 2024. ANSPDCP a republicat același comunicat pe 19.02.2026."
+ce_date: "Nume, prenume, CNP, numărul și valoarea voucherelor de vacanță și data revenirii din concediul de creștere a copilului."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere sau sesizare. ANSPDCP a dispus: testarea și evaluarea periodică a măsurilor de securitate."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 16.10.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_16_10_2024&lang=ro"
+    data: 2024-10-16
+    tip: oficial
+  - publicatie: ANSPDCP
+    titlu: Același comunicat, republicat pe 19.02.2026
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_19_02_2026&lang=ro"
+    data: 2026-02-19
+    tip: oficial
+revizuit: 2026-12-20

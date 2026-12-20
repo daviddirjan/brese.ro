@@ -1,0 +1,19 @@
+firma: centrul-medical-unirea
+data: 2024-05-08
+titlu: "Date ale pacienților și angajaților, publicate fără drept pe internet"
+cauza: expunere-publica
+risc: ridicat
+date_expuse: [cnp, contact, adresa, angajare]
+persoane: "un număr semnificativ de pacienți și angajați, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Datele unui număr semnificativ de pacienți și angajați au fost făcute publice pe internet fără drept."
+ce_date: "Nume, prenume, CNP, data nașterii, vârsta, sexul, telefon, email, adresă de corespondență, profesie, funcție, pontaj, ținte și bonusuri."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea măsurilor de securitate și testarea lor periodică."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 08.05.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_08.05.2024&lang=ro"
+    data: 2024-05-08
+    tip: oficial
+revizuit: 2026-12-20

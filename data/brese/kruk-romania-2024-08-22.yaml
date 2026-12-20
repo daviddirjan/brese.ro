@@ -1,0 +1,18 @@
+firma: kruk-romania
+data: 2024-08-22
+titlu: "Notificări despre datorii, trimise altor destinatari"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [identificare, adresa, financiar]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Ca împuternicit al unui creditor, firma a trimis din greșeală notificări de cesiune de creanță și propuneri de plată către alți destinatari, din cauza unor prelucrări manuale greșite."
+ce_date: "Nume, prenume, adresă, numărul și data contractului, suma datorată, creditorul inițial și administratorul creanței."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea procedurilor de lucru și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 22.08.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_22.08.2024&lang=ro"
+    data: 2024-08-22
+    tip: oficial
+revizuit: 2026-12-20

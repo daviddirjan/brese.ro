@@ -1,0 +1,18 @@
+firma: vodafone-romania
+data: 2024-10-28
+titlu: "Emailuri trimise mai multor clienți fără BCC, cu adresele tuturor vizibile"
+cauza: destinatar-gresit
+risc: mediu
+date_expuse: [contact]
+notificata_anspdcp: false
+ce_s_a_intamplat: "În două luni diferite, firma a trimis emailuri despre schimbarea managerului de cont către mai mulți clienți, cu adresele tuturor destinatarilor vizibile. ANSPDCP a aflat dintr-o plângere."
+ce_date: "Adrese de email, inclusiv personale."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere sau sesizare. ANSPDCP a dispus: reevaluarea securității și instruirea angajaților și colaboratorilor."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 28.10.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_28_10_2024&lang=ro"
+    data: 2024-10-28
+    tip: oficial
+revizuit: 2026-12-20

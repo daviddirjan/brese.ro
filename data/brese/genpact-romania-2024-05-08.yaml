@@ -1,0 +1,18 @@
+firma: genpact-romania
+data: 2024-05-08
+titlu: "Un fișier cu date de recrutare, trimis pe adresa personală a unui angajat"
+cauza: acces-intern
+risc: mediu
+date_expuse: [identificare, contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un fișier cu date despre recrutarea personalului a fost trimis pe o adresă de email neautorizată a unui angajat."
+ce_date: "Nume, prenume, telefon și adresă de email."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: instrucțiuni care interzic folosirea echipamentelor personale ale angajaților și instruirea personalului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 08.05.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_08.05.2024&lang=ro"
+    data: 2024-05-08
+    tip: oficial
+revizuit: 2026-12-20

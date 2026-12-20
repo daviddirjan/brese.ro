@@ -1,0 +1,19 @@
+firma: technink-leb
+data: 2024-01-15
+titlu: "Datele clienților, accesibile oricui pe site-ul firmei"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [identificare, adresa, contact]
+persoane: "un număr semnificativ de clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Datele unui număr semnificativ de clienți au putut fi văzute pe site-ul operatorului. ANSPDCP a constatat că firma nu avea măsuri de securitate potrivite, inclusiv pentru parolele conturilor de administrator."
+ce_date: "Nume, prenume, adresă, adresă de email, firmă, istoric de vânzări, abonarea la newsletter, data înregistrării și a ultimei vizite."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un plan de testare periodică a sistemelor și a site-ului, inclusiv la furnizori, și reguli de complexitate pentru parole, mai ales la conturile de administrator."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 15.01.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_15.01.2024&lang=ro"
+    data: 2024-01-15
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,19 @@
+firma: euro-mini-storage-romania
+data: 2024-03-05
+titlu: "Atac informatic care a blocat activitatea firmei câteva săptămâni"
+cauza: atac-cibernetic
+risc: mediu
+date_expuse: [nespecificat]
+persoane: "un număr semnificativ de clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac informatic asupra serverului firmei a dus la acces neautorizat la datele unui număr semnificativ de clienți. Activitatea firmei a fost blocată câteva săptămâni."
+ce_date: "Comunicatul ANSPDCP nu enumeră categoriile de date ale clienților."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: jurnalizarea accesului la infrastructura IT, cu păstrarea jurnalelor cel puțin 30 de zile și copii de siguranță."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 05.03.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_05_03_2024&lang=ro"
+    data: 2024-03-05
+    tip: oficial
+revizuit: 2026-12-20

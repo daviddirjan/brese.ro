@@ -1,0 +1,19 @@
+firma: alpha-bank-romania
+data: 2024-04-23
+titlu: "Un sistem de evidență al băncii, administrat greșit de un angajat"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [nespecificat]
+persoane: "un număr determinat de clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Unul dintre sistemele de evidență ale băncii a fost administrat greșit de un angajat, iar datele unor clienți au ajuns la persoane care nu aveau dreptul să le vadă."
+ce_date: "Comunicatul ANSPDCP nu enumeră categoriile de date."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 23.04.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_23_04_2024&lang=ro"
+    data: 2024-04-23
+    tip: oficial
+revizuit: 2026-12-20

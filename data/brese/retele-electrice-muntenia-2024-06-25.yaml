@@ -1,0 +1,18 @@
+firma: retele-electrice-muntenia
+data: 2024-06-25
+titlu: "Clienți care puteau vedea, din contul lor, datele altor clienți"
+cauza: vulnerabilitate
+risc: ridicat
+date_expuse: [cnp, identificare, adresa]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Pe site-ul comun al Rețele Electrice Muntenia și Rețele Electrice Dobrogea, un utilizator conectat la contul său putea vedea datele personale ale altor clienți. Cazul a fost semnalat prin sesizări, apoi notificat de operatori."
+ce_date: "Nume, prenume, stradă, oraș și CNP."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: testarea periodică a serviciilor online din noul portal."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 25.06.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_20.06.2024&lang=ro"
+    data: 2024-06-25
+    tip: oficial
+revizuit: 2026-12-20

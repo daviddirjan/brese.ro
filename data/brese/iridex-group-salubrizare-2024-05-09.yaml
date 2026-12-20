@@ -1,0 +1,18 @@
+firma: iridex-group-salubrizare
+data: 2024-05-09
+titlu: "Email colectiv trimis clienților cu toate adresele vizibile"
+cauza: destinatar-gresit
+risc: mediu
+date_expuse: [contact]
+notificata_anspdcp: false
+ce_s_a_intamplat: "Firma a trimis clienților un email colectiv în care adresele tuturor destinatarilor erau vizibile. ANSPDCP a aflat dintr-o sesizare."
+ce_date: "Adresele de email ale clienților."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere sau sesizare."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 09.05.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_09_05_2024&lang=ro"
+    data: 2024-05-09
+    tip: oficial
+revizuit: 2026-12-20

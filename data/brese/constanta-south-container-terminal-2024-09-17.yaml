@@ -1,0 +1,18 @@
+firma: constanta-south-container-terminal
+data: 2024-09-17
+titlu: "Datele angajaților din România, pe o platformă de fișiere publică pe internet"
+cauza: expunere-publica
+risc: mediu
+date_expuse: [identificare, adresa, contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Datele angajaților din România se aflau pe o platformă de administrare a fișierelor accesibilă public pe internet, iar un terț le-a accesat."
+ce_date: "Nume complet, data nașterii, adrese, telefon de acasă și email personal."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea securității, mai ales pentru conectarea din afara rețelei la servere."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 17.09.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_17.09.2024&lang=ro"
+    data: 2024-09-17
+    tip: oficial
+revizuit: 2026-12-20

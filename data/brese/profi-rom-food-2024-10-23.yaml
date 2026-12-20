@@ -1,0 +1,18 @@
+firma: profi-rom-food
+data: 2024-10-23
+titlu: "Copii ale buletinelor angajaților, trimise unui furnizor, și imagini din magazin pe WhatsApp"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cnp, act-identitate, adresa, imagine]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Firma a trimis fără temei legal copii ale cărților de identitate ale mai multor angajați unei firme care îi presta servicii. Separat, un angajat a filmat cu telefonul înregistrări de pe monitorul magazinului, care au circulat pe WhatsApp. Amenda de 49.744 lei este pentru prima situație; pentru a doua, firma a primit avertisment."
+ce_date: "Nume, prenume, CNP, seria și numărul cărții de identitate, adresă, loc de naștere, fotografie; imaginea unor persoane."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 23.10.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_23_10_2024&lang=ro"
+    data: 2024-10-23
+    tip: oficial
+revizuit: 2026-12-20

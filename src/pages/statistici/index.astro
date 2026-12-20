@@ -16,7 +16,7 @@ const sortat = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b
 
 // Ani: doar cei parcurși integral sau parțial; anii încă neprelucrați sunt marcați, nu arătați ca zero
 const peAn = numara(brese.map((b) => b.data.slice(0, 4)));
-const ani = ['2022', '2023', '2024', '2025', '2026'].map((an) => ({ an, valoare: peAn[an] ?? 0, neprelucrat: an === '2024' }));
+const ani = ['2022', '2023', '2024', '2025', '2026'].map((an) => ({ an, valoare: peAn[an] ?? 0, neprelucrat: false }));
 
 const date = sortat(numara(brese.flatMap((b) => b.date_expuse).filter((d) => d !== 'nespecificat')));
 const nespecificat = brese.filter((b) => b.date_expuse.includes('nespecificat')).length;
@@ -95,7 +95,7 @@ const pct = (x: number) => `${Math.round((x / n) * 100)}%`;
     randuri={topAmenzi.map((a) => ({ eticheta: firma(a.firma).nume_scurt, valoare: a.suma_lei, detaliu: a.data.slice(0, 4), href: a.bresa ? `/bresa/${a.bresa}/` : `/firma/${a.firma}/` }))}
     unitate={leiScurt} coloana="Amendă" />
 
-  <GraficAni titlu="Breșe documentate pe ani" subtitlu="Doar cazurile din comunicatele ANSPDCP prelucrate până acum. Anul 2022 este parcurs parțial, iar 2024 și anii 2019–2021 urmează. Creșterea nu înseamnă neapărat mai multe breșe, ci și mai multe sancțiuni publicate." ani={ani} />
+  <GraficAni titlu="Breșe documentate pe ani" subtitlu="Doar cazurile din comunicatele ANSPDCP prelucrate până acum. Anul 2022 este parcurs parțial, iar anii 2019–2021 urmează. Creșterea nu înseamnă neapărat mai multe breșe, ci și mai multe sancțiuni publicate." ani={ani} />
 
   <p class="mic">Datele complete se pot descărca din pagina <a href="/date/">Date deschise</a>. Revendicările ransomware vin de la <a href="https://www.ransomware.live/map/RO" rel="noopener">ransomware.live</a>, sediile din datele publice ANAF și ONRC, iar conturul județelor din <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (domeniu public).</p>
   <Tooltip />

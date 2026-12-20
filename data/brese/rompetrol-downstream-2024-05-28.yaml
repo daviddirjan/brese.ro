@@ -1,0 +1,18 @@
+firma: rompetrol-downstream
+data: 2024-05-28
+titlu: "Imagini cu clienți din două benzinării, ajunse pe rețelele sociale"
+cauza: acces-intern
+risc: mediu
+date_expuse: [imagine, identificare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Imagini din camerele de supraveghere a două stații de carburant au circulat pe WhatsApp și au fost publicate pe două rețele sociale."
+ce_date: "Imaginea clienților, numărul de înmatriculare și marca mașinii."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: verificarea modului în care furnizorii respectă regulile de protecție a datelor."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 28.05.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_28_05_2024&lang=ro"
+    data: 2024-05-28
+    tip: oficial
+revizuit: 2026-12-20

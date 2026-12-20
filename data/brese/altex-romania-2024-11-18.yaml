@@ -1,0 +1,19 @@
+firma: altex-romania
+data: 2024-11-18
+titlu: "Conturi de clienți publicate pe o platformă și atac cu parole furate"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [identificare, contact, parola, adresa, card]
+persoane: "un număr foarte mare de clienți, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Firma a aflat de la un terț că unele conturi de clienți fuseseră publicate pe o platformă. Separat, a suferit un atac de tip „credential stuffing”: atacatorii au încercat parole în serie și au comandat carduri cadou din conturile clienților."
+ce_date: "Nume, prenume, email, parola contului altex.ro, adresa de livrare, telefon, istoricul comenzilor și date despre cardurile folosite la plata online."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: notificări la autentificarea de pe un dispozitiv nou, lista dispozitivelor conectate, reguli pentru parole și monitorizarea traficului."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 18.11.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_18.11.2024&lang=ro"
+    data: 2024-11-18
+    tip: oficial
+revizuit: 2026-12-20

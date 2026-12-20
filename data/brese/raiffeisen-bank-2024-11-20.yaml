@@ -1,0 +1,18 @@
+firma: raiffeisen-bank
+data: 2024-11-20
+titlu: "Angajați care au folosit datele clienților pentru credite și operațiuni în numele lor"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [cnp, financiar, cont, adresa, contact]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Banca a notificat trei situații: un angajat a folosit cererea de credit a unui client și a făcut retrageri și transferuri în numele mai multor clienți; doi angajați au transmis pe Facebook, Messenger și WhatsApp date despre tranzacțiile unui client; un angajat a făcut, între 2015 și martie 2023, numeroase operațiuni nelegale în numele mai multor clienți (conturi, depozite, credite, carduri)."
+ce_date: "Nume, prenume, CNP, adresă, telefon, angajator, date despre credite și conturi, istoricul tranzacțiilor, depozite și fonduri de investiții."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: un plan de monitorizare a activității angajaților în aplicațiile bancare."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 20.11.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_20_11_2024&lang=ro"
+    data: 2024-11-20
+    tip: oficial
+revizuit: 2026-12-20

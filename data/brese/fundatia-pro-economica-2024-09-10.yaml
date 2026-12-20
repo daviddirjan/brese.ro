@@ -1,0 +1,18 @@
+firma: fundatia-pro-economica
+data: 2024-09-10
+titlu: "Atac informatic care a șters datele de pe serverul fundației"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [cnp, adresa, contact, financiar, angajare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac informatic a șters datele personale de pe serverul fundației, care au fost indisponibile o perioadă."
+ce_date: "Nume, prenume, CNP, adresă, email, telefon, funcție, salariu, indemnizație, valoarea finanțării nerambursabile, bunurile cumpărate din finanțare și semnătura reprezentantului legal."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: revizuirea securității, mai ales pentru conectarea din afara rețelei la servere."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 10.09.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_10.09.2024&lang=ro"
+    data: 2024-09-10
+    tip: oficial
+revizuit: 2026-12-20

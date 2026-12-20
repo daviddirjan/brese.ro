@@ -1,0 +1,19 @@
+firma: vestas-ceu-romania
+data: 2024-02-26
+titlu: "Datele angajaților, accesate din interior și transmise ilegal unui terț"
+cauza: acces-intern
+risc: ridicat
+date_expuse: [identificare, adresa, financiar, angajare, act-identitate, imagine, contact]
+persoane: "un număr semnificativ de angajați, necuantificat public"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Datele unui număr semnificativ de angajați au fost accesate în mod repetat din interiorul firmei și transmise ilegal unei terțe persoane."
+ce_date: "Nume, localitatea de domiciliu, salariu, CV (cu fotografie, contact, adresă, naționalitate, data nașterii, stare civilă, experiență, educație) și copii ale pașapoartelor."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR. ANSPDCP a dispus: o soluție de monitorizare a modului în care se respectă procedurile de lucru."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 26.02.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_26_02_2024&lang=ro"
+    data: 2024-02-26
+    tip: oficial
+revizuit: 2026-12-20

@@ -1,0 +1,18 @@
+firma: kaufland-romania
+data: 2024-08-22
+titlu: "Imagini din camerele magazinelor, filmate cu telefonul și ajunse pe Facebook"
+cauza: acces-intern
+risc: mediu
+date_expuse: [imagine, identificare]
+notificata_anspdcp: true
+ce_s_a_intamplat: "ANSPDCP a analizat mai multe notificări: agenți de pază au filmat cu telefonul imagini din camerele magazinului, o clientă a fost lăsată în camera de monitorizare și a publicat pe Facebook imaginea unui alt client, iar un email despre un candidat la angajare a ajuns la o persoană străină. Firma a primit trei amenzi, în total 34.839 lei."
+ce_date: "Imaginea clienților; numele unui candidat și magazinul la care a aplicat."
+ce_a_facut_firma: "A notificat incidentul la ANSPDCP, conform art. 33 din GDPR."
+amploare_neconfirmata: true
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 22.08.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_22.08.2024&lang=ro"
+    data: 2024-08-22
+    tip: oficial
+revizuit: 2026-12-20

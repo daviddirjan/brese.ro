@@ -1,0 +1,19 @@
+firma: electrica-furnizare
+data: 2024-12-18
+titlu: "Documentele unui client, trimise pe emailul altei persoane"
+cauza: destinatar-gresit
+risc: ridicat
+date_expuse: [cnp, act-identitate, adresa, contact, financiar]
+persoane: "1 client"
+notificata_anspdcp: false
+ce_s_a_intamplat: "Documentele atașate unei cereri de restituire, cu datele unui titular de contract, au fost trimise pe adresa de email a altei persoane. ANSPDCP a aflat dintr-o sesizare."
+ce_date: "Nume, prenume, adresă, telefon, email, seria și numărul buletinului, CNP, stare civilă și cont bancar."
+ce_a_facut_firma: "Firma nu a notificat incidentul; ANSPDCP l-a aflat dintr-o plângere sau sesizare. ANSPDCP a dispus: verificarea identității clientului înainte de a trimite documente."
+amploare_neconfirmata: false
+surse:
+  - publicatie: ANSPDCP
+    titlu: Comunicat de presă din 18.12.2024
+    url: "https://www.dataprotection.ro/?page=Comunicat_Presa_18_12_2024&lang=ro"
+    data: 2024-12-18
+    tip: oficial
+revizuit: 2026-12-20
