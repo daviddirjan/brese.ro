@@ -53,9 +53,9 @@ p { margin: 0 0 1rem; }
 .marca-tld { color: var(--text-3); font-weight: 600; }
 .marca-mica { font-size: 1rem; gap: .45rem; }
 .antet nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-.antet nav a { color: var(--text-2); text-decoration: none; font-size: .925rem; padding: .25rem 0; border-bottom: 1px solid transparent; }
+.antet nav a { color: var(--text-2); text-decoration: none; font-size: .925rem; padding: .25rem 0; }
 .antet nav a:hover { color: var(--text); }
-.antet nav a[aria-current] { color: var(--text); border-bottom-color: var(--text); }
+.antet nav a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
 
 main { padding-bottom: 5rem; min-height: 60vh; }
 
@@ -88,10 +88,10 @@ main { padding-bottom: 5rem; min-height: 60vh; }
 .bara-risc { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; background: var(--linie); }
 .bara-risc span { background: var(--c); }
 .niveluri { display: flex; flex-wrap: wrap; gap: .25rem 2rem; list-style: none; padding: 0; margin: .9rem 0 0; }
-.nivel-link { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--text); font-size: .925rem; padding: .2rem 0; border-bottom: 2px solid transparent; }
+.nivel-link { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--text); font-size: .925rem; padding: .2rem 0; }
 .nivel-link b { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 1ch; }
 .nivel-link .nivel i { background: var(--c); }
-.nivel-link:hover, .nivel-link.activ { border-bottom-color: var(--c); }
+.nivel-link:hover span, .nivel-link.activ span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 
 /* Tabelul cu breșe */
 .tabel-brese { border-top: 1px solid var(--text); }
@@ -259,8 +259,8 @@ td small { color: var(--text-3); }
 .erou-titlu { font-family: var(--serif); font-weight: 650; font-size: clamp(3.6rem, 11vw, 7.5rem); letter-spacing: -.045em; line-height: .95; margin: 0 auto; max-width: none; }
 .erou-titlu span { color: inherit; }
 .erou-sub { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--text); max-width: 25em; margin: 1.75rem auto 1.5rem; text-wrap: balance; }
-.erou-link { display: inline-flex; gap: .5rem; color: var(--text); font-weight: 500; text-decoration: none; border-bottom: 1.5px solid var(--text); padding-bottom: .3rem; }
-.erou-link:hover { border-bottom-width: 2.5px; }
+.erou-link { display: inline-flex; gap: .5rem; color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.erou-link:hover { text-decoration-thickness: 2px; }
 
 .grave { margin-top: 4.5rem; }
 .grave h2 { margin: 0 0 1.5rem; font-size: 1.15rem; }
@@ -281,8 +281,9 @@ td small { color: var(--text-3); }
 .explorator { margin-top: 4.5rem; }
 .exp-bara { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; border-bottom: 1px solid var(--linie); }
 .taburi { display: flex; gap: 2.5rem; }
-.taburi [role="tab"] { appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: .5rem 0 1rem; font: inherit; font-size: 1.35rem; font-weight: 550; letter-spacing: -.015em; color: var(--text-3); cursor: pointer; display: inline-flex; align-items: center; gap: .65rem; }
-.taburi [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+.taburi [role="tab"] { appearance: none; background: none; border: 0; border-radius: 0; height: auto; padding: .5rem 0 1rem; font: inherit; font-size: 1.35rem; font-weight: 550; letter-spacing: -.015em; color: var(--text-3); cursor: pointer; display: inline-flex; align-items: center; gap: .65rem; }
+.taburi [role="tab"][aria-selected="true"] { color: var(--text); }
+.taburi [role="tab"][aria-selected="true"] .tab-text { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .4em; }
 .taburi [role="tab"]:hover { color: var(--text); }
 .numar { font-size: .85rem; font-weight: 500; color: var(--text-2); background: var(--fundal-2); border: 1px solid var(--linie); border-radius: 6px; padding: .1rem .45rem; font-variant-numeric: tabular-nums; }
 .exp-actiuni { display: flex; align-items: center; gap: 1.5rem; padding-bottom: .75rem; flex: 0 1 34rem; }
@@ -349,7 +350,7 @@ h1 ~ .explorator { margin-top: 2.5rem; }
 /* Rândul de filtre: liste derulante */
 .rand-filtre { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1rem; padding: 1.25rem 0 .25rem; }
 .selector { position: relative; }
-.selector-buton { appearance: none; font: inherit; font-size: 1rem; color: var(--text); background: var(--fundal); border: 1px solid var(--linie-tare); border-radius: 10px; padding: .7rem 1rem; min-width: 13.5rem; display: flex; align-items: center; gap: .75rem; cursor: pointer; }
+.selector-buton { appearance: none; font: inherit; font-size: 1rem; color: var(--text); background: var(--fundal); border: 1px solid var(--linie-tare); border-radius: 10px; padding: .7rem 1rem; min-width: 12rem; display: flex; align-items: center; gap: .75rem; cursor: pointer; }
 .selector-buton:hover { border-color: var(--text-3); }
 .selector-buton[aria-expanded="true"], .selector.ales .selector-buton { border-color: var(--text); }
 .selector-text { flex: 1; text-align: left; white-space: nowrap; }

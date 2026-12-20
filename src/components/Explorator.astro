@@ -25,8 +25,8 @@ const multe = (id: string) => breseFirma(id).length > 1;
 <section class="explorator" data-tab={tab} aria-label="Registrul breșelor">
   <div class="exp-bara">
     <div class="taburi" role="tablist">
-      <button type="button" role="tab" id="tab-brese" aria-controls="panou-brese" aria-selected={tab === 'brese' ? 'true' : 'false'} data-tab="brese">Breșe <span class="numar">{brese.length}</span></button>
-      <button type="button" role="tab" id="tab-firme" aria-controls="panou-firme" aria-selected={tab === 'firme' ? 'true' : 'false'} data-tab="firme">Firme <span class="numar">{firme.length}</span></button>
+      <button type="button" role="tab" id="tab-brese" aria-controls="panou-brese" aria-selected={tab === 'brese' ? 'true' : 'false'} data-tab="brese"><span class="tab-text">Breșe</span> <span class="numar">{brese.length}</span></button>
+      <button type="button" role="tab" id="tab-firme" aria-controls="panou-firme" aria-selected={tab === 'firme' ? 'true' : 'false'} data-tab="firme"><span class="tab-text">Firme</span> <span class="numar">{firme.length}</span></button>
     </div>
     <div class="exp-actiuni">
       <label class="cautare">
