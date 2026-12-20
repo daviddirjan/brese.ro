@@ -83,3 +83,13 @@ Nu sunt acoperite de licențele MIT sau CC BY 4.0 ale proiectului. O firmă care
 | romanian-soft-company.png | Romanian Soft Company S.R.L. | https://rsc.ro |
 | universitatea-politehnica-bucuresti.png | Universitatea Națională de Știință și Tehnologie POLITEHNICA București | Wikipedia (ro), Logo Universitatea Politehnica din București 2025.png |
 | universitatea-vasile-goldis.png | Universitatea de Vest „Vasile Goldiș” din Arad | https://www.uvvg.ro |
+| alpha-bank-romania.svg | Alpha Bank România | Wikimedia Commons, Alpha Bank logo.svg |
+| profi-rom-food.png | Profi Rom Food SRL | Wikimedia Commons, Logo PROFI nou OK.png |
+| vestas-ceu-romania.svg | Vestas CEU România SRL | Wikimedia Commons, Vestas.svg |
+| centrul-medical-unirea.svg | Centrul Medical Unirea SRL (Regina Maria) | https://www.reginamaria.ro |
+| constanta-south-container-terminal.svg | Constanța South Container Terminal SRL (DP World) | https://www.dpworld.com |
+| ana-hotels.png | Ana Hotels S.R.L. | https://www.anahotels.ro |
+| electrica-furnizare.png | Electrica Furnizare SA | https://www.electricafurnizare.ro |
+| retele-electrice-muntenia.png | Rețele Electrice Muntenia SA | https://www.reteleelectrice.ro |
+| retele-electrice-dobrogea.png | Rețele Electrice Dobrogea SA | https://www.reteleelectrice.ro |
+| iridex-group-salubrizare.png | Iridex Group Salubrizare SRL | https://iridex.ro |
