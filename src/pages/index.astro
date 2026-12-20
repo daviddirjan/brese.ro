@@ -5,6 +5,9 @@ import Iconite from '../components/Iconite.astro';
 import Explorator from '../components/Explorator.astro';
 import { brese, firma, RISC, dataRo, urlBresa, motiveRisc, eticheteFirma, amploareNeconfirmata, type Bresa } from '../lib/date';
 
+import amprenta from '../../public/logo-animat.svg?raw';
+const SUB = 'Registru public al breșelor de securitate și al datelor personale expuse în România';
+
 // Cele mai grave din cea mai scurtă fereastră recentă care are cel puțin 4 cazuri
 const azi = Date.parse(brese.map((b) => b.revizuit).sort().at(-1)!);
 const FERESTRE = [[30, 'ultimele 30 de zile'], [90, 'ultimele 3 luni'], [182, 'ultimele 6 luni'], [365, 'ultimul an']] as const;
@@ -26,17 +29,17 @@ const rezumat = (b: Bresa) => {
 ---
 <Baza acasa>
   <section class="erou">
-    <img src="/logo.svg" alt="" width="112" height="112" class="erou-logo" />
-    <h1 class="erou-titlu">brese<span>.ro</span></h1>
-    <p class="erou-sub">Registru public al breșelor de securitate și al datelor personale expuse în România</p>
+    <div class="erou-logo" set:html={amprenta} />
+    <h1 class="erou-titlu"><span class="sr">brese.ro</span>{[...'brese.ro'].map((c, i) => <span class="litera" style={`--i:${i}`} aria-hidden="true">{c}</span>)}</h1>
+    <p class="erou-sub">{SUB.split(' ').map((c, i) => <><span class="cuvant" style={`--i:${i}`}>{c}</span>{' '}</>)}</p>
     <a class="erou-link" href="/metodologie/">Cum lucrăm <span aria-hidden="true">→</span></a>
   </section>
 
   <section class="grave" aria-labelledby="grave-titlu">
     <h2 id="grave-titlu">Cele mai grave din {perioada}</h2>
     <ul class="carduri">
-      {grave.map((b) => { const f = firma(b.firma); return (
-        <li><a href={urlBresa(b)} class="card">
+      {grave.map((b, i) => { const f = firma(b.firma); return (
+        <li style={`--i:${i}`}><a href={urlBresa(b)} class="card">
           <span class="card-firma"><Logo firma={f} marime={26} /><span>{f.nume_scurt}<Iconite etichete={[...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)]} /></span></span>
           <strong class="card-titlu">{rezumat(b)}</strong>
           <span class="card-meta"><span class={`risc r-${b.risc}`}><span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= RISC[b.risc].ordine }} />)}</span>{RISC[b.risc].eticheta}</span><time datetime={b.data}>{dataRo(b.data)}</time></span>

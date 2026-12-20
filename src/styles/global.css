@@ -18,8 +18,7 @@
 
   --raza: 6px;
   --latime: 1080px;
-  font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-feature-settings: 'cv11', 'ss01';
+  font-family: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--text);
   background: var(--fundal);
   line-height: 1.55;
@@ -214,7 +213,7 @@ td small { color: var(--text-3); }
 .iconita { display: inline-flex; align-items: center; gap: .4rem; }
 .iconita svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .iconita svg.lata { width: 1.45em; }
-.iconita svg text { fill: currentColor; stroke: none; font: 700 8.5px/1 Inter, system-ui, sans-serif; letter-spacing: .02em; }
+.iconita svg text { fill: currentColor; stroke: none; font: 700 8.5px/1 'Instrument Sans Variable', system-ui, sans-serif; letter-spacing: .02em; }
 .iconite.cu-text { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .9rem 0 0; font-size: .9rem; vertical-align: baseline; }
 .iconite.cu-text svg { width: 1.15em; height: 1.15em; }
 .iconite.cu-text svg.lata { width: 1.6em; }
@@ -249,13 +248,15 @@ td small { color: var(--text-3); }
 }
 
 /* ---------- Prima pagină ---------- */
-:root { --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif; }
+:root { --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif; }
+h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
 .antet-acasa { border-bottom: 0; }
 .antet-acasa .antet-rand { min-height: 72px; }
 .stare { display: inline-flex; align-items: center; gap: .6rem; margin: 0; color: var(--text-2); font-size: .925rem; }
 .punct { width: 8px; height: 8px; border-radius: 50%; background: #ce1126; }
 .erou { text-align: center; padding: 3.5rem 0 1rem; }
-.erou-logo { display: block; margin: 0 auto 1.25rem; width: clamp(80px, 9vw, 112px); height: auto; }
+.erou-logo { display: block; margin: 0 auto 1.25rem; width: clamp(80px, 9vw, 112px); }
+.erou-logo svg { display: block; width: 100%; height: auto; }
 .erou-titlu { font-family: var(--serif); font-weight: 650; font-size: clamp(3.6rem, 11vw, 7.5rem); letter-spacing: -.045em; line-height: .95; margin: 0 auto; max-width: none; }
 .erou-titlu span { color: inherit; }
 .erou-sub { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--text); max-width: 25em; margin: 1.75rem auto 1.5rem; text-wrap: balance; }
@@ -370,4 +371,17 @@ h1 ~ .explorator { margin-top: 2.5rem; }
   .selector-buton { width: 100%; }
   .bifa { margin-left: 0; }
   .sterge-filtre { margin-left: 0; align-self: flex-start; }
+}
+
+/* ---------- Animația de intrare (doar o dată, la încărcare) ---------- */
+@keyframes urca { from { opacity: 0; transform: translateY(.45em); } to { opacity: 1; transform: none; } }
+@keyframes apare { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.erou-titlu .litera { display: inline-block; animation: urca .7s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(.55s + var(--i) * .055s); }
+.erou-sub .cuvant { display: inline-block; animation: urca .6s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(1.05s + var(--i) * .035s); }
+.erou-link { animation: apare .6s ease-out 1.55s both; }
+.grave h2 { animation: apare .6s ease-out 1.7s both; }
+.carduri > li { animation: apare .7s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(1.8s + var(--i) * .1s); }
+main > h1:first-child { animation: urca .7s cubic-bezier(.2, .75, .25, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .erou-titlu .litera, .erou-sub .cuvant, .erou-link, .grave h2, .carduri > li, main > h1:first-child { animation: none; }
 }
