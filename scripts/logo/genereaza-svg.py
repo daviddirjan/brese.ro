@@ -19,9 +19,9 @@ vb = f"{cx-side/2:.0f} {cy-side/2:.0f} {side:.0f} {side:.0f}"
 # ordinea animației: de la centrul amprentei spre exterior
 def centru(r): pts = [q for s in r for q in s['pts']]; return sum(math.dist(q, (cx, cy*1.05)) for q in pts) / len(pts)
 ridges = sorted(d['ridges'], key=centru)
-els = []; DUR = 0.9
+els = []; DUR = 0.45
 for i, r in enumerate(ridges):
-    tot = sum(L(s['pts']) for s in r) or 1; acc = 0; start = 0.15 + i * 0.07
+    tot = sum(L(s['pts']) for s in r) or 1; acc = 0; start = 0.08 + i * 0.035
     for s in r:
         l = L(s['pts']); st = ''
         if anim:
