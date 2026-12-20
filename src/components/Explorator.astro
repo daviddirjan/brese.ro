@@ -1,4 +1,5 @@
 ---
+import TabelFirme from './TabelFirme.astro';
 // Registrul navigabil: tab-uri Breșe / Firme, căutare (tasta /), filtre în liste derulante și sortare.
 // Funcționează și fără JavaScript: toate rândurile sunt în HTML, scriptul doar ascunde și reordonează.
 import RandBresa from './RandBresa.astro';
@@ -81,13 +82,7 @@ const multe = (id: string) => breseFirma(id).length > 1;
   </div>
 
   <div id="panou-firme" role="tabpanel" aria-labelledby="tab-firme" hidden={tab !== 'firme'}>
-    <ul class="grila-firme" id="exp-firme">
-      {firme.map((f) => { const n = breseFirma(f.id).length; const a = amenziFirma(f.id).length; return (
-        <li data-text={`${f.nume} ${f.nume_scurt}`.toLowerCase()} data-sector={f.sector} data-multe={String(n > 1)} data-brese={breseFirma(f.id).map((b) => b.id).join(' ')}>
-          <a href={urlFirma(f.id)}><span class="logo-cutie"><Logo firma={f} marime={28} /></span><span><strong>{f.nume_scurt}<Iconite etichete={eticheteFirma(f)} /></strong><small>{SECTOR[f.sector]} · {n === 1 ? '1 breșă' : `${n} breșe`}{a ? ` · ${a === 1 ? '1 amendă' : `${a} amenzi`}` : ''}</small></span></a>
-        </li>
-      ); })}
-    </ul>
+    <TabelFirme id="exp-firme" filtrabil />
     <p class="gol" id="exp-gol-firme" hidden>Nicio firmă nu se potrivește. <button type="button" class="link-buton" data-sterge>Șterge filtrele</button></p>
   </div>
 </section>

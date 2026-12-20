@@ -1,0 +1,28 @@
+---
+// Lista firmelor ca tabel: firmă, număr de breșe, ultimul anunț. Cu „filtrabil”, rândurile primesc datele pentru filtrele din Explorator.
+import Logo from './Logo.astro';
+import Iconite from './Iconite.astro';
+import { firme, breseFirma, urlFirma, dataRo, eticheteFirma } from '../lib/date';
+interface Props { id?: string; filtrabil?: boolean }
+const { id, filtrabil = false } = Astro.props;
+const randuri = firme.map((f) => {
+  const b = breseFirma(f.id);
+  const ultima = b.map((x) => x.data).sort().at(-1);
+  return { f, b, ultima };
+});
+---
+<div class="tabel-firme">
+  <div class="cap-tabel cap-firme" aria-hidden="true"><span>Firmă</span><span>Breșe</span><span>Ultimul anunț</span><span /></div>
+  <ul class="lista" id={id}>
+    {randuri.map(({ f, b, ultima }) => (
+      <li class="rand rand-firma-tabel" {...(filtrabil ? { 'data-text': `${f.nume} ${f.nume_scurt}`.toLowerCase(), 'data-sector': f.sector, 'data-multe': String(b.length > 1), 'data-brese': b.map((x) => x.id).join(' ') } : {})}>
+        <a href={urlFirma(f.id)}>
+          <span class="rand-firma"><span class="logo-cutie"><Logo firma={f} marime={28} /></span><strong>{f.nume_scurt}<Iconite etichete={eticheteFirma(f)} /></strong></span>
+          <span class="firma-brese"><span class="sr">Breșe: </span>{b.length}</span>
+          <span class="firma-data">{ultima ? <><span class="sr">Ultimul anunț: </span><time datetime={ultima}>{dataRo(ultima)}</time></> : '–'}</span>
+          <svg class="sageata-rand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

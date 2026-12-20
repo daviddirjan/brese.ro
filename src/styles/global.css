@@ -330,7 +330,7 @@ h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
 .ajutor { display: inline-flex; color: var(--text-3); }
 .ajutor svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .ajutor:hover { color: var(--text); }
-.explorator .grila-firme li[hidden] { display: none; }
+.explorator .tabel-firme li[hidden] { display: none; }
 @media (max-width: 760px) {
   .exp-bara { flex-direction: column; align-items: stretch; }
   .exp-actiuni { flex: 1 1 auto; padding-bottom: 1rem; }
@@ -423,3 +423,36 @@ h1 ~ .explorator { margin-top: 2.5rem; }
 .comparatie td b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .comparatie thead th { color: var(--text-2); }
 .comparatie .nota { margin-top: 1.5rem; }
+
+/* Tabelul firmelor: firmă, breșe, ultimul anunț */
+.tabel-firme { border-top: 1px solid var(--text); }
+.cap-firme, .rand-firma-tabel a { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 10rem 1.5rem; gap: 1.25rem; align-items: center; }
+.rand-firma-tabel a { padding: 1.05rem .5rem; }
+.rand-firma-tabel .rand-firma { grid-template-columns: 72px minmax(0, 1fr); gap: 1.25rem; }
+.rand-firma-tabel .logo-cutie { display: flex; align-items: center; height: 28px; }
+.rand-firma-tabel .logo { max-width: 72px !important; max-height: 28px; object-fit: contain; }
+.rand-firma-tabel strong { font-size: 1.05rem; }
+.firma-brese { font-variant-numeric: tabular-nums; }
+.firma-data { color: var(--text-2); font-size: .925rem; font-variant-numeric: tabular-nums; }
+.sageata-rand { width: 18px; height: 18px; fill: none; stroke: var(--text-3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; justify-self: end; }
+.rand-firma-tabel a:hover .sageata-rand { stroke: var(--text); }
+@media (max-width: 640px) {
+  .cap-firme { display: none; }
+  .rand-firma-tabel a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; }
+  .rand-firma-tabel .rand-firma { grid-column: 1 / -1; }
+  .firma-brese::after { content: ' breșe'; color: var(--text-2); }
+  .sageata-rand { display: none; }
+}
+
+/* Fișa breșei: înapoi, cererea de acces */
+.inapoi { display: inline-flex; align-items: center; gap: .45rem; margin-top: 2rem; color: var(--text-2); text-decoration: none; font-size: .95rem; }
+.inapoi:hover { color: var(--text); text-decoration: underline; text-underline-offset: .3em; }
+.inapoi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fisa-cap { margin-top: 1.5rem; }
+a.buton { display: inline-flex; align-items: center; gap: .55rem; height: 40px; padding: 0 1rem; border-radius: var(--raza); background: var(--text); color: var(--fundal); font-weight: 550; font-size: .925rem; text-decoration: none; }
+a.buton:hover { opacity: .88; }
+a.buton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.text-cerere { margin-top: 1rem; }
+.text-cerere summary { cursor: pointer; color: var(--text-2); font-size: .925rem; }
+.text-cerere pre { white-space: pre-wrap; font: .9rem/1.6 'Instrument Sans Variable', system-ui, sans-serif; background: var(--fundal-2); border: 1px solid var(--linie); border-radius: var(--raza); padding: 1rem 1.15rem; margin: .75rem 0 0; color: var(--text); }
+.cerere-acces .mic { margin-top: 1rem; }
