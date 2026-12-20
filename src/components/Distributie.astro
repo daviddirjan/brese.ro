@@ -3,20 +3,18 @@
 import { RISC, NIVELURI, type Bresa } from '../lib/date';
 interface Props { brese: Bresa[] }
 const { brese } = Astro.props;
-const total = brese.length || 1;
 const nr = Object.fromEntries(NIVELURI.map((r) => [r, brese.filter((b) => b.risc === r).length]));
 ---
 <div class="distributie">
-  <div class="bara-risc" role="img" aria-label={NIVELURI.map((r) => `${RISC[r].eticheta}: ${nr[r]}`).join(', ')}>
-    {NIVELURI.map((r) => nr[r] > 0 && <span class={`seg-${r}`} style={`flex:${nr[r]}`} />)}
+  <div class="bara-risc" role="img" aria-label={NIVELURI.map((r) => `Risc ${RISC[r].eticheta.toLowerCase()}: ${nr[r]}`).join(', ')}>
+    {NIVELURI.map((r) => nr[r] > 0 && <span class={`r-${r}`} style={`flex:${nr[r]}`} />)}
   </div>
-  <ul class="carduri-risc">
+  <ul class="niveluri">
     {NIVELURI.map((r) => (
-      <li><a class={`card-risc card-${r}`} href={`/brese/?risc=${r}`}>
+      <li><a class={`nivel-link r-${r}`} href={`/brese/?risc=${r}`} data-risc={r}>
         <b>{nr[r]}</b>
         <span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= RISC[r].ordine }} />)}</span>
-        <span>Risc {RISC[r].eticheta.toLowerCase()}</span>
-        <small>{Math.round((nr[r] / total) * 100)}% din breșe</small>
+        <span>{RISC[r].eticheta}</span>
       </a></li>
     ))}
   </ul>

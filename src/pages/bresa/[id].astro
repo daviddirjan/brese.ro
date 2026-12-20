@@ -2,7 +2,7 @@
 import Baza from '../../layouts/Baza.astro';
 import Logo from '../../components/Logo.astro';
 import Risc from '../../components/Risc.astro';
-import RandBresa from '../../components/RandBresa.astro';
+import ListaBrese from '../../components/ListaBrese.astro';
 import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, ETICHETA, RISC, motiveRisc, type Bresa } from '../../lib/date';
 import { SITE_URL, OPERATOR } from '../../config';
 export const getStaticPaths = () => brese.map((b) => ({ params: { id: b.id }, props: { b } }));
@@ -12,6 +12,8 @@ const furnizor = b.furnizor ? firma(b.furnizor) : undefined;
 const amenda = amendaBresa(b.id);
 const alte = breseFirma(f.id).filter((x) => x.id !== b.id);
 const etichete = [f.tip === 'institutie-publica' || f.tip === 'companie-de-stat' ? f.tip : null, ...f.etichete].filter(Boolean) as string[];
+// „CNP” rămâne cu majuscule, restul categoriilor se scriu cu literă mică în propoziție
+const inPropozitie = (d: string) => DATE_EXPUSE[d].replace(/^(\p{Lu})(?=\p{Ll})/u, (c) => c.toLowerCase());
 const cerere = `Către: ${f.nume}
 În atenția responsabilului cu protecția datelor (DPO)
 
@@ -31,76 +33,93 @@ Date de identificare (doar cele necesare pentru a mă identifica): [email / num�
 
 Data: [data]
 Semnătura: [semnătura]`;
-const titluPagina = `${f.nume_scurt}: ${b.titlu}`;
 const jsonld = {
-  '@context': 'https://schema.org', '@type': 'Article', headline: titluPagina.slice(0, 110), datePublished: b.data, dateModified: b.revizuit,
+  '@context': 'https://schema.org', '@type': 'Article', headline: `${f.nume_scurt}: ${b.titlu}`.slice(0, 110), datePublished: b.data, dateModified: b.revizuit,
   about: { '@type': 'Organization', name: f.nume }, publisher: { '@type': 'Organization', name: OPERATOR.nume, url: OPERATOR.url },
   mainEntityOfPage: new URL(`/bresa/${b.id}/`, SITE_URL).href, inLanguage: 'ro',
 };
 ---
 <Baza titlu={`Breșă ${f.nume_scurt}, ${dataRo(b.data)}`} descriere={`${f.nume_scurt}, ${dataRo(b.data)}: ${b.titlu}. Ce date au fost expuse și ce poți face.`} jsonld={jsonld}>
-  <div class="fisa-cap">
-    <Logo firma={f} marime={56} />
-    <div>
-      <a href={urlFirma(f.id)}>{f.nume}</a>
-      <div class="meta"><span>Anunțat pe <time datetime={b.data}>{dataRo(b.data)}</time></span><span>{SECTOR[f.sector]}</span></div>
+  <article class="fisa">
+    <div class="fisa-cap">
+      <Logo firma={f} marime={36} />
+      <div>
+        <a href={urlFirma(f.id)}>{f.nume}</a>
+        <div class="meta"><span>Anunțat pe <time datetime={b.data}>{dataRo(b.data)}</time></span><span>{SECTOR[f.sector]}</span></div>
+      </div>
     </div>
-  </div>
-  <h1>{b.titlu}</h1>
-  <div class={`banner-risc banner-${b.risc}`}>
-    <Risc risc={b.risc} mare />
-    <p>Riscul este {RISC[b.risc].eticheta.toLowerCase()} pentru că printre datele expuse se află: {motiveRisc(b).map((d) => DATE_EXPUSE[d].replace(/^(\p{Lu})(?=\p{Ll})/u, (c) => c.toLowerCase())).join(', ')}. {RISC[b.risc].explicatie}{b.amploare_neconfirmata && ' Numărul exact de persoane afectate nu a fost făcut public.'} <a href="/metodologie/#risc">Cum estimăm riscul</a></p>
-  </div>
-  {etichete.length > 0 && <ul class="etichete">{etichete.map((e) => <li>{ETICHETA[e]}</li>)}</ul>}
+    <h1>{b.titlu}</h1>
+    {etichete.length > 0 && <ul class="etichete">{etichete.map((e) => <li>{ETICHETA[e]}</li>)}</ul>}
 
-  <section class="sectiune">
-    <h2>Ce s-a întâmplat</h2>
-    <p>{b.ce_s_a_intamplat}</p>
-    {b.persoane && <p><strong>Persoane afectate:</strong> {b.persoane}.</p>}
-    {furnizor && <p><strong>Atac prin furnizor:</strong> <a href={urlFirma(furnizor.id)}>{furnizor.nume}</a>.</p>}
-    {b.ransomware && <p><strong>Ransomware:</strong> revendicat de grupul {b.ransomware.grup}{b.ransomware.confirmat ? '.' : ' (revendicare neconfirmată de firmă sau de autorități).'}</p>}
-    {b.incident && <p>Au trecut {zile(b.incident, b.data)} zile de la incident până la anunțul public{b.detectare ? ` și ${zile(b.detectare, b.data)} zile de la detectare` : ''}.</p>}
-  </section>
+    <div class={`banner-risc r-${b.risc}`}>
+      <Risc risc={b.risc} mare />
+      <p>Printre datele expuse se află: {motiveRisc(b).map(inPropozitie).join(', ')}. {RISC[b.risc].explicatie}{b.amploare_neconfirmata && ' Numărul exact de persoane afectate nu a fost făcut public.'} <a href="/metodologie/#risc">Cum estimăm riscul</a></p>
+    </div>
 
-  <section class="sectiune">
-    <h2>Ce date ar fi putut fi expuse</h2>
-    <ul class="etichete">{b.date_expuse.map((d) => <li>{DATE_EXPUSE[d]}</li>)}</ul>
-    <p>{b.ce_date}</p>
-  </section>
+    <section class="sectiune">
+      <h2>Ce s-a întâmplat</h2>
+      <div>
+        <p>{b.ce_s_a_intamplat}</p>
+        {b.persoane && <p><strong>Persoane afectate:</strong> {b.persoane}.</p>}
+        {furnizor && <p><strong>Atac prin furnizor:</strong> <a href={urlFirma(furnizor.id)}>{furnizor.nume}</a>.</p>}
+        {b.ransomware && <p><strong>Ransomware:</strong> revendicat de grupul {b.ransomware.grup}{b.ransomware.confirmat ? '.' : ' (revendicare neconfirmată de firmă sau de autorități).'}</p>}
+        {b.incident && <p>Au trecut {zile(b.incident, b.data)} zile de la incident până la anunțul public{b.detectare ? ` și ${zile(b.detectare, b.data)} zile de la detectare` : ''}.</p>}
+      </div>
+    </section>
 
-  <section class="sectiune">
-    <h2>Ce a făcut firma</h2>
-    <p>{b.ce_a_facut_firma}</p>
-    {amenda && <p><strong>Amendă ANSPDCP:</strong> {lei(amenda.suma_lei)} lei{amenda.suma_eur ? ` (echivalentul a ${lei(amenda.suma_eur)} euro)` : ''}, pentru încălcarea {amenda.articole} din GDPR. Amenzile pot fi contestate în instanță. <a href="/amenzi/">Toate amenzile</a></p>}
-  </section>
+    <section class="sectiune">
+      <h2>Ce date ar fi putut fi expuse</h2>
+      <div>
+        <ul class="etichete">{b.date_expuse.map((d) => <li>{DATE_EXPUSE[d]}</li>)}</ul>
+        <p>{b.ce_date}</p>
+      </div>
+    </section>
 
-  <section class="sectiune">
-    <h2>Ce poți face</h2>
-    <ul>
-      {b.date_expuse.includes('parola') && <li>Schimbă parola contului și oriunde ai folosit aceeași parolă. Activează autentificarea în doi pași.</li>}
-      {(b.date_expuse.includes('financiar') || b.date_expuse.includes('card')) && <li>Verifică extrasele de cont și fii atent la apelurile sau mesajele care pretind că vin de la bancă.</li>}
-      {(b.date_expuse.includes('cnp') || b.date_expuse.includes('act-identitate')) && <li>Cu CNP-ul și datele din buletin se pot încerca fraude de identitate. Verifică periodic, la Biroul de Credit, dacă au apărut credite pe numele tău.</li>}
-      <li>Fii atent la emailurile, SMS-urile și apelurile care pomenesc incidentul: atacatorii profită de astfel de știri pentru phishing.</li>
-      <li>Poți raporta o tentativă de fraudă la DNSC, la numărul 1911. <a href="/ghiduri/">Mai multe sfaturi</a></li>
-    </ul>
-    <h3>Întreabă firma ce date are despre tine</h3>
-    <p>Ai dreptul să afli ce date personale are firma despre tine (art. 15 GDPR). Copiază cererea, completează câmpurile dintre paranteze și trimite-o firmei.{!f.email_dpo && ' Adresa responsabilului cu protecția datelor se află de obicei în politica de confidențialitate de pe site-ul firmei.'}</p>
-    <textarea id="cerere" readonly aria-label="Cerere de acces conform art. 15 GDPR">{cerere}</textarea>
-    <p>
-      <button type="button" id="copiaza">Copiază cererea</button>
-      {f.email_dpo && <a href={`mailto:${f.email_dpo}?subject=${encodeURIComponent('Cerere de acces la date personale (art. 15 GDPR)')}&body=${encodeURIComponent(cerere)}`}>Deschide în email</a>}
-    </p>
-  </section>
+    <section class="sectiune">
+      <h2>Ce a făcut firma</h2>
+      <div>
+        <p>{b.ce_a_facut_firma}</p>
+        {amenda && <p><strong>Amendă ANSPDCP:</strong> {lei(amenda.suma_lei)} lei{amenda.suma_eur ? ` (echivalentul a ${lei(amenda.suma_eur)} euro)` : ''}, pentru încălcarea {amenda.articole} din GDPR. Amenzile pot fi contestate în instanță. <a href="/amenzi/">Toate amenzile</a></p>}
+      </div>
+    </section>
 
-  <section class="sectiune">
-    <h2>Surse</h2>
-    <ul>{b.surse.map((s) => <li>{s.url ? <a href={s.url} rel="noopener" target="_blank">{s.publicatie}: {s.titlu}</a> : <span>{s.publicatie}: {s.titlu}</span>} ({dataRo(s.data)}){s.arhiva && <> · <a href={s.arhiva} rel="noopener">copie arhivată</a></>}</li>)}</ul>
-    <p class="meta">Ultima revizie a fișei: {dataRo(b.revizuit)}. Ai o corectură? <a href="/semnaleaza/">Scrie-ne</a></p>
-  </section>
+    <section class="sectiune">
+      <h2>Ce poți face</h2>
+      <div>
+        <ul>
+          {b.date_expuse.includes('parola') && <li>Schimbă parola contului și oriunde ai folosit aceeași parolă. Activează autentificarea în doi pași.</li>}
+          {(b.date_expuse.includes('financiar') || b.date_expuse.includes('card')) && <li>Verifică extrasele de cont și fii atent la apelurile sau mesajele care pretind că vin de la bancă.</li>}
+          {(b.date_expuse.includes('cnp') || b.date_expuse.includes('act-identitate')) && <li>Cu CNP-ul și datele din buletin se pot încerca fraude de identitate. Verifică periodic, la Biroul de Credit, dacă au apărut credite pe numele tău.</li>}
+          <li>Fii atent la emailurile, SMS-urile și apelurile care pomenesc incidentul: atacatorii profită de astfel de știri pentru phishing.</li>
+          <li>Poți raporta o tentativă de fraudă la DNSC, la numărul 1911. <a href="/ghiduri/">Mai multe sfaturi</a></li>
+        </ul>
+        <h3>Întreabă firma ce date are despre tine</h3>
+        <p>Ai dreptul să afli ce date personale are firma despre tine (art. 15 GDPR). Copiază cererea, completează câmpurile dintre paranteze și trimite-o firmei.{!f.email_dpo && ' Adresa responsabilului cu protecția datelor se află de obicei în politica de confidențialitate de pe site-ul firmei.'}</p>
+        <textarea id="cerere" readonly aria-label="Cerere de acces conform art. 15 GDPR">{cerere}</textarea>
+        <div class="actiuni">
+          <button type="button" id="copiaza">Copiază cererea</button>
+          {f.email_dpo && <a href={`mailto:${f.email_dpo}?subject=${encodeURIComponent('Cerere de acces la date personale (art. 15 GDPR)')}&body=${encodeURIComponent(cerere)}`}>Deschide în email</a>}
+        </div>
+      </div>
+    </section>
+
+    <section class="sectiune">
+      <h2>Surse</h2>
+      <div>
+        <ul class="surse">{b.surse.map((s) => (
+          <li>
+            {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.publicatie}: {s.titlu}</a> : <span>{s.publicatie}: {s.titlu}</span>}
+            <small>{dataRo(s.data)}{s.arhiva && <> · <a href={s.arhiva} rel="noopener">copie arhivată</a></>}</small>
+          </li>
+        ))}</ul>
+        <p class="mic">Ultima revizie a fișei: {dataRo(b.revizuit)}. Ai o corectură? <a href="/semnaleaza/">Scrie-ne</a></p>
+      </div>
+    </section>
+  </article>
 
   {alte.length > 0 && <>
     <h2>Alte breșe la {f.nume_scurt}</h2>
-    <ul class="lista">{alte.map((x) => <RandBresa bresa={x} />)}</ul>
+    <ListaBrese brese={alte} />
   </>}
   <script>
     document.getElementById('copiaza')?.addEventListener('click', async (e) => {

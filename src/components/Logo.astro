@@ -1,12 +1,9 @@
 ---
 import type { Firma } from '../lib/date';
 interface Props { firma: Firma; marime?: number }
-const { firma, marime = 40 } = Astro.props;
-// Cutie dreptunghiulară, aceeași pentru sigle și inițiale, ca rândurile să rămână aliniate
-const latime = Math.round(marime * 1.5);
+const { firma, marime = 24 } = Astro.props;
 const initiale = firma.nume_scurt.split(/\s+/).filter((c) => /\p{L}/u.test(c[0])).slice(0, 2).map((c) => c[0]).join('').toUpperCase();
-let h = 0; for (const c of firma.id) h = (h * 31 + c.charCodeAt(0)) % 360;
 ---
 {firma.logo
-  ? <span class="logo" style={`width:${latime}px;height:${marime}px`}><img src={`/logos/${firma.logo}`} alt={`Sigla ${firma.nume_scurt}`} loading="lazy" /></span>
-  : <span class="logo initiale" aria-hidden="true" style={`--h:${h};width:${latime}px;height:${marime}px;font-size:${marime * 0.38}px`}>{initiale}</span>}
+  ? <img class="logo" src={`/logos/${firma.logo}`} alt="" style={`height:${marime}px;max-width:${marime * 3}px`} loading="lazy" />
+  : <span class="logo initiale" aria-hidden="true" style={`width:${marime}px;height:${marime}px;font-size:${Math.round(marime * 0.4)}px`}>{initiale}</span>}

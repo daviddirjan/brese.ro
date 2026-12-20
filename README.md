@@ -1,8 +1,8 @@
-# Breșe de date România
+# brese.ro
 
 Registru public, cu surse, al breșelor de securitate și al expunerilor de date personale din România.
 
-Site: https://vulnerabilitati.axiontic.ro
+Site: https://vulnerabilitati.axiontic.ro (viitorul domeniu: brese.ro)
 
 Fiecare fișă spune ce s-a întâmplat, ce date ar fi putut fi expuse, ce a făcut firma și ce poate face o persoană afectată, cu sursa la vedere. Registrul este parțial și actualizat manual. Nimic nu se publică automat.
 
@@ -43,3 +43,7 @@ Vezi [CONTRIBUTING.md](CONTRIBUTING.md). Pe scurt: o breșă nouă intră doar c
 - Denumirile și siglele firmelor aparțin proprietarilor lor.
 
 Operat de [Axiontic SRL](https://axiontic.ro).
+
+## Logo
+
+Amprenta în culorile steagului (`public/logo.svg`, `public/favicon.svg`) e generată de `scripts/genereaza-logo.py`. Rulează `python3 scripts/genereaza-logo.py 3 public/logo.svg` și `FAV=1 python3 scripts/genereaza-logo.py 5 public/favicon.svg`.

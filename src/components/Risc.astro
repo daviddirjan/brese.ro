@@ -4,7 +4,7 @@ interface Props { risc: Risc; mare?: boolean }
 const { risc, mare = false } = Astro.props;
 const { eticheta, ordine } = RISC[risc];
 ---
-<a class:list={['risc', `risc-${risc}`, { 'risc-mare': mare }]} href="/metodologie/#risc" title={`Risc ${eticheta.toLowerCase()} (${ordine} din 4). Estimare editorială, vezi criteriile.`}>
+<span class:list={['risc', `r-${risc}`, { 'risc-mare': mare }]} title={`Risc ${eticheta.toLowerCase()}: nivelul ${ordine} din 4`}>
   <span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= ordine }} />)}</span>
-  <span>{mare ? `Risc ${eticheta.toLowerCase()}` : eticheta}</span>
-</a>
+  {mare ? `Risc ${eticheta.toLowerCase()}` : eticheta}
+</span>

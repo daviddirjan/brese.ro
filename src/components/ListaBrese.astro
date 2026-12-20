@@ -1,0 +1,10 @@
+---
+import RandBresa from './RandBresa.astro';
+import type { Bresa } from '../lib/date';
+interface Props { brese: Bresa[]; id?: string }
+const { brese, id } = Astro.props;
+---
+<div class="tabel-brese">
+  <div class="cap-tabel" aria-hidden="true"><span>Data</span><span>Firmă</span><span>Date expuse</span><span>Risc</span></div>
+  <ul class="lista" id={id}>{brese.map((b) => <RandBresa bresa={b} />)}</ul>
+</div>
