@@ -230,9 +230,10 @@ td small { color: var(--text-3); }
 .nota { border-left: 3px solid var(--linie-tare); padding: .25rem 0 .25rem 1rem; color: var(--text-2); max-width: 46rem; }
 .termene { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--text); }
 .termene li { border-bottom: 1px solid var(--linie); }
-.termene a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: .9rem .25rem; color: inherit; text-decoration: none; }
+.termene a { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 1.75rem; align-items: center; padding: .9rem .25rem; color: inherit; text-decoration: none; }
 .termene a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .termene-text { display: grid; gap: .15rem; }
+.termene a > .logo { max-width: 100% !important; height: auto !important; max-height: 32px; object-fit: contain; justify-self: start; }
 .termene-text > span { color: var(--text-2); font-size: .92rem; }
 .termene-text small { color: var(--text-3); font-size: .82rem; }
 .termene-zile { font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
