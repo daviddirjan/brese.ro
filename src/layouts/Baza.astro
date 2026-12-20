@@ -70,5 +70,22 @@ const nav = [['/brese/', 'Breșe'], ['/firme/', 'Firme'], ['/amenzi/', 'Amenzi']
       <p class="subsol-legal">Cod sub licența MIT, date sub licența CC BY 4.0. Denumirile și siglele firmelor aparțin proprietarilor lor și sunt folosite doar pentru identificare. Date despre revendicări ransomware: <a href="https://www.ransomware.live">ransomware.live</a>.</p>
     </div>
   </footer>
+  <div class="bula" id="bula" role="tooltip" hidden></div>
+  <script>
+    // Explicații mari la trecerea mouse-ului sau la focus pe elementele cu data-bula (iconițe, ajutor)
+    const bula = document.getElementById('bula')!;
+    let tinta: HTMLElement | null = null;
+    const arata = (el: HTMLElement) => {
+      tinta = el; bula.textContent = el.dataset.bula!; bula.hidden = false;
+      const r = el.getBoundingClientRect(); const w = bula.offsetWidth; const lat = document.documentElement.clientWidth;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), lat - w - 8);
+      const jos = r.bottom + 10 + bula.offsetHeight < window.innerHeight;
+      bula.style.left = `${x + scrollX}px`; bula.style.top = `${(jos ? r.bottom + 10 : r.top - bula.offsetHeight - 10) + scrollY}px`;
+    };
+    const ascunde = () => { tinta = null; bula.hidden = true; };
+    document.addEventListener('pointerover', (e) => { const el = (e.target as HTMLElement).closest<HTMLElement>('[data-bula]'); if (el && el !== tinta) arata(el); else if (!el && tinta) ascunde(); });
+    document.addEventListener('focusin', (e) => { const el = (e.target as HTMLElement).closest<HTMLElement>('[data-bula]'); el ? arata(el) : ascunde(); });
+    addEventListener('scroll', ascunde, { passive: true });
+  </script>
 </body>
 </html>

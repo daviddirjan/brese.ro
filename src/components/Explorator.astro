@@ -1,27 +1,26 @@
 ---
-// Registrul navigabil: tab-uri Breșe / Firme, căutare (tasta /), panou de filtre cu butoane și sortare.
+// Registrul navigabil: tab-uri Breșe / Firme, căutare (tasta /), filtre în liste derulante și sortare.
 // Funcționează și fără JavaScript: toate rândurile sunt în HTML, scriptul doar ascunde și reordonează.
 import RandBresa from './RandBresa.astro';
 import Logo from './Logo.astro';
 import Iconite from './Iconite.astro';
-import { brese, firme, breseFirma, amenziFirma, urlFirma, eticheteFirma, RISC, NIVELURI, SECTOR, CAUZA, DATE_EXPUSE } from '../lib/date';
+import { brese, firme, breseFirma, amenziFirma, urlFirma, eticheteFirma, RISC, NIVELURI, SECTOR } from '../lib/date';
 interface Props { tab?: 'brese' | 'firme' }
 const { tab = 'brese' } = Astro.props;
 
-const numara = (chei: string[]) => chei.reduce<Record<string, number>>((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {});
-const ani = Object.entries(numara(brese.map((b) => b.data.slice(0, 4)))).sort((a, b) => b[0].localeCompare(a[0]));
-const cauze = Object.entries(numara(brese.map((b) => b.cauza))).sort((a, b) => b[1] - a[1]);
-const sectoare = Object.entries(numara(brese.map((b) => firme.find((f) => f.id === b.firma)!.sector))).sort((a, b) => b[1] - a[1]);
-const DATE_FILTRU = ['cnp', 'act-identitate', 'sanatate', 'financiar', 'card', 'parola', 'contact', 'angajare'];
-const date = DATE_FILTRU.map((d) => [d, brese.filter((b) => b.date_expuse.includes(d)).length] as const);
-const nivRisc = NIVELURI.map((r) => [r, brese.filter((b) => b.risc === r).length] as const);
-const grupuri = [
-  { cheie: 'risc', titlu: 'Risc', optiuni: nivRisc.map(([k, n]) => ({ k, eticheta: RISC[k].eticheta, n, risc: k })) },
-  { cheie: 'date', titlu: 'Date expuse', optiuni: date.map(([k, n]) => ({ k, eticheta: DATE_EXPUSE[k], n })) },
-  { cheie: 'cauza', titlu: 'Cauză', optiuni: cauze.map(([k, n]) => ({ k, eticheta: CAUZA[k], n })) },
-  { cheie: 'sector', titlu: 'Sector', optiuni: sectoare.map(([k, n]) => ({ k, eticheta: SECTOR[k], n })) },
-  { cheie: 'an', titlu: 'An', optiuni: ani.map(([k, n]) => ({ k, eticheta: k, n })) },
-];
+const ani = [...new Set(brese.map((b) => b.data.slice(0, 4)))].sort().reverse();
+const sectoare = [...new Set(brese.map((b) => firme.find((f) => f.id === b.firma)!.sector))].sort((a, b) => SECTOR[a].localeCompare(SECTOR[b], 'ro'));
+const ICON = {
+  an: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  risc: '<path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="M12 8.5v4.5M12 16h.01"/>',
+  sector: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 12.5h17"/>',
+};
+const selectoare = [
+  { cheie: 'an', toate: 'Toți anii', optiuni: ani.map((a) => ({ k: a, eticheta: a })) },
+  { cheie: 'risc', toate: 'Toate riscurile', optiuni: NIVELURI.map((r) => ({ k: r, eticheta: `Risc ${RISC[r].eticheta.toLowerCase()}`, ordine: RISC[r].ordine })) },
+  { cheie: 'sector', toate: 'Toate sectoarele', optiuni: sectoare.map((s) => ({ k: s, eticheta: SECTOR[s] })) },
+] as const;
+const multe = (id: string) => breseFirma(id).length > 1;
 ---
 <section class="explorator" data-tab={tab} aria-label="Registrul breșelor">
   <div class="exp-bara">
@@ -43,27 +42,29 @@ const grupuri = [
     </div>
   </div>
 
-  <div class="panou-filtre" id="exp-filtre" hidden>
-    {grupuri.map((g) => (
-      <fieldset class="grup-filtre">
-        <legend>{g.titlu}</legend>
-        <div class="cipuri">
-          {g.optiuni.map((o) => (
-            <button type="button" class="cip" data-filtru={g.cheie} data-valoare={o.k} data-eticheta={o.eticheta} aria-pressed="false">
-              {'risc' in o && <span class={`nivel r-${o.risc}`} aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= RISC[o.risc as keyof typeof RISC].ordine }} />)}</span>}
-              {o.eticheta}<span class="cip-n">{o.n}</span>
+  <div class="rand-filtre" id="exp-filtre" hidden>
+    {selectoare.map((s) => (
+      <div class="selector" data-filtru={s.cheie}>
+        <button type="button" class="selector-buton" aria-haspopup="listbox" aria-expanded="false" aria-label={`Filtrează după ${s.cheie === 'an' ? 'an' : s.cheie}`}>
+          <svg class="selector-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[s.cheie]} />
+          <span class="selector-text">{s.toate}</span>
+          <svg class="selector-sageata" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+        </button>
+        <div class="selector-lista" role="listbox" hidden>
+          <button type="button" role="option" data-valoare="" aria-selected="true">{s.toate}</button>
+          {s.optiuni.map((o) => (
+            <button type="button" role="option" data-valoare={o.k} aria-selected="false">
+              {'ordine' in o && <span class={`nivel r-${o.k}`} aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= o.ordine }} />)}</span>}
+              {o.eticheta}
             </button>
           ))}
         </div>
-      </fieldset>
+      </div>
     ))}
-    <div class="filtre-subsol">
-      <button type="button" class="link-buton" id="exp-sterge">Șterge filtrele</button>
-      <button type="button" class="buton-inchide" id="exp-inchide">Gata</button>
-    </div>
+    <label class="bifa"><input type="checkbox" id="exp-multe" /><span>Cu mai mult de o breșă</span></label>
+    <button type="button" class="link-buton sterge-filtre" id="exp-sterge">Șterge filtrele</button>
   </div>
 
-  <div class="filtre-active" id="exp-active" hidden></div>
   <p class="contor" id="exp-contor" aria-live="polite"></p>
 
   <div id="panou-brese" role="tabpanel" aria-labelledby="tab-brese" hidden={tab !== 'brese'}>
@@ -72,9 +73,9 @@ const grupuri = [
         <button type="button" class="sorteaza" data-ord="data" aria-pressed="true">Data <span class="sageata" aria-hidden="true">↓</span></button>
         <span>Firmă</span>
         <span>Date afectate</span>
-        <span class="cap-risc"><button type="button" class="sorteaza" data-ord="risc" aria-pressed="false">Risc <span class="sageata" aria-hidden="true">↓</span></button><a href="/metodologie/#risc" class="ajutor" title="Cum estimăm riscul"><span class="sr">Cum estimăm riscul</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" /><path d="M12 17h.01" /></svg></a></span>
+        <span class="cap-risc"><button type="button" class="sorteaza" data-ord="risc" aria-pressed="false">Risc <span class="sageata" aria-hidden="true">↓</span></button><a href="/metodologie/#risc" class="ajutor" data-bula="Cum estimăm riscul"><span class="sr">Cum estimăm riscul</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" /><path d="M12 17h.01" /></svg></a></span>
       </div>
-      <ul class="lista" id="exp-lista">{brese.map((b) => <RandBresa bresa={b} />)}</ul>
+      <ul class="lista" id="exp-lista">{brese.map((b) => <RandBresa bresa={b} multe={multe(b.firma)} />)}</ul>
     </div>
     <p class="gol" id="exp-gol-brese" hidden>Nicio breșă nu se potrivește. <button type="button" class="link-buton" data-sterge>Șterge filtrele</button></p>
   </div>
@@ -82,7 +83,7 @@ const grupuri = [
   <div id="panou-firme" role="tabpanel" aria-labelledby="tab-firme" hidden={tab !== 'firme'}>
     <ul class="grila-firme" id="exp-firme">
       {firme.map((f) => { const n = breseFirma(f.id).length; const a = amenziFirma(f.id).length; return (
-        <li data-text={`${f.nume} ${f.nume_scurt}`.toLowerCase()} data-sector={f.sector} data-brese={breseFirma(f.id).map((b) => b.id).join(' ')}>
+        <li data-text={`${f.nume} ${f.nume_scurt}`.toLowerCase()} data-sector={f.sector} data-multe={String(n > 1)} data-brese={breseFirma(f.id).map((b) => b.id).join(' ')}>
           <a href={urlFirma(f.id)}><span class="logo-cutie"><Logo firma={f} marime={28} /></span><span><strong>{f.nume_scurt}<Iconite etichete={eticheteFirma(f)} /></strong><small>{SECTOR[f.sector]} · {n === 1 ? '1 breșă' : `${n} breșe`}{a ? ` · ${a === 1 ? '1 amendă' : `${a} amenzi`}` : ''}</small></span></a>
         </li>
       ); })}
@@ -95,96 +96,111 @@ const grupuri = [
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const radacina = document.querySelector<HTMLElement>('.explorator')!;
   const q = $<HTMLInputElement>('exp-q');
-  const panou = $('exp-filtre');
+  const randFiltre = $('exp-filtre');
   const butonFiltre = $('exp-buton-filtre');
+  const bifa = $<HTMLInputElement>('exp-multe');
   const lista = $('exp-lista');
   const randuri = [...lista.querySelectorAll<HTMLLIElement>('.rand')];
   const firmeLi = [...$('exp-firme').querySelectorAll<HTMLLIElement>('li')];
-  const cipuri = [...radacina.querySelectorAll<HTMLButtonElement>('.cip')];
-  const GRUPURI = ['risc', 'date', 'cauza', 'sector', 'an'];
-  const ETICHETE: Record<string, string> = Object.fromEntries(cipuri.map((c) => [`${c.dataset.filtru}:${c.dataset.valoare}`, c.dataset.eticheta!]));
+  const selectoare = [...radacina.querySelectorAll<HTMLElement>('.selector')];
+  const CHEI = ['an', 'risc', 'sector'] as const;
+  type Cheie = (typeof CHEI)[number];
 
-  const stare = { tab: radacina.dataset.tab || 'brese', ord: 'data', filtre: Object.fromEntries(GRUPURI.map((g) => [g, new Set<string>()])) as Record<string, Set<string>> };
+  const stare = { tab: radacina.dataset.tab || 'brese', ord: 'data', multe: false, f: { an: '', risc: '', sector: '' } as Record<Cheie, string> };
 
-  // Starea inițială din adresă: ?q=…&risc=ridicat,mediu&tab=firme&ord=risc
+  // Starea inițială din adresă: ?q=…&an=2025&risc=ridicat&sector=bancar&multe=1&tab=firme&ord=risc
   const p = new URLSearchParams(location.search);
   q.value = p.get('q') ?? '';
-  if (p.get('tab') === 'firme' || p.get('tab') === 'brese') stare.tab = p.get('tab')!;
+  if (p.get('tab') === 'firme') stare.tab = 'firme';
   if (p.get('ord') === 'risc') stare.ord = 'risc';
-  for (const g of GRUPURI) for (const v of (p.get(g) ?? '').split(',').filter(Boolean)) stare.filtre[g].add(v);
+  stare.multe = p.get('multe') === '1';
+  for (const k of CHEI) if (radacina.querySelector(`.selector[data-filtru="${k}"] [data-valoare="${CSS.escape(p.get(k) ?? '')}"]`)) stare.f[k] = p.get(k) ?? '';
 
-  const potriveste = (r: HTMLElement, text: string) => {
-    if (text && !r.dataset.text!.includes(text)) return false;
-    const f = stare.filtre;
-    if (f.risc.size && !f.risc.has(r.dataset.risc!)) return false;
-    if (f.cauza.size && !f.cauza.has(r.dataset.cauza!)) return false;
-    if (f.sector.size && !f.sector.has(r.dataset.sector!)) return false;
-    if (f.an.size && !f.an.has(r.dataset.an!)) return false;
-    if (f.date.size && ![...f.date].some((d) => r.dataset.date!.split(' ').includes(d))) return false;
-    return true;
-  };
+  const potriveste = (r: HTMLElement, text: string) =>
+    (!text || r.dataset.text!.includes(text)) && (!stare.f.an || r.dataset.an === stare.f.an) &&
+    (!stare.f.risc || r.dataset.risc === stare.f.risc) && (!stare.f.sector || r.dataset.sector === stare.f.sector) &&
+    (!stare.multe || r.dataset.multe === 'true');
 
   function aplica() {
     const text = q.value.trim().toLowerCase();
-    const totalFiltre = GRUPURI.reduce((n, g) => n + stare.filtre[g].size, 0);
-    const filtreBrese = GRUPURI.some((g) => g !== 'sector' && stare.filtre[g].size);
+    const active = CHEI.filter((k) => stare.f[k]).length + (stare.multe ? 1 : 0);
 
-    // breșe
-    const vizibile = new Set<string>();
-    for (const r of randuri) { const ok = potriveste(r, text); r.hidden = !ok; if (ok) vizibile.add(r.dataset.id!); }
-    // breșele care trec de filtre, fără căutare: pentru tabul Firme
-    const pentruFirme = new Set(randuri.filter((r) => potriveste(r, '')).map((r) => r.dataset.id!));
-    // firme: căutare după nume, sector și, dacă există filtre de breșe, măcar o breșă potrivită
+    let nb = 0;
+    for (const r of randuri) { const ok = potriveste(r, text); r.hidden = !ok; if (ok) nb++; }
+    const fara = new Set(randuri.filter((r) => potriveste(r, '')).map((r) => r.dataset.id!));
+    const filtruBrese = !!(stare.f.an || stare.f.risc);
     let nf = 0;
     for (const li of firmeLi) {
-      const ok = (!text || li.dataset.text!.includes(text)) && (!stare.filtre.sector.size || stare.filtre.sector.has(li.dataset.sector!)) &&
-        (!filtreBrese || li.dataset.brese!.split(' ').some((id) => pentruFirme.has(id)));
+      const ok = (!text || li.dataset.text!.includes(text)) && (!stare.f.sector || li.dataset.sector === stare.f.sector) &&
+        (!stare.multe || li.dataset.multe === 'true') && (!filtruBrese || li.dataset.brese!.split(' ').some((id) => fara.has(id)));
       li.hidden = !ok; if (ok) nf++;
     }
-    // ordine
     const cheie = (r: HTMLElement) => (stare.ord === 'risc' ? r.dataset.ord + r.dataset.data! : r.dataset.data!);
     randuri.sort((a, b) => cheie(b).localeCompare(cheie(a))).forEach((r) => lista.append(r));
     for (const b of radacina.querySelectorAll<HTMLButtonElement>('.sorteaza')) b.setAttribute('aria-pressed', String(b.dataset.ord === stare.ord));
 
-    // interfață
-    for (const c of cipuri) c.setAttribute('aria-pressed', String(stare.filtre[c.dataset.filtru!].has(c.dataset.valoare!)));
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('.nivel-link')) a.classList.toggle('activ', stare.filtre.risc.has(a.dataset.risc!));
-    const nr = $('exp-nr-filtre'); nr.hidden = !totalFiltre; nr.textContent = String(totalFiltre);
-    const active = $('exp-active'); active.replaceChildren();
-    for (const g of GRUPURI) for (const v of stare.filtre[g]) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'cip cip-activ';
-      b.textContent = ETICHETE[`${g}:${v}`] || v; b.setAttribute('aria-label', `Scoate filtrul ${b.textContent}`);
-      b.addEventListener('click', () => { stare.filtre[g].delete(v); aplica(); }); active.append(b);
+    for (const s of selectoare) {
+      const k = s.dataset.filtru as Cheie;
+      let eticheta = '';
+      for (const o of s.querySelectorAll<HTMLButtonElement>('[role="option"]')) {
+        const sel = o.dataset.valoare === stare.f[k]; o.setAttribute('aria-selected', String(sel)); if (sel) eticheta = o.textContent!.trim();
+      }
+      s.querySelector('.selector-text')!.textContent = eticheta;
+      s.classList.toggle('ales', !!stare.f[k]);
     }
-    active.hidden = !totalFiltre;
-    const nb = vizibile.size;
+    bifa.checked = stare.multe;
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.nivel-link')) a.classList.toggle('activ', a.dataset.risc === stare.f.risc);
+    const nr = $('exp-nr-filtre'); nr.hidden = !active; nr.textContent = String(active);
+    $('exp-sterge').hidden = !active;
     $('exp-contor').textContent = stare.tab === 'brese' ? (nb === 1 ? '1 breșă' : `${nb} breșe`) : (nf === 1 ? '1 firmă' : `${nf} firme`);
     $('exp-gol-brese').hidden = nb > 0; $('exp-gol-firme').hidden = nf > 0;
     for (const t of radacina.querySelectorAll<HTMLButtonElement>('[role="tab"]')) {
       const sel = t.dataset.tab === stare.tab; t.setAttribute('aria-selected', String(sel)); t.tabIndex = sel ? 0 : -1;
       $(t.getAttribute('aria-controls')!).hidden = !sel;
     }
-    // adresa
     const u = new URLSearchParams(location.search);
-    for (const k of ['q', 'tab', 'ord', ...GRUPURI]) u.delete(k);
+    for (const k of ['q', 'tab', 'ord', 'multe', ...CHEI]) u.delete(k);
     if (text) u.set('q', q.value.trim());
     if (stare.tab !== (radacina.dataset.tab || 'brese')) u.set('tab', stare.tab);
     if (stare.ord !== 'data') u.set('ord', stare.ord);
-    for (const g of GRUPURI) if (stare.filtre[g].size) u.set(g, [...stare.filtre[g]].join(','));
+    for (const k of CHEI) if (stare.f[k]) u.set(k, stare.f[k]);
+    if (stare.multe) u.set('multe', '1');
     history.replaceState(null, '', (u.size ? `?${u}` : location.pathname) + location.hash);
   }
 
-  const sterge = () => { for (const g of GRUPURI) stare.filtre[g].clear(); q.value = ''; aplica(); };
-  const comuta = (deschis: boolean) => { panou.hidden = !deschis; butonFiltre.setAttribute('aria-expanded', String(deschis)); };
+  // Liste derulante: clic deschide, săgeți sus/jos, Enter alege, Escape închide
+  const inchideToate = (exceptie?: HTMLElement) => {
+    for (const s of selectoare) if (s !== exceptie) { s.querySelector('.selector-lista')!.setAttribute('hidden', ''); s.querySelector('.selector-buton')!.setAttribute('aria-expanded', 'false'); }
+  };
+  for (const s of selectoare) {
+    const buton = s.querySelector<HTMLButtonElement>('.selector-buton')!;
+    const lst = s.querySelector<HTMLElement>('.selector-lista')!;
+    const optiuni = [...lst.querySelectorAll<HTMLButtonElement>('[role="option"]')];
+    const deschide = () => { inchideToate(s); lst.removeAttribute('hidden'); buton.setAttribute('aria-expanded', 'true'); (optiuni.find((o) => o.getAttribute('aria-selected') === 'true') ?? optiuni[0]).focus(); };
+    const inchide = () => { lst.setAttribute('hidden', ''); buton.setAttribute('aria-expanded', 'false'); };
+    buton.addEventListener('click', () => (lst.hasAttribute('hidden') ? deschide() : inchide()));
+    buton.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); deschide(); } });
+    for (const o of optiuni) {
+      o.addEventListener('click', () => { stare.f[s.dataset.filtru as Cheie] = o.dataset.valoare!; inchide(); buton.focus(); aplica(); });
+      o.addEventListener('keydown', (e) => {
+        const i = optiuni.indexOf(o);
+        if (e.key === 'ArrowDown') { e.preventDefault(); optiuni[Math.min(i + 1, optiuni.length - 1)].focus(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); optiuni[Math.max(i - 1, 0)].focus(); }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); inchide(); buton.focus(); }
+        if (e.key === 'Tab') inchide();
+      });
+    }
+  }
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.selector')) inchideToate(); });
+
+  const sterge = () => { stare.f = { an: '', risc: '', sector: '' }; stare.multe = false; q.value = ''; aplica(); };
+  const comuta = (deschis: boolean) => { randFiltre.hidden = !deschis; butonFiltre.setAttribute('aria-expanded', String(deschis)); if (!deschis) inchideToate(); };
 
   q.addEventListener('input', aplica);
-  butonFiltre.addEventListener('click', () => comuta(panou.hasAttribute('hidden')));
-  $('exp-inchide').addEventListener('click', () => { comuta(false); butonFiltre.focus(); });
+  bifa.addEventListener('change', () => { stare.multe = bifa.checked; aplica(); });
+  butonFiltre.addEventListener('click', () => comuta(randFiltre.hasAttribute('hidden')));
   $('exp-sterge').addEventListener('click', sterge);
   for (const b of radacina.querySelectorAll<HTMLButtonElement>('[data-sterge]')) b.addEventListener('click', sterge);
-  for (const c of cipuri) c.addEventListener('click', () => {
-    const s = stare.filtre[c.dataset.filtru!]; const v = c.dataset.valoare!; s.has(v) ? s.delete(v) : s.add(v); aplica();
-  });
   for (const b of radacina.querySelectorAll<HTMLButtonElement>('.sorteaza')) b.addEventListener('click', () => { stare.ord = b.dataset.ord!; aplica(); });
   const taburi = [...radacina.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   for (const t of taburi) {
@@ -194,16 +210,15 @@ const grupuri = [
       const alt = taburi[(taburi.indexOf(t) + 1) % taburi.length]; stare.tab = alt.dataset.tab!; aplica(); alt.focus();
     });
   }
-  // Nivelurile de risc din distribuție (pe /brese/) comută filtrul de risc
+  // Nivelurile de risc din distribuție (pe /brese/) aleg filtrul de risc
   for (const a of document.querySelectorAll<HTMLAnchorElement>('.nivel-link')) a.addEventListener('click', (e) => {
-    e.preventDefault(); const v = a.dataset.risc!; stare.filtre.risc.has(v) ? stare.filtre.risc.delete(v) : stare.filtre.risc.add(v); stare.tab = 'brese'; aplica();
+    e.preventDefault(); stare.f.risc = stare.f.risc === a.dataset.risc ? '' : a.dataset.risc!; stare.tab = 'brese'; comuta(true); aplica();
   });
-  // Tasta / mută cursorul în căutare; Escape închide filtrele
   document.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
     if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); q.focus(); }
-    if (e.key === 'Escape' && !panou.hidden) { comuta(false); butonFiltre.focus(); }
+    if (e.key === 'Escape' && !randFiltre.hidden && !t.closest('.selector')) { comuta(false); butonFiltre.focus(); }
   });
-  if ([...GRUPURI].some((g) => stare.filtre[g].size)) comuta(false);
+  if (CHEI.some((k) => stare.f[k]) || stare.multe) comuta(true);
   aplica();
 </script>
