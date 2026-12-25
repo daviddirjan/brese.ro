@@ -1,0 +1,12 @@
+id: dedeman
+nume: "DEDEMAN S.R.L."
+nume_scurt: "Dedeman"
+tip: companie
+sector: comert
+etichete: []
+judet: bacau
+localitate: Bacău
+cui: "2816464"
+cifra_afaceri: {an: 2025, lei: 13157835535}
+site: "https://www.dedeman.ro"
+logo: dedeman.svg

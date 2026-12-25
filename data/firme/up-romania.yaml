@@ -1,0 +1,11 @@
+id: up-romania
+nume: "UP ROMÂNIA S.R.L."
+nume_scurt: "Up România"
+tip: companie
+sector: financiar
+etichete: []
+judet: bucuresti
+localitate: București
+cui: "14774435"
+cifra_afaceri: {an: 2025, lei: 149481837}
+site: "https://upromania.ro"

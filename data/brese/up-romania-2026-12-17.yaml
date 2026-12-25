@@ -1,0 +1,32 @@
+firma: up-romania
+data: 2026-12-17
+titlu: "Atac cu criptarea fișierelor: CNP-uri ale angajaților firmelor partenere, posibil accesate"
+cauza: ransomware
+risc: ridicat
+date_expuse: [cnp, identificare, financiar, contact]
+persoane: "angajați ai firmelor partenere, număr necomunicat"
+notificata_anspdcp: true
+ce_s_a_intamplat: "Un atac venit din exterior a afectat un server și câteva calculatoare ale Up România, iar fișierele de pe ele au fost criptate. Pe serverul afectat era păstrat și sistemul de email, cu fișierele trimise de clienți până la 31 decembrie 2025. Platforma UpOnline și aplicația Up Mobil+ nu au fost afectate, potrivit firmei. Pe 9 decembrie 2026, grupul Safepay a revendicat un atac asupra upromania.ro; firma nu a numit atacatorul."
+ce_date: "Numele și prenumele angajaților unor firme partenere, CNP-urile și sumele încărcate pe fiecare comandă. Pentru unele comenzi, și adrese de email și numere de telefon. Firma spune că datele „ar fi putut fi accesate”."
+ce_a_facut_firma: "A izolat incidentul, a început restaurarea sistemelor și a dat monitorizarea infrastructurii unui furnizor extern de securitate. A notificat ANSPDCP și a depus plângere la organele de urmărire penală. Recomandă atenție la mesajele și cererile nesolicitate."
+amploare_neconfirmata: true
+ransomware:
+  grup: Safepay
+  confirmat: false
+surse:
+  - publicatie: Economedia
+    titlu: "Breșă de securitate la Up România: CNP-urile și datele personale ale angajaților unor companii partenere ar fi putut fi accesate de hackeri"
+    url: "https://economedia.ro/bresa-de-securitate-la-up-romania-cnp-urile-si-datele-personale-ale-angajatilor-unor-companii-partenere-ar-fi-putut-fi-accesate-de-hackeri.html"
+    data: 2026-12-17
+    tip: presa
+  - publicatie: Săptămâna Financiară
+    titlu: "Atacul cibernetic asupra Up România: CNP-uri și date ale angajaților ar fi putut fi accesate neautorizat"
+    url: "https://www.sfin.ro/atac-cibernetic-up-romania/"
+    data: 2026-12-17
+    tip: presa
+  - publicatie: ransomware.live
+    titlu: "Revendicare Safepay: upromania.ro"
+    url: "https://www.ransomware.live/id/dXByb21hbmlhLnJvQHNhZmVwYXk"
+    data: 2026-12-09
+    tip: ransomware-live
+revizuit: 2026-12-25

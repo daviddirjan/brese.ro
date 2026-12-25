@@ -93,3 +93,4 @@ Nu sunt acoperite de licențele MIT sau CC BY 4.0 ale proiectului. O firmă care
 | retele-electrice-muntenia.png | Rețele Electrice Muntenia SA | https://www.reteleelectrice.ro |
 | retele-electrice-dobrogea.png | Rețele Electrice Dobrogea SA | https://www.reteleelectrice.ro |
 | iridex-group-salubrizare.png | Iridex Group Salubrizare SRL | https://iridex.ro |
+| dedeman.svg | Dedeman S.R.L. | Wikimedia Commons, Dedeman wordmark.svg |

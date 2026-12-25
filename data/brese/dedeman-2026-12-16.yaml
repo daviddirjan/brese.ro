@@ -1,0 +1,18 @@
+firma: dedeman
+data: 2026-12-16
+titlu: "Adrese de email și parole criptate, extrase din vechiul sistem de autentificare"
+cauza: atac-cibernetic
+risc: ridicat
+date_expuse: [contact, parola]
+persoane: "clienți cu cont pe dedeman.ro, număr necomunicat"
+ce_s_a_intamplat: "Dedeman a anunțat clienții, începând cu 16 decembrie 2026, că datele din fostul sistem de autentificare al site-ului au fost extrase fără drept. Firma spune că sistemul de autentificare actual nu a fost compromis. Data extragerii nu a fost comunicată."
+ce_date: "Adresele de email și hashurile parolelor clienților. Algoritmul folosit pentru parole nu a fost comunicat. Potrivit firmei, nu au fost extrase datele bancare, datele cardurilor, CNP-urile, adresele de domiciliu, numerele de telefon sau istoricul cumpărăturilor."
+ce_a_facut_firma: "A informat clienții și a anunțat că a început notificarea către ANSPDCP și DNSC. Sistemul actual cere crearea unei parole noi. Firma precizează că nu cere niciodată parole sau coduri prin email, SMS sau telefon."
+amploare_neconfirmata: true
+surse:
+  - publicatie: Go4it
+    titlu: "Breșă de securitate la Dedeman: adresele de e-mail și hashurile parolelor clienților au fost compromise dintr-un vechi sistem de autentificare"
+    url: "https://www.go4it.ro/content/securitate-informatica/bresa-de-securitate-la-dedeman-adresele-de-e-mail-si-hashurile-parolelor-clientilor-au-fost-compromise-dintr-un-vechi-sistem-de-autentificare-19291649"
+    data: 2026-12-17
+    tip: presa
+revizuit: 2026-12-25
