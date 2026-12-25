@@ -32,6 +32,6 @@ jobs:
           args: --no-progress --max-retries 3 --accept 200,201,204,301,302,403,429 'dist/**/*.html'
           fail: false
       - name: Caută secrete
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
