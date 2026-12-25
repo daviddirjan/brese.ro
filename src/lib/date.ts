@@ -8,9 +8,9 @@ export type Bresa = {
   id: string; firma: string; data: string; incident?: string; detectare?: string; titlu: string; risc: Risc;
   date_expuse: string[]; cauza: string; persoane?: string; notificata_anspdcp?: boolean; ce_s_a_intamplat: string; ce_date: string;
   ce_a_facut_firma: string; amploare_neconfirmata: boolean; constatari?: string[]; furnizor?: string; ransomware?: { grup: string; confirmat: boolean };
-  surse: Sursa[]; revizuit: string;
+  surse: Sursa[]; revizuit: string; automat?: boolean;
 };
-export type Amenda = { id: string; firma: string; bresa?: string; autoritate: string; data: string; suma_lei: number; componente_lei?: number[]; suma_eur?: number; articole: string; motiv: string; stare: string; url: string };
+export type Amenda = { id: string; firma: string; bresa?: string; autoritate: string; data: string; suma_lei: number; componente_lei?: number[]; suma_eur?: number; articole: string; motiv: string; stare: string; url: string; automat?: boolean };
 export type Risc = 'foarte-ridicat' | 'ridicat' | 'mediu' | 'scazut';
 
 const citeste = <T>(dir: string): T[] =>
@@ -61,6 +61,7 @@ export const CAUZA: Record<string, string> = {
 };
 
 export const ETICHETA: Record<string, string> = {
+  automat: 'Adăugată automat, în curs de verificare',
   bvb: 'Listată la Bursa de Valori București', 'cifra-afaceri-peste-1-mld': 'Cifră de afaceri peste 1 mld lei pe an',
   stat: 'Statul sau autoritățile locale sunt proprietari', neconfirmat: 'Amploare neconfirmată: sursa nu spune încă ce date au fost afectate',
 };
@@ -79,3 +80,6 @@ export const zile = (de: string, pana: string) => Math.round((Date.parse(pana) -
 export const lei = (n: number) => n.toLocaleString('ro-RO', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 export const urlBresa = (b: Bresa) => `/bresa/${b.id}/`;
 export const urlFirma = (id: string) => `/firma/${id}/`;
+
+/** Iconițele unei breșe: starea fișei, apoi cele ale firmei */
+export const eticheteBresa = (b: Bresa, f: Firma) => [...(b.automat ? ['automat'] : []), ...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)];

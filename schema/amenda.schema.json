@@ -72,6 +72,10 @@
         "minimum": 0
       },
       "description": "Amenzile separate din același comunicat, când suma_lei este totalul lor"
+    },
+    "automat": {
+      "type": "boolean",
+      "description": "Adăugată de actualizarea zilnică automată; încă neverificată manual"
     }
   }
 }

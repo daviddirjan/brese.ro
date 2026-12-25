@@ -3,7 +3,7 @@ import Baza from '../layouts/Baza.astro';
 import Logo from '../components/Logo.astro';
 import Iconite from '../components/Iconite.astro';
 import Explorator from '../components/Explorator.astro';
-import { brese, firma, RISC, dataRo, urlBresa, motiveRisc, eticheteFirma, amploareNeconfirmata, type Bresa } from '../lib/date';
+import { brese, firma, RISC, dataRo, urlBresa, motiveRisc, eticheteFirma, amploareNeconfirmata, eticheteBresa, type Bresa } from '../lib/date';
 
 import amprenta from '../../public/logo-animat.svg?raw';
 const SUB = 'Registru public al breșelor de securitate și al datelor personale expuse în România';
@@ -40,7 +40,7 @@ const rezumat = (b: Bresa) => {
     <ul class="carduri">
       {grave.map((b, i) => { const f = firma(b.firma); return (
         <li style={`--i:${i}`}><a href={urlBresa(b)} class="card">
-          <span class="card-firma"><Logo firma={f} marime={26} /><span>{f.nume_scurt}<Iconite etichete={[...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)]} /></span></span>
+          <span class="card-firma"><Logo firma={f} marime={26} /><span>{f.nume_scurt}<Iconite etichete={eticheteBresa(b, f)} /></span></span>
           <strong class="card-titlu" data-cenzurat>{rezumat(b)}</strong>
           <span class="card-meta"><span class={`risc r-${b.risc}`}><span class="nivel" aria-hidden="true">{[1, 2, 3, 4].map((i) => <i class:list={{ plin: i <= RISC[b.risc].ordine }} />)}</span>{RISC[b.risc].eticheta}</span><time datetime={b.data}>{dataRo(b.data)}</time></span>
         </a></li>

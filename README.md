@@ -4,7 +4,7 @@ Registru public, cu surse, al breșelor de securitate și al expunerilor de date
 
 Site: https://vulnerabilitati.axiontic.ro (viitorul domeniu: brese.ro)
 
-Fiecare fișă spune ce s-a întâmplat, ce date ar fi putut fi expuse, ce a făcut firma și ce poate face o persoană afectată, cu sursa la vedere. Registrul este parțial și actualizat manual. Nimic nu se publică automat.
+Fiecare fișă spune ce s-a întâmplat, ce date ar fi putut fi expuse, ce a făcut firma și ce poate face o persoană afectată, cu sursa la vedere. Registrul este parțial. Zilnic, un script adaugă amenzile noi ANSPDCP pentru breșe și revendicările ransomware pentru România; aceste fișe sunt marcate „adăugată automat” până la verificarea manuală (vezi `scripts/actualizeaza.mjs`).
 
 ## Cum funcționează
 
@@ -48,3 +48,16 @@ Operat de [Axiontic SRL](https://axiontic.ro).
 ## Logo
 
 Amprenta în culorile steagului (`public/logo.svg`, `public/favicon.svg`) e generată de `scripts/genereaza-logo.py`. Rulează `python3 scripts/genereaza-logo.py 3 public/logo.svg` și `FAV=1 python3 scripts/genereaza-logo.py 5 public/favicon.svg`.
+
+## Actualizare zilnică și publicare
+
+`.github/workflows/actualizare.yml` rulează zilnic la 05:00 UTC, la fiecare push pe `main` și la cerere (Actions → Run workflow):
+
+1. `node scripts/actualizeaza.mjs` caută date noi (doar la rularea programată sau manuală);
+2. validează datele, construiește site-ul și validează HTML-ul;
+3. salvează fișele noi în repo, cu un commit;
+4. urcă `dist/` pe găzduire prin FTPS.
+
+Are nevoie de trei secrete în repo (Settings → Secrets and variables → Actions): `FTP_SERVER`, `FTP_USER`, `FTP_PASSWORD`. Contul FTP trebuie să aibă ca rădăcină folderul subdomeniului.
+
+Probă locală, fără să scrie nimic: `node scripts/actualizeaza.mjs --proba`.

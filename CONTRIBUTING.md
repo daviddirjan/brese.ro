@@ -21,3 +21,15 @@ Câmpurile permise sunt descrise în `schema/`.
 ## Corecturi de la firme
 
 Firmele pot cere corectarea unei fișe printr-un issue sau prin pagina /semnaleaza/ de pe site, cu o sursă. Corecturile rămân vizibile în istoricul proiectului.
+
+## Fișele adăugate automat
+
+În fiecare dimineață, `scripts/actualizeaza.mjs` (pornit de `.github/workflows/actualizare.yml`) adaugă comunicatele ANSPDCP noi despre breșe și revendicările ransomware noi pentru România. Aceste fișe au `automat: true` și apar pe site cu iconița „Adăugată automat, în curs de verificare”.
+
+Ca să verifici o fișă:
+
+1. Citește sursa și corectează `titlu`, `cauza`, `risc`, `date_expuse`, textele și, la firmele noi, `tip`, `sector`, `cui`, `judet`, `localitate`.
+2. Șterge rândul `automat: true` din breșă și din amenda legată de ea, apoi pune data de azi la `revizuit`.
+3. Dacă nu e o breșă, șterge fișierele. Comunicatul rămâne în `data/parcurse.yaml`, deci nu va fi adăugat din nou.
+
+Comunicatele pe care scriptul nu le-a putut citi sigur apar în `data/parcurse.yaml`, la `de_verificat`. După ce le rezolvi, șterge intrarea.

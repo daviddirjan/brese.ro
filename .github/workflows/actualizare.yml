@@ -1,0 +1,67 @@
+name: Actualizare zilnică și publicare
+
+# Zilnic la 07:00 ora României (05:00 UTC iarna): caută comunicate ANSPDCP și revendicări ransomware noi,
+# salvează fișele în repo, construiește site-ul și îl urcă pe găzduire prin FTP.
+# Rulează și la fiecare push pe main, ca modificările manuale să ajungă pe site.
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicare
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Caută date noi
+        if: github.event_name != 'push'
+        run: node scripts/actualizeaza.mjs
+
+      - name: Validează datele
+        run: npm run valideaza
+
+      - name: Construiește site-ul
+        run: npm run build
+
+      - name: Validează HTML
+        run: npm run verifica-html
+
+      - name: Salvează fișele noi în repo
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "brese.ro actualizare"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nimic nou."
+          else
+            git commit -m "Actualizare automată $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Urcă site-ul pe găzduire
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./
+          dangerous-clean-slate: false

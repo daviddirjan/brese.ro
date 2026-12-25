@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Risc from './Risc.astro';
 import Iconite from './Iconite.astro';
-import { firma, dataRo, urlBresa, DATE_EXPUSE, RISC, eticheteFirma, amploareNeconfirmata, type Bresa } from '../lib/date';
+import { firma, dataRo, urlBresa, DATE_EXPUSE, RISC, eticheteFirma, amploareNeconfirmata, eticheteBresa, type Bresa } from '../lib/date';
 interface Props { bresa: Bresa; multe?: boolean }
 const { bresa, multe = false } = Astro.props;
 const f = firma(bresa.firma);
@@ -11,7 +11,7 @@ const date = bresa.date_expuse.slice(0, 3).map((d) => DATE_EXPUSE[d]);
 <li class="rand" data-multe={String(multe)} data-id={bresa.id} data-data={bresa.data} data-ord={RISC[bresa.risc].ordine} data-an={bresa.data.slice(0, 4)} data-risc={bresa.risc} data-cauza={bresa.cauza} data-date={bresa.date_expuse.join(" ")} data-sector={f.sector} data-text={`${f.nume} ${f.nume_scurt} ${bresa.titlu} ${bresa.date_expuse.map((d) => DATE_EXPUSE[d]).join(' ')}`.toLowerCase()}>
   <a href={urlBresa(bresa)}>
     <time datetime={bresa.data}>{dataRo(bresa.data)}</time>
-    <span class="rand-firma"><Logo firma={f} /><strong>{f.nume_scurt}<Iconite etichete={[...(amploareNeconfirmata(bresa) ? ['neconfirmat'] : []), ...eticheteFirma(f)]} /></strong></span>
+    <span class="rand-firma"><Logo firma={f} /><strong>{f.nume_scurt}<Iconite etichete={eticheteBresa(bresa, f)} /></strong></span>
     <span class="rand-date">{date.join(', ')}{bresa.date_expuse.length > 3 && ` +${bresa.date_expuse.length - 3}`}</span>
     <Risc risc={bresa.risc} />
   </a>

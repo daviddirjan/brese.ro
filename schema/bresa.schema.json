@@ -188,6 +188,10 @@
         ]
       },
       "description": "Doar ce a constatat oficial autoritatea (art. 33 și art. 34 GDPR)"
+    },
+    "automat": {
+      "type": "boolean",
+      "description": "Adăugată de actualizarea zilnică automată; încă neverificată manual"
     }
   }
 }

@@ -4,7 +4,7 @@ import Iconite from '../../components/Iconite.astro';
 import Logo from '../../components/Logo.astro';
 import Risc from '../../components/Risc.astro';
 import ListaBrese from '../../components/ListaBrese.astro';
-import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, RISC, motiveRisc, type Bresa, eticheteFirma, amploareNeconfirmata, CONSTATARE } from '../../lib/date';
+import { brese, firma, breseFirma, amendaBresa, dataRo, zile, lei, urlFirma, DATE_EXPUSE, SECTOR, RISC, motiveRisc, type Bresa, eticheteFirma, amploareNeconfirmata, eticheteBresa, CONSTATARE } from '../../lib/date';
 import { SITE_URL, OPERATOR } from '../../config';
 export const getStaticPaths = () => brese.map((b) => ({ params: { id: b.id }, props: { b } }));
 const { b } = Astro.props as { b: Bresa };
@@ -12,7 +12,7 @@ const f = firma(b.firma);
 const furnizor = b.furnizor ? firma(b.furnizor) : undefined;
 const amenda = amendaBresa(b.id);
 const alte = breseFirma(f.id).filter((x) => x.id !== b.id);
-const etichete = [...(amploareNeconfirmata(b) ? ['neconfirmat'] : []), ...eticheteFirma(f)];
+const etichete = eticheteBresa(b, f);
 // „CNP” rămâne cu majuscule, restul categoriilor se scriu cu literă mică în propoziție
 const inPropozitie = (d: string) => DATE_EXPUSE[d].replace(/^(\p{Lu})(?=\p{Ll})/u, (c) => c.toLowerCase());
 const eFirma = ['companie', 'sucursala'].includes(f.tip);
@@ -57,6 +57,7 @@ const jsonld = {
     </div>
     <h1>{b.titlu}</h1>
     <Iconite etichete={etichete} text />
+    {b.automat && <p class="nota nota-automat">Fișa a fost adăugată automat pe {dataRo(b.revizuit)}, din {b.surse[0].publicatie === 'ransomware.live' ? 'datele ransomware.live' : `comunicatul ${b.surse[0].publicatie}`}. Textul este preluat din sursă și nu a fost încă verificat de noi. <a href="/metodologie/#automat">Cum se actualizează registrul</a></p>}
 
     <div class={`banner-risc r-${b.risc}`}>
       <Risc risc={b.risc} mare />
