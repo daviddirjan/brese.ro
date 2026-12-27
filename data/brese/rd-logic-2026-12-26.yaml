@@ -1,0 +1,22 @@
+firma: rd-logic
+data: 2026-12-26
+titlu: Revendicare ransomware a grupului Thegentlemen, neconfirmată
+cauza: ransomware
+risc: mediu
+date_expuse:
+  - nespecificat
+ce_s_a_intamplat: Grupul ransomware Thegentlemen a revendicat pe site-ul său un atac asupra RD Logic. Revendicarea a fost observată de ransomware.live pe 26.12.2026 și nu a fost confirmată de RD Logic sau de autorități.
+ce_date: Necunoscute. Grupurile ransomware publică uneori mostre ca dovadă; brese.ro nu le descarcă și nu trimite către ele.
+ce_a_facut_firma: Nu am găsit încă o reacție publică.
+amploare_neconfirmata: true
+ransomware:
+  grup: Thegentlemen
+  confirmat: false
+surse:
+  - publicatie: ransomware.live
+    titlu: "Revendicare Thegentlemen: RD Logic"
+    url: https://www.ransomware.live/id/UkQgTG9naWNAdGhlZ2VudGxlbWVu
+    data: 2026-12-26
+    tip: ransomware-live
+revizuit: 2026-12-27
+automat: true
